@@ -1,0 +1,126 @@
+/* ==========================================================================
+   THE KHARKA RESORT — LUXURY SMOOTH PAGE TRANSITION SYSTEM
+   Seamless, cinematic navigation across pages with gold progress shimmer
+   ========================================================================== */
+
+/* 1. Native Cross-Document View Transitions (Chrome, Edge 111+, Safari 18+) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: 260ms cubic-bezier(0.4, 0, 0.2, 1) both kharkaPageFadeOut;
+}
+
+::view-transition-new(root) {
+  animation: 340ms cubic-bezier(0.16, 1, 0.3, 1) both kharkaPageFadeInSlide;
+}
+
+@keyframes kharkaPageFadeOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(0.998);
+  }
+}
+
+@keyframes kharkaPageFadeInSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.998);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 2. Top Luxury Golden Navigation Progress Line */
+#pageTransitionBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, #9C6B28 0%, #D4A359 40%, #FFF4D0 75%, #D4A359 100%);
+  box-shadow: 0 0 12px rgba(212, 163, 89, 0.8), 0 0 24px rgba(212, 163, 89, 0.4);
+  z-index: 9999999;
+  pointer-events: none;
+  opacity: 0;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  will-change: width, opacity;
+}
+
+#pageTransitionBar.loading {
+  opacity: 1;
+}
+
+#pageTransitionBar.finish {
+  width: 100% !important;
+  opacity: 0;
+  transition: width 0.18s ease-out, opacity 0.35s ease 0.1s;
+}
+
+/* 3. Universal Page Content Smooth Entrance & Exit */
+#mainContent {
+  animation: pageEntranceSmooth 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: opacity, transform;
+}
+
+@keyframes pageEntranceSmooth {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* When exiting to another page */
+.page-is-leaving #mainContent {
+  opacity: 0.72 !important;
+  transition: opacity 0.15s ease !important;
+  pointer-events: none;
+}
+
+/* Subtle non-blurring veil */
+.page-transition-veil {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 41, 29, 0.04);
+  z-index: 99998;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.page-is-leaving .page-transition-veil {
+  opacity: 1;
+}
+
+/* Reduced Motion Override for Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #mainContent {
+    animation: none !important;
+  }
+  .page-is-leaving #mainContent {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  #pageTransitionBar {
+    display: none !important;
+  }
+  .page-transition-veil {
+    display: none !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

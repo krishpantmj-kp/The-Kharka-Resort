@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}You are Offline — {{ resort.name|default:"The Kharka Resort" }}{% endblock %}
+
+{% block content %}
+<section class="section" style="padding:6rem 0; min-height:60vh; display:flex; align-items:center;">
+  <div class="container text-center" style="max-width:600px;">
+    <div style="width:80px; height:80px; border-radius:50%; background:var(--color-sand-200); display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; color:var(--color-forest-900);">
+      <span class="material-symbols-outlined" style="font-size:3rem;">wifi_off</span>
+    </div>
+    <span class="section-subtitle">No Internet Connection</span>
+    <h1>You are Currently Offline</h1>
+    <p style="font-size:1.05rem; margin:1rem 0 2rem; color:var(--color-charcoal-700);">
+      It appears your device has lost connection. You can still view cached resort pages or contact us via telephone once reconnected.
+    </p>
+    
+    <div style="background:#FFF; padding:1.5rem; border-radius:var(--radius-md); border:1px solid var(--color-sand-200); margin-bottom:2rem; text-align:left;">
+      <h4 style="margin-bottom:0.5rem;">Direct Phone Contact:</h4>
+      <p style="margin:0; font-size:1.1rem;">
+        <a href="tel:{{ resort.phone_primary }}" style="color:var(--color-forest-800); font-weight:700;">{{ resort.phone_primary }}</a>
+      </p>
+    </div>
+
+    <button type="button" class="btn btn-primary" onclick="window.location.reload();">
+      <span class="material-symbols-outlined">refresh</span> Retry Connection
+    </button>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,842 @@
+{% extends 'admin/base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans 'Executive Dashboard' %} | {{ site_title|default:_('The Kharka Resort CMS') }}{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+<style>
+  .kharka-cms-wrap {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+  }
+
+  /* 1. Executive Welcome Hero Banner */
+  .kharka-cms-hero {
+    background: linear-gradient(135deg, #0E1F16 0%, #173324 55%, #1E422E 100%);
+    border: 1px solid rgba(212, 163, 89, 0.35);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    box-shadow: 0 12px 32px rgba(14, 31, 22, 0.18);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kharka-cms-hero::after {
+    content: '';
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(212, 163, 89, 0.22) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .kharka-cms-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(212, 163, 89, 0.18);
+    border: 1px solid rgba(212, 163, 89, 0.45);
+    color: #F3DCAC;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.55rem;
+  }
+
+  .kharka-cms-hero-title {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin: 0 0 0.3rem;
+    letter-spacing: -0.01em;
+  }
+
+  .kharka-cms-hero-sub {
+    font-size: 0.9rem;
+    color: #D8CAB5;
+    margin: 0;
+    max-width: 600px;
+  }
+
+  .kharka-cms-hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cms-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.58rem 1.05rem;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .cms-btn-gold {
+    background: linear-gradient(135deg, #E4BD7A 0%, #D4A359 60%, #B8863B 100%);
+    color: #0C1A12 !important;
+    box-shadow: 0 4px 14px rgba(212, 163, 89, 0.35);
+  }
+
+  .cms-btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(212, 163, 89, 0.5);
+  }
+
+  .cms-btn-glass {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(212, 163, 89, 0.38);
+    color: #FFFFFF !important;
+  }
+
+  .cms-btn-glass:hover {
+    background: rgba(212, 163, 89, 0.22);
+    border-color: #E4BD7A;
+    transform: translateY(-2px);
+  }
+
+  /* 2. 6-Card KPI Overview Grid */
+  .kharka-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 1rem;
+  }
+
+  .kharka-kpi-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 14px;
+    padding: 1.2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    transition: all 0.22s ease;
+    text-decoration: none !important;
+    color: inherit !important;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dark .kharka-kpi-card {
+    background: #111827;
+    border-color: #1F2937;
+  }
+
+  .kharka-kpi-card:hover {
+    transform: translateY(-3px);
+    border-color: #D4A359;
+    box-shadow: 0 10px 24px rgba(20, 41, 29, 0.09);
+  }
+
+  .kharka-kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .kharka-kpi-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #6B7280;
+  }
+
+  .dark .kharka-kpi-label {
+    color: #9CA3AF;
+  }
+
+  .kharka-kpi-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .kpi-icon-amber { background: #FEF3C7; color: #B45309; }
+  .kpi-icon-green { background: #DCFCE7; color: #15803D; }
+  .kpi-icon-blue  { background: #DBEAFE; color: #1D4ED8; }
+  .kpi-icon-purple{ background: #F3E8FF; color: #7E22CE; }
+  .kpi-icon-rose  { background: #FFE4E6; color: #BE123C; }
+  .kpi-icon-teal  { background: #CCFBF1; color: #0F766E; }
+
+  .kharka-kpi-value {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #111827;
+    line-height: 1.1;
+  }
+
+  .dark .kharka-kpi-value {
+    color: #F9FAFB;
+  }
+
+  .kharka-kpi-meta {
+    font-size: 0.78rem;
+    color: #6B7280;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .kpi-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  .kpi-pill-alert { background: #FEF3C7; color: #B45309; }
+  .kpi-pill-good  { background: #DCFCE7; color: #15803D; }
+
+  /* 3. Quick Management Visual Cards */
+  .kharka-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .kharka-section-heading h2 {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #111827;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .dark .kharka-section-heading h2 {
+    color: #F9FAFB;
+  }
+
+  .kharka-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .kharka-module-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 14px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+    transition: all 0.2s ease;
+  }
+
+  .dark .kharka-module-card {
+    background: #111827;
+    border-color: #1F2937;
+  }
+
+  .kharka-module-card:hover {
+    border-color: #D4A359;
+    box-shadow: 0 8px 22px rgba(20, 41, 29, 0.08);
+  }
+
+  .kharka-module-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .kharka-module-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 0.25rem;
+  }
+
+  .dark .kharka-module-title {
+    color: #F9FAFB;
+  }
+
+  .kharka-module-desc {
+    font-size: 0.8rem;
+    color: #6B7280;
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .kharka-module-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding-top: 0.75rem;
+    border-top: 1px solid #F3F4F6;
+  }
+
+  .dark .kharka-module-actions {
+    border-top-color: #1F2937;
+  }
+
+  .module-btn-primary {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.48rem 0.85rem;
+    border-radius: 8px;
+    background: #14291D;
+    color: #FFFFFF !important;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: background 0.2s ease;
+  }
+
+  .module-btn-primary:hover {
+    background: #254A34;
+  }
+
+  .module-btn-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.48rem 0.75rem;
+    border-radius: 8px;
+    background: #F4EFE6;
+    border: 1px solid #D8CAB5;
+    color: #14291D !important;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+  }
+
+  .module-btn-add:hover {
+    background: #D4A359;
+    border-color: #D4A359;
+    color: #0C1A12 !important;
+  }
+
+  /* 4. Live Inquiries & Facilities Split Grid */
+  .kharka-split-grid {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 1100px) {
+    .kharka-split-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .kharka-panel-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  }
+
+  .dark .kharka-panel-card {
+    background: #111827;
+    border-color: #1F2937;
+  }
+
+  .kharka-panel-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid #E5E7EB;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: #FAF8F5;
+  }
+
+  .dark .kharka-panel-header {
+    background: #1F2937;
+    border-bottom-color: #374151;
+  }
+
+  .kharka-panel-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #14291D;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .dark .kharka-panel-title {
+    color: #F9FAFB;
+  }
+
+  .kharka-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .kharka-cms-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+
+  .kharka-cms-table th {
+    text-align: left;
+    padding: 0.7rem 1rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6B7280;
+    border-bottom: 1px solid #E5E7EB;
+    background: #F9FAFB;
+  }
+
+  .dark .kharka-cms-table th {
+    background: #111827;
+    border-bottom-color: #1F2937;
+    color: #9CA3AF;
+  }
+
+  .kharka-cms-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #F3F4F6;
+    vertical-align: middle;
+  }
+
+  .dark .kharka-cms-table td {
+    border-bottom-color: #1F2937;
+  }
+
+  .kharka-cms-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  .status-new       { background: #FEF3C7; color: #B45309; }
+  .status-contacted { background: #DBEAFE; color: #1D4ED8; }
+  .status-confirmed { background: #DCFCE7; color: #15803D; }
+  .status-cancelled { background: #FEE2E2; color: #B91C1C; }
+
+  .wa-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.28rem 0.6rem;
+    border-radius: 6px;
+    background: #DCFCE7;
+    color: #15803D !important;
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-decoration: none !important;
+  }
+
+  .wa-mini-btn:hover {
+    background: #25D366;
+    color: #FFFFFF !important;
+  }
+</style>
+
+<div class="kharka-cms-wrap">
+
+  <!-- 1. Executive Welcome Banner & Quick Actions -->
+  <div class="kharka-cms-hero">
+    <div>
+      <div class="kharka-cms-hero-badge">
+        <span class="material-symbols-outlined" style="font-size:0.95rem;">spa</span>
+        <span>The Kharka Resort • Staff Command Center</span>
+      </div>
+      <h1 class="kharka-cms-hero-title">Namaste, {{ user.get_full_name|default:user.username|title }} 🙏</h1>
+      <p class="kharka-cms-hero-sub">
+        Manage your restaurant menu dishes, customer table & event inquiries, facility updates, photo gallery, and guest push notifications from one workspace.
+      </p>
+    </div>
+
+    <div class="kharka-cms-hero-actions">
+      <a href="/admin/dining/menuitem/add/" class="cms-btn cms-btn-gold">
+        <span class="material-symbols-outlined" style="font-size:1.1rem;">add_circle</span>
+        <span>Add Menu Dish</span>
+      </a>
+      <a href="/admin/bookings/inquiry/" class="cms-btn cms-btn-glass">
+        <span class="material-symbols-outlined" style="font-size:1.1rem;">inbox</span>
+        <span>Inquiries ({{ new_inquiries|default:0 }} New)</span>
+      </a>
+      <a href="/admin/notifications/pushnotification/add/" class="cms-btn cms-btn-glass">
+        <span class="material-symbols-outlined" style="font-size:1.1rem;">campaign</span>
+        <span>Send Push Alert</span>
+      </a>
+      <a href="/" target="_blank" class="cms-btn cms-btn-glass">
+        <span class="material-symbols-outlined" style="font-size:1.1rem;">open_in_new</span>
+        <span>View Live Website</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 2. 6-Card Live KPI Metrics Row -->
+  <div class="kharka-kpi-grid">
+    <a href="/admin/bookings/inquiry/" class="kharka-kpi-card">
+      <div class="kharka-kpi-top">
+        <span class="kharka-kpi-label">Guest Inquiries</span>
+        <div class="kharka-kpi-icon kpi-icon-amber">
+          <span class="material-symbols-outlined">mark_email_unread</span>
+        </div>
+      </div>
+      <div class="kharka-kpi-value">{{ total_inquiries|default:0 }}</div>
+      <div class="kharka-kpi-meta">
+        {% if new_inquiries %}
+        <span class="kpi-pill kpi-pill-alert">{{ new_inquiries }} Pending Review</span>
+        {% else %}
+        <span class="kpi-pill kpi-pill-good">All Reviewed</span>
+        {% endif %}
+        <span>• {{ confirmed_inquiries|default:0 }} Confirmed</span>
+      </div>
+    </a>
+
+    <a href="/admin/dining/menuitem/" class="kharka-kpi-card">
+      <div class="kharka-kpi-top">
+        <span class="kharka-kpi-label">Dining Menu Dishes</span>
+        <div class="kharka-kpi-icon kpi-icon-green">
+          <span class="material-symbols-outlined">restaurant_menu</span>
+        </div>
+      </div>
+      <div class="kharka-kpi-value">{{ total_menu_items|default:0 }}</div>
+      <div class="kharka-kpi-meta">
+        <span class="kpi-pill kpi-pill-good">{{ menu_categories_count|default:0 }} Categories</span>
+        <span>• {{ chef_specials_count|default:0 }} Specials</span>
+      </div>
+    </a>
+
+    <a href="/admin/facilities/facility/" class="kharka-kpi-card">
+      <div class="kharka-kpi-top">
+        <span class="kharka-kpi-label">Resort Facilities</span>
+        <div class="kharka-kpi-icon kpi-icon-teal">
+          <span class="material-symbols-outlined">deck</span>
+        </div>
+      </div>
+      <div class="kharka-kpi-value">{{ available_facilities|default:0 }} Open</div>
+      <div class="kharka-kpi-meta">
+        <span class="kpi-pill kpi-pill-alert">{{ upcoming_facilities|default:0 }} Coming Soon</span>
+      </div>
+    </a>
+
+    <a href="/admin/notifications/pushsubscription/" class="kharka-kpi-card">
+      <div class="kharka-kpi-top">
+        <span class="kharka-kpi-label">Push Subscribers</span>
+        <div class="kharka-kpi-icon kpi-icon-blue">
+          <span class="material-symbols-outlined">notifications_active</span>
+        </div>
+      </div>
+      <div class="kharka-kpi-value">{{ total_subscribers|default:0 }}</div>
+      <div class="kharka-kpi-meta">
+        <span>{{ sent_notifications|default:0 }} Broadcasts Sent</span>
+      </div>
+    </a>
+
+    <a href="/admin/core/galleryitem/" class="kharka-kpi-card">
+      <div class="kharka-kpi-top">
+        <span class="kharka-kpi-label">Gallery & Reviews</span>
+        <div class="kharka-kpi-icon kpi-icon-purple">
+          <span class="material-symbols-outlined">photo_library</span>
+        </div>
+      </div>
+      <div class="kharka-kpi-value">{{ gallery_count|default:0 }} Photos</div>
+      <div class="kharka-kpi-meta">
+        <span>{{ testimonials_count|default:0 }} Guest Reviews • {{ active_offers_count|default:0 }} Offers</span>
+      </div>
+    </a>
+
+    <a href="/admin/assistant/knowledgeitem/" class="kharka-kpi-card">
+      <div class="kharka-kpi-top">
+        <span class="kharka-kpi-label">Assistant & FAQs</span>
+        <div class="kharka-kpi-icon kpi-icon-rose">
+          <span class="material-symbols-outlined">smart_toy</span>
+        </div>
+      </div>
+      <div class="kharka-kpi-value">{{ knowledge_count|default:0 }} Q&As</div>
+      <div class="kharka-kpi-meta">
+        <span>{{ faq_count|default:0 }} Published FAQs</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- 3. Visual Quick-Management Cards ("Easy 1-Click Controls") -->
+  <div>
+    <div class="kharka-section-heading">
+      <h2>
+        <span class="material-symbols-outlined" style="color:#D4A359;">grid_view</span>
+        <span>Quick Resort Controls</span>
+      </h2>
+    </div>
+
+    <div class="kharka-quick-grid">
+      <!-- Dining & Menu -->
+      <div class="kharka-module-card">
+        <div class="kharka-module-head">
+          <div class="kharka-kpi-icon kpi-icon-green">
+            <span class="material-symbols-outlined">restaurant</span>
+          </div>
+          <div>
+            <h3 class="kharka-module-title">Food & Beverage Menu</h3>
+            <p class="kharka-module-desc">Update dish prices in NPR, toggle in-stock availability, mark Chef Specials, or add new categories.</p>
+          </div>
+        </div>
+        <div class="kharka-module-actions">
+          <a href="/admin/dining/menuitem/" class="module-btn-primary">Manage Dishes</a>
+          <a href="/admin/dining/menucategory/" class="module-btn-add">Categories</a>
+          <a href="/admin/dining/menuitem/add/" class="module-btn-add">+ Add Dish</a>
+        </div>
+      </div>
+
+      <!-- Customer Inquiries -->
+      <div class="kharka-module-card">
+        <div class="kharka-module-head">
+          <div class="kharka-kpi-icon kpi-icon-amber">
+            <span class="material-symbols-outlined">rate_review</span>
+          </div>
+          <div>
+            <h3 class="kharka-module-title">Customer Bookings & Inquiries</h3>
+            <p class="kharka-module-desc">Review dining, celebration event, and facility alert requests and reply directly via WhatsApp.</p>
+          </div>
+        </div>
+        <div class="kharka-module-actions">
+          <a href="/admin/bookings/inquiry/" class="module-btn-primary">View All Inquiries</a>
+          <a href="/admin/bookings/inquiry/?status__exact=new" class="module-btn-add">Pending ({{ new_inquiries|default:0 }})</a>
+        </div>
+      </div>
+
+      <!-- Facilities & Construction -->
+      <div class="kharka-module-card">
+        <div class="kharka-module-head">
+          <div class="kharka-kpi-icon kpi-icon-teal">
+            <span class="material-symbols-outlined">construction</span>
+          </div>
+          <div>
+            <h3 class="kharka-module-title">Facilities & Construction Status</h3>
+            <p class="kharka-module-desc">Manage open garden/dining facilities and update honest progress notes on upcoming projects.</p>
+          </div>
+        </div>
+        <div class="kharka-module-actions">
+          <a href="/admin/facilities/facility/" class="module-btn-primary">Manage Facilities</a>
+          <a href="/admin/facilities/facility/add/" class="module-btn-add">+ Add Facility</a>
+        </div>
+      </div>
+
+      <!-- Photo Gallery & Offers -->
+      <div class="kharka-module-card">
+        <div class="kharka-module-head">
+          <div class="kharka-kpi-icon kpi-icon-purple">
+            <span class="material-symbols-outlined">collections</span>
+          </div>
+          <div>
+            <h3 class="kharka-module-title">Photo Gallery & Special Offers</h3>
+            <p class="kharka-module-desc">Upload resort photography, manage seasonal promotional packages, and publish guest reviews.</p>
+          </div>
+        </div>
+        <div class="kharka-module-actions">
+          <a href="/admin/core/galleryitem/" class="module-btn-primary">Photo Gallery</a>
+          <a href="/admin/core/herovideo/" class="module-btn-add">TikTok Videos</a>
+          <a href="/admin/core/specialoffer/" class="module-btn-add">Offers</a>
+          <a href="/admin/core/testimonial/" class="module-btn-add">Reviews</a>
+        </div>
+      </div>
+
+      <!-- Web Push Notifications -->
+      <div class="kharka-module-card">
+        <div class="kharka-module-head">
+          <div class="kharka-kpi-icon kpi-icon-blue">
+            <span class="material-symbols-outlined">notifications_active</span>
+          </div>
+          <div>
+            <h3 class="kharka-module-title">Web Push Broadcasts</h3>
+            <p class="kharka-module-desc">Send instant push notifications about live acoustic nights or food specials to {{ total_subscribers|default:0 }} devices.</p>
+          </div>
+        </div>
+        <div class="kharka-module-actions">
+          <a href="/admin/notifications/pushnotification/" class="module-btn-primary">Broadcasts</a>
+          <a href="/admin/notifications/pushnotification/add/" class="module-btn-add">+ New Alert</a>
+        </div>
+      </div>
+
+      <!-- Resort Profile & Assistant -->
+      <div class="kharka-module-card">
+        <div class="kharka-module-head">
+          <div class="kharka-kpi-icon kpi-icon-rose">
+            <span class="material-symbols-outlined">home_work</span>
+          </div>
+          <div>
+            <h3 class="kharka-module-title">Resort Profile & AI Assistant</h3>
+            <p class="kharka-module-desc">Update phone numbers, WhatsApp, opening hours, FAQs, and Kharka Assistant answers.</p>
+          </div>
+        </div>
+        <div class="kharka-module-actions">
+          <a href="/admin/core/resortprofile/" class="module-btn-primary">Resort Profile</a>
+          <a href="/admin/assistant/knowledgeitem/" class="module-btn-add">Assistant Q&A</a>
+          <a href="/admin/core/faq/" class="module-btn-add">FAQs</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Live Recent Customer Inquiries & Facility Status Monitor -->
+  <div class="kharka-split-grid">
+    <!-- Recent Customer Inquiries Table -->
+    <div class="kharka-panel-card">
+      <div class="kharka-panel-header">
+        <h3 class="kharka-panel-title">
+          <span class="material-symbols-outlined" style="color:#D4A359; font-size:1.2rem;">inbox</span>
+          <span>Recent Customer Inquiries</span>
+        </h3>
+        <a href="/admin/bookings/inquiry/" style="font-size:0.78rem; font-weight:700; color:#254A34; text-decoration:none;">View All →</a>
+      </div>
+
+      <div class="kharka-table-wrap">
+        <table class="kharka-cms-table">
+          <thead>
+            <tr>
+              <th>Guest</th>
+              <th>Type</th>
+              <th>Date / Guests</th>
+              <th>Status</th>
+              <th>Quick Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for inq in recent_inquiries %}
+            <tr>
+              <td>
+                <a href="/admin/bookings/inquiry/{{ inq.id }}/change/" style="font-weight:700; color:#111827; text-decoration:none;">
+                  {{ inq.full_name }}
+                </a>
+                <div style="font-size:0.72rem; color:#6B7280;">{{ inq.phone }}</div>
+              </td>
+              <td>{{ inq.get_inquiry_type_display }}</td>
+              <td>
+                {% if inq.check_in_date %}{{ inq.check_in_date|date:"M d, Y" }}{% else %}Flexible{% endif %}
+                <div style="font-size:0.72rem; color:#6B7280;">{{ inq.guest_count|default:1 }} Guests</div>
+              </td>
+              <td>
+                <span class="status-pill status-{{ inq.status }}">
+                  {{ inq.get_status_display }}
+                </span>
+              </td>
+              <td>
+                <div style="display:flex; align-items:center; gap:0.4rem;">
+                  <a href="/admin/bookings/inquiry/{{ inq.id }}/change/" class="module-btn-add" style="padding:0.25rem 0.55rem; font-size:0.72rem;">Open</a>
+                  {% if inq.phone %}
+                  <a href="https://wa.me/{{ inq.phone|cut:'+'|cut:'-'|cut:' ' }}?text=Namaste%20{{ inq.full_name|urlencode }}%2C%20thank%20you%20for%20contacting%20The%20Kharka%20Resort!" target="_blank" rel="noopener noreferrer" class="wa-mini-btn" title="Reply on WhatsApp">
+                    <span>WhatsApp</span>
+                  </a>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="5" style="text-align:center; padding:2rem; color:#6B7280;">
+                No customer inquiries submitted yet. New bookings and questions will appear here automatically.
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Facility Status Monitor -->
+    <div class="kharka-panel-card">
+      <div class="kharka-panel-header">
+        <h3 class="kharka-panel-title">
+          <span class="material-symbols-outlined" style="color:#D4A359; font-size:1.2rem;">fact_check</span>
+          <span>Facility Status Overview</span>
+        </h3>
+        <a href="/admin/facilities/facility/" style="font-size:0.78rem; font-weight:700; color:#254A34; text-decoration:none;">Edit Status →</a>
+      </div>
+
+      <div class="kharka-table-wrap">
+        <table class="kharka-cms-table">
+          <thead>
+            <tr>
+              <th>Facility</th>
+              <th>Current Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for fac in all_facilities %}
+            <tr>
+              <td>
+                <a href="/admin/facilities/facility/{{ fac.id }}/change/" style="font-weight:700; color:#111827; text-decoration:none;">
+                  {{ fac.name }}
+                </a>
+                {% if fac.estimated_opening %}
+                <div style="font-size:0.72rem; color:#B45309;">{{ fac.estimated_opening }}</div>
+                {% endif %}
+              </td>
+              <td>
+                {% if fac.status == 'available' %}
+                <span class="status-pill status-confirmed">Open & Available</span>
+                {% elif fac.status == 'under_construction' %}
+                <span class="status-pill status-new">Under Construction</span>
+                {% else %}
+                <span class="status-pill status-contacted">{{ fac.get_status_display }}</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

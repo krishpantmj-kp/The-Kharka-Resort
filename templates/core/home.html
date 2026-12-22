@@ -1,0 +1,1052 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ resort.name|default:"The Kharka Resort" }} — Serene Nature Hospitality in Mahendranagar{% endblock %}
+
+{% block content %}
+<!-- Signature Cinematic Entrance (Namaste • Nature • Hand-Opening Reveal) -->
+{% include 'core/components/cinematic_entrance.html' %}
+
+<!-- Hero Section — Featuring 4K Sunset Archway Atmospheric Poster -->
+<section class="editorial-hero" id="hero">
+  <!-- 4K Sunset Archway Poster Layer with Seamless Animation Blend -->
+  <div class="hero-poster-blend-layer" id="heroPosterBlendLayer" aria-hidden="true" style="position:absolute; inset:0; z-index:1; overflow:hidden; pointer-events:none; background: linear-gradient(90deg, rgba(8, 20, 13, 0.72) 0%, rgba(8, 20, 13, 0.45) 55%, rgba(8, 20, 13, 0.28) 100%), linear-gradient(180deg, rgba(8, 20, 13, 0.35) 0%, rgba(8, 20, 13, 0.62) 100%), url('{% static 'images/hero-archway-sunset-4k.jpg' %}') center/cover no-repeat;">
+    <picture style="display:block; width:100%; height:100%;">
+      <source media="(max-width: 768px)" srcset="{% static 'images/hero-archway-sunset-mobile.webp' %}" type="image/webp">
+      <source media="(max-width: 768px)" srcset="{% static 'images/hero-archway-sunset-mobile.jpg' %}" type="image/jpeg">
+      <source srcset="{% static 'images/hero-archway-sunset-4k.webp' %}" type="image/webp">
+      <img src="{% static 'images/hero-archway-sunset-4k.jpg' %}" alt="The Kharka Resort Sunset Archway" class="hero-poster-img" style="width:100%; height:100%; object-fit:cover; object-position:center; display:block;" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="hero-poster-scrim" style="position:absolute; inset:0; background: linear-gradient(90deg, rgba(8, 20, 13, 0.72) 0%, rgba(8, 20, 13, 0.45) 55%, rgba(8, 20, 13, 0.28) 100%), linear-gradient(180deg, rgba(8, 20, 13, 0.35) 0%, rgba(8, 20, 13, 0.62) 100%); pointer-events:none;"></div>
+  </div>
+
+  <div class="container hero-content" style="position:relative; z-index:4;">
+    <div class="hero-top-meta-row">
+      <div class="hero-badge">
+        <span class="material-symbols-outlined" style="font-size:1.1rem; color:var(--color-gold-400);">nature_people</span>
+        <span>Bhimdatta Municipality, Kanchanpur</span>
+      </div>
+    </div>
+
+    <h1 class="hero-title">
+      Where Serenity Meets <br>
+      <span class="typewriter-text" id="typewriterText" data-words='["Natural Elegance.", "Tranquil Garden Dining.", "Live Acoustic Evenings.", "Peaceful Nature Retreats."]'>Natural Elegance.</span>
+      <span class="typewriter-cursor">|</span>
+    </h1>
+    <p class="hero-subtitle">{{ resort.hero_subtitle|default:"Experience authentic Far-Western hospitality, illuminated brick garden walkways, cozy restaurant dining, and peaceful nature spaces in Mahendranagar." }}</p>
+    
+    <div class="hero-cta-group">
+      <a href="{% url 'dining:menu' %}" class="btn btn-primary btn-lg">
+        <span class="material-symbols-outlined">restaurant_menu</span> Explore Food & Menu
+      </a>
+      <a href="{% url 'facilities:list' %}" class="btn btn-outline-gold btn-lg">
+        <span class="material-symbols-outlined">deck</span> Explore Facilities
+      </a>
+      <a href="{% url 'facilities:upcoming' %}" class="btn btn-outline-gold btn-lg">
+        <span class="material-symbols-outlined">hourglass_top</span> Upcoming Facilities
+      </a>
+    </div>
+
+    <div class="hero-quick-stats">
+      <div class="stat-item">
+        <span class="stat-value">100%</span>
+        <span class="stat-label">Nature-Immersed Walkways</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">Fresh</span>
+        <span class="stat-label">Draft Beer & Dining</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">Live</span>
+        <span class="stat-label">Music & Jamming Stage</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">Artistic</span>
+        <span class="stat-label">Starry Night Lounge</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Guest Testimonials: Continuous Left-to-Right Slider & Direct Review + Photo Upload (Right Below Hero Section) -->
+<section class="section reviews-ltr-section" id="guest-reviews" style="overflow:hidden; background: linear-gradient(180deg, var(--color-sand-50) 0%, #FFFFFF 50%, var(--color-sand-100) 100%); border-bottom: 1px solid var(--color-sand-200);">
+  <div class="container">
+    <div class="reviews-header-row">
+      <div class="section-header" style="margin-bottom: 0; text-align: left; margin-left: 0;">
+        <span class="section-subtitle">Verified Guest Experiences</span>
+        <h2>Stories & Reviews from Our Guests</h2>
+        <p class="section-description" style="margin-bottom:0;">Real photos and moments shared by visitors, diners, families, and travelers at The Kharka Resort.</p>
+      </div>
+
+      <div class="reviews-header-cta">
+        <button type="button" class="btn btn-primary" id="btnToggleReviewUpload" aria-expanded="false">
+          <span class="material-symbols-outlined">add_a_photo</span>
+          <span>Write / Upload Review & Photo</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Guest Review & Photo Upload Drawer -->
+    <div class="review-upload-drawer" id="reviewUploadDrawer" aria-hidden="true">
+      <div class="review-upload-card">
+        <div class="review-upload-card-head">
+          <div>
+            <span class="section-subtitle" style="margin-bottom:0.2rem;">Share Your Experience</span>
+            <h3 style="margin:0; font-size:1.35rem; color:var(--color-forest-900);">Upload Your Review & Experience Photo</h3>
+          </div>
+          <button type="button" class="review-upload-close" id="btnCloseReviewUpload" aria-label="Close review form">✕</button>
+        </div>
+
+        <form id="guestReviewUploadForm" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="review-upload-split-layout">
+            <!-- Left Column: Form Inputs -->
+            <div>
+              <!-- Interactive 5-Star Selector -->
+              <div style="margin-bottom:1.1rem;">
+                <label class="form-label" style="display:block; margin-bottom:0.35rem;">Your Rating *</label>
+                <div class="star-rating-picker" id="starRatingPicker" role="radiogroup" aria-label="Star Rating">
+                  <button type="button" class="star-pick-btn active" data-value="1" aria-label="1 Star">★</button>
+                  <button type="button" class="star-pick-btn active" data-value="2" aria-label="2 Stars">★</button>
+                  <button type="button" class="star-pick-btn active" data-value="3" aria-label="3 Stars">★</button>
+                  <button type="button" class="star-pick-btn active" data-value="4" aria-label="4 Stars">★</button>
+                  <button type="button" class="star-pick-btn active" data-value="5" aria-label="5 Stars">★</button>
+                  <span class="star-rating-label" id="starRatingLabel">5 / 5 — Exceptional Experience</span>
+                </div>
+                <input type="hidden" name="rating" id="reviewRatingInput" value="5">
+              </div>
+
+              <div class="responsive-subgrid-2" style="margin-bottom:1rem;">
+                <div>
+                  <label class="form-label" for="revGuestName">Your Name *</label>
+                  <input type="text" name="guest_name" id="revGuestName" class="form-input" placeholder="e.g. Suman Bhatta" required>
+                </div>
+                <div>
+                  <label class="form-label" for="revGuestLocation">City / Location</label>
+                  <input type="text" name="guest_location" id="revGuestLocation" class="form-input" placeholder="e.g. Mahendranagar, Kanchanpur">
+                </div>
+              </div>
+
+              <div style="margin-bottom:1rem;">
+                <label class="form-label" for="revGuestType">Visit Experience</label>
+                <select name="guest_type" id="revGuestType" class="form-select">
+                  <option value="Garden Dining & Bar">🌿 Garden Dining & Bar</option>
+                  <option value="Family Gathering">👨‍👩‍👧‍👦 Family Gathering</option>
+                  <option value="Live Acoustic Evening">🎵 Live Acoustic Evening</option>
+                  <option value="Couples & Friends Outing">✨ Couples & Friends Outing</option>
+                  <option value="Celebration & Event">🎉 Celebration & Event</option>
+                </select>
+              </div>
+
+              <div style="margin-bottom:0.5rem;">
+                <label class="form-label" for="revComment">Your Review *</label>
+                <textarea name="comment" id="revComment" class="form-textarea" rows="3" placeholder="Tell us about the food, garden ambiance, live music, or hospitality..." required></textarea>
+              </div>
+            </div>
+
+            <!-- Right Column: Visual Review Photo Upload Dropzone & Live Preview -->
+            <div class="review-photo-upload-column">
+              <label class="form-label" style="display:block; margin-bottom:0.35rem;">Upload Review Photo (Dish / Garden / Moment)</label>
+              <input type="file" name="avatar" id="revPhotoUpload" accept="image/*" class="review-file-input">
+
+              <label for="revPhotoUpload" class="review-image-dropzone" id="revPhotoDropzone">
+                <!-- Default Empty Upload Prompt -->
+                <div class="dropzone-empty-state" id="revDropzoneEmpty">
+                  <div class="dropzone-camera-badge">
+                    <span class="material-symbols-outlined" style="font-size:2rem; color:var(--color-gold-600);">add_a_photo</span>
+                  </div>
+                  <strong style="font-size:0.95rem; color:var(--color-forest-900); display:block; margin-top:0.5rem;">Tap or Drag to Upload Review Photo</strong>
+                  <span id="revPhotoFileName" style="font-size:0.78rem; color:var(--color-charcoal-500); margin-top:0.2rem; display:block;">Supports JPG, PNG, WEBP from phone or PC</span>
+                </div>
+
+                <!-- Live Uploaded Image Preview Card -->
+                <div class="dropzone-preview-state" id="revDropzonePreviewWrap" style="display:none;">
+                  <img id="revPhotoPreview" class="review-photo-large-preview" alt="Uploaded Review Photo Preview">
+                  <div class="dropzone-preview-overlay">
+                    <span class="material-symbols-outlined" style="font-size:1rem;">edit</span>
+                    <span>Tap to Change Photo</span>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; margin-top:1.1rem; padding-top:1rem; border-top:1px solid var(--color-sand-200);">
+            <span id="reviewSubmitFeedback" style="font-size:0.86rem; font-weight:600; color:var(--color-forest-700);"></span>
+            <button type="submit" class="btn btn-primary" id="btnSubmitReview">
+              <span class="material-symbols-outlined">publish</span>
+              <span>Publish Review & Photo Now</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Continuous Left-to-Right Always-Moving Marquee Slider -->
+  <div class="reviews-ltr-marquee-viewport" aria-label="Live Guest Reviews Stream">
+    <div class="reviews-ltr-marquee-track" id="reviewsLtrTrack">
+      <!-- Track Group 1 -->
+      <div class="reviews-ltr-group" id="reviewsGroupPrimary">
+        {% for item in testimonials %}
+        <article class="review-ltr-card">
+          <div class="review-card-photo-banner">
+            {% if item.avatar %}
+            <img src="{{ item.avatar.url }}" alt="Review photo by {{ item.guest_name }}" class="review-card-banner-img" loading="lazy">
+            {% elif forloop.counter0|divisibleby:5 %}
+            <img src="{% static 'images/photo2-garden-walkway.webp' %}" onerror="this.onerror=null;this.src='{% static 'images/photo2-garden-walkway.jpg' %}'" alt="Garden Walkway at The Kharka Resort" class="review-card-banner-img" loading="lazy">
+            {% elif forloop.counter0|divisibleby:4 %}
+            <img src="{% static 'images/photo3-restaurant-interior.webp' %}" onerror="this.onerror=null;this.src='{% static 'images/photo3-restaurant-interior.jpg' %}'" alt="Timur Restaurant & Bar" class="review-card-banner-img" loading="lazy">
+            {% elif forloop.counter0|divisibleby:3 %}
+            <img src="{% static 'images/photo4-outdoor-lounge.webp' %}" onerror="this.onerror=null;this.src='{% static 'images/photo4-outdoor-lounge.jpg' %}'" alt="Starry Night Outdoor Lounge" class="review-card-banner-img" loading="lazy">
+            {% elif forloop.counter0|divisibleby:2 %}
+            <img src="{% static 'images/photo1-music-stage.webp' %}" onerror="this.onerror=null;this.src='{% static 'images/photo1-music-stage.jpg' %}'" alt="Live Acoustic Music Stage" class="review-card-banner-img" loading="lazy">
+            {% else %}
+            <img src="{% static 'images/photo5-restaurant-wide-ambience.webp' %}" onerror="this.onerror=null;this.src='{% static 'images/photo5-restaurant-wide-ambience.jpg' %}'" alt="The Kharka Resort Dining Ambiance" class="review-card-banner-img" loading="lazy">
+            {% endif %}
+            <span class="review-verified-pill review-banner-badge">
+              <span class="material-symbols-outlined" style="font-size:0.85rem;">verified</span> Verified Guest
+            </span>
+          </div>
+
+          <div class="review-card-content-body">
+            <div class="review-ltr-top">
+              <div class="review-ltr-stars" aria-label="{{ item.rating }} out of 5 stars">
+                {% for i in "12345" %}
+                {% if forloop.counter <= item.rating %}★{% else %}☆{% endif %}
+                {% endfor %}
+              </div>
+              <span style="font-size:0.74rem; color:var(--color-charcoal-400); font-weight:600;">{{ item.stay_date|default:"Recent Visit" }}</span>
+            </div>
+
+            <p class="review-ltr-quote">“{{ item.comment }}”</p>
+
+            <div class="review-ltr-author">
+              {% if item.avatar %}
+              <img src="{{ item.avatar.url }}" alt="{{ item.guest_name }}" class="review-ltr-avatar-img" loading="lazy">
+              {% else %}
+              <div class="author-avatar-badge">{{ item.guest_name|slice:":1"|upper }}</div>
+              {% endif %}
+              <div class="review-ltr-author-info">
+                <strong class="author-name">{{ item.guest_name }}</strong>
+                <span class="author-meta">{{ item.guest_location }}{% if item.guest_type %} • {{ item.guest_type }}{% endif %}</span>
+              </div>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      <!-- Track Group 2 (Seamless Infinite Loop Clone for Non-Stop Left-to-Right Motion) -->
+      <div class="reviews-ltr-group" id="reviewsGroupClone" aria-hidden="true">
+        {% for item in testimonials %}
+        <article class="review-ltr-card">
+          <div class="review-card-photo-banner">
+            {% if item.avatar %}
+            <img src="{{ item.avatar.url }}" alt="Review photo by {{ item.guest_name }}" class="review-card-banner-img" loading="lazy">
+            {% elif forloop.counter0|divisibleby:5 %}
+            <img src="{% static 'images/photo2-garden-walkway.webp' %}" onerror="this.onerror=null;this.src='{% static 'images/photo2-garden-walkway.jpg' %}'" alt="Garden Walkway at The Kharka Resort" class="review-card-banner-img" loading="lazy">
+            {% elif forloop.counter0|divisibleby:4 %}
+            <img src="{% static 'images/photo3-restaurant-interior.webp' %}" onerror="this.onerror=null;this.src='{% static 'images/photo3-restaurant-interior.jpg' %}'" alt="Timur Restaurant & Bar" class="review-card-banner-img" loading="lazy">
+            {% elif forloop.counter0|divisibleby:3 %}
+            <img src="{% static 'images/photo4-outdoor-lounge.webp' %}" onerror="this.onerror=null;this.src='{% static 'images/photo4-outdoor-lounge.jpg' %}'" alt="Starry Night Outdoor Lounge" class="review-card-banner-img" loading="lazy">
+            {% elif forloop.counter0|divisibleby:2 %}
+            <img src="{% static 'images/photo1-music-stage.webp' %}" onerror="this.onerror=null;this.src='{% static 'images/photo1-music-stage.jpg' %}'" alt="Live Acoustic Music Stage" class="review-card-banner-img" loading="lazy">
+            {% else %}
+            <img src="{% static 'images/photo5-restaurant-wide-ambience.webp' %}" onerror="this.onerror=null;this.src='{% static 'images/photo5-restaurant-wide-ambience.jpg' %}'" alt="The Kharka Resort Dining Ambiance" class="review-card-banner-img" loading="lazy">
+            {% endif %}
+            <span class="review-verified-pill review-banner-badge">
+              <span class="material-symbols-outlined" style="font-size:0.85rem;">verified</span> Verified Guest
+            </span>
+          </div>
+
+          <div class="review-card-content-body">
+            <div class="review-ltr-top">
+              <div class="review-ltr-stars">
+                {% for i in "12345" %}
+                {% if forloop.counter <= item.rating %}★{% else %}☆{% endif %}
+                {% endfor %}
+              </div>
+              <span style="font-size:0.74rem; color:var(--color-charcoal-400); font-weight:600;">{{ item.stay_date|default:"Recent Visit" }}</span>
+            </div>
+
+            <p class="review-ltr-quote">“{{ item.comment }}”</p>
+
+            <div class="review-ltr-author">
+              {% if item.avatar %}
+              <img src="{{ item.avatar.url }}" alt="{{ item.guest_name }}" class="review-ltr-avatar-img" loading="lazy">
+              {% else %}
+              <div class="author-avatar-badge">{{ item.guest_name|slice:":1"|upper }}</div>
+              {% endif %}
+              <div class="review-ltr-author-info">
+                <strong class="author-name">{{ item.guest_name }}</strong>
+                <span class="author-meta">{{ item.guest_location }}{% if item.guest_type %} • {{ item.guest_type }}{% endif %}</span>
+              </div>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Nature Experience Section — Prioritizing Photo 2 (Garden Walkway) -->
+<section class="section reveal-on-scroll" style="padding: 4.5rem 0 3.5rem; background: linear-gradient(180deg, #FFFFFF 0%, var(--color-sand-50) 100%);">
+  <div class="container">
+    <div class="editorial-showcase-grid">
+      <div class="editorial-text-col">
+        <div class="experience-pill">
+          <span class="material-symbols-outlined" style="font-size:1.05rem; color:var(--color-gold-500);">spa</span>
+          <span>Signature Nature Pathway</span>
+        </div>
+        <h2 class="editorial-heading">Signature Brick Garden Walkway</h2>
+        <p class="editorial-lead">
+          Take a serene evening stroll through our signature pathway framed by rustic brick cottage architecture, tropical greenery, and warm hanging festoon string lights.
+        </p>
+        <p class="editorial-body">
+          Immerse yourself in peaceful birdsong, lush bamboo canopies, and unhurried natural tranquility in the heart of Mahendranagar.
+        </p>
+
+        <!-- Feature Points -->
+        <div class="experience-highlights">
+          <div class="highlight-box">
+            <div class="highlight-icon">
+              <span class="material-symbols-outlined">lightbulb</span>
+            </div>
+            <div>
+              <strong>Warm String Illumination</strong>
+              <span>Festoon fairy lights throughout evening paths</span>
+            </div>
+          </div>
+          <div class="highlight-box">
+            <div class="highlight-icon">
+              <span class="material-symbols-outlined">park</span>
+            </div>
+            <div>
+              <strong>Lush Bamboo & Flora</strong>
+              <span>Surrounded by local Far-Western botanical gardens</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="editorial-actions">
+          <a href="{% url 'core:about' %}" class="btn btn-forest">
+            <span>Read Our Story</span> <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+          <a href="{% url 'core:gallery' %}" class="btn btn-outline-forest">
+            <span>View Full Gallery</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="editorial-visual-col">
+        <div class="editorial-stacked-frame">
+          <div class="editorial-img-frame master-photo-frame">
+            <picture>
+              <source srcset="{% static 'images/photo2-garden-walkway.webp' %}" type="image/webp">
+              <img src="{% static 'images/photo2-garden-walkway.jpg' %}" alt="Garden pathway with brick wall and hanging string lights at The Kharka Resort" class="responsive-resort-img" loading="eager" width="800" height="600">
+            </picture>
+            <div class="frame-caption-tag">
+              <span class="material-symbols-outlined" style="font-size:1rem;">photo_camera</span>
+              <span>The Kharka Garden Walkway</span>
+            </div>
+          </div>
+          <div class="floating-accent-badge">
+            <span class="badge-num">100%</span>
+            <span class="badge-text">Natural Atmosphere</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Restaurant & Dining Section — Photo 3 (Restaurant Interior) -->
+<section class="section section-dark reveal-on-scroll" style="padding: 4.5rem 0 4rem; position:relative; overflow:hidden;">
+  <div class="dining-backdrop-glow"></div>
+  <div class="container" style="position:relative; z-index:2;">
+    <div class="editorial-showcase-grid reversed-grid">
+      <div class="editorial-visual-col">
+        <div class="editorial-img-frame master-photo-frame dining-spotlight-frame">
+          <picture>
+            <source srcset="{% static 'images/photo3-restaurant-interior.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo3-restaurant-interior.jpg' %}" alt="Restaurant interior with bar counter, exposed brick wall, and vintage lights" class="responsive-resort-img" loading="lazy">
+          </picture>
+          <div class="frame-caption-tag dark-caption-tag">
+            <span class="material-symbols-outlined" style="font-size:1rem;">wine_bar</span>
+            <span>Indoor Restaurant & Timber Bar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-text-col">
+        <div class="experience-pill pill-gold">
+          <span class="material-symbols-outlined" style="font-size:1.05rem; color:var(--color-gold-400);">restaurant</span>
+          <span>Authentic Hospitality & Bar</span>
+        </div>
+        <h2 class="editorial-heading text-white">Warm Exposed Brick & Rustic Timber Bar</h2>
+        <p class="editorial-lead text-sand">
+          Step inside our warmly illuminated restaurant featuring custom vintage cage pendant lighting, an authentic stone-textured bar counter, and comfortable low seating.
+        </p>
+        <p class="editorial-body text-sand-dim">
+          Enjoy authentic Nepali specialties, hot tandoor grills, and fresh drinks in a cozy, unhurried indoor ambiance.
+        </p>
+
+        <!-- Feature Points -->
+        <div class="experience-highlights dark-highlights">
+          <div class="highlight-box dark-box">
+            <div class="highlight-icon gold-icon">
+              <span class="material-symbols-outlined">local_bar</span>
+            </div>
+            <div>
+              <strong style="color:#FFFFFF;">Curated Beverages</strong>
+              <span style="color:var(--color-sand-300);">Fresh draft beers, mocktails & chillers</span>
+            </div>
+          </div>
+          <div class="highlight-box dark-box">
+            <div class="highlight-icon gold-icon">
+              <span class="material-symbols-outlined">outdoor_grill</span>
+            </div>
+            <div>
+              <strong style="color:#FFFFFF;">Sizzling Tandoor & Sekuwa</strong>
+              <span style="color:var(--color-sand-300);">Live charcoal cooked Far-Western grills</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="editorial-actions">
+          <a href="{% url 'dining:menu' %}" class="btn btn-primary">
+            <span>Explore Menu</span> <span class="material-symbols-outlined">restaurant_menu</span>
+          </a>
+          <a href="{% url 'bookings:inquire' %}?type=dining" class="btn btn-outline-gold">
+            <span>Table Inquiry</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Dedicated Kharka Resort TikTok Videos Section (CMS-Managed Vertical 9:16 Showcase) -->
+{% if tiktok_videos %}
+<section class="section tiktok-showcase-section" id="kharka-tiktok-videos">
+  <div class="container">
+    <div class="tiktok-header-bar">
+      <div>
+        <div class="tiktok-brand-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.27 1.76-.23.85-.09 1.8.38 2.54.49.77 1.36 1.25 2.27 1.29 1.12.07 2.23-.42 2.89-1.34.42-.55.65-1.24.67-1.93.06-3.87.03-7.75.04-11.62.01-.19.01-.39.02-.58z"/>
+          </svg>
+          <span>Official TikTok Moments • @kharkaresort</span>
+        </div>
+        <h2 class="tiktok-section-title">Kharka Resort TikTok Videos</h2>
+        <p class="tiktok-section-sub">Watch real evening garden lights, acoustic music nights, and culinary moments from our official TikTok.</p>
+      </div>
+
+      <div class="tiktok-header-controls">
+        <div class="tiktok-nav-arrows">
+          <button type="button" class="tiktok-slide-arrow" id="tiktokSlidePrev" aria-label="Previous TikTok videos">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <button type="button" class="tiktok-slide-arrow" id="tiktokSlideNext" aria-label="Next TikTok videos">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+        </div>
+        <a href="{{ resort.tiktok_url|default:'https://www.tiktok.com/@kharkaresort' }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-forest btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.27 1.76-.23.85-.09 1.8.38 2.54.49.77 1.36 1.25 2.27 1.29 1.12.07 2.23-.42 2.89-1.34.42-.55.65-1.24.67-1.93.06-3.87.03-7.75.04-11.62.01-.19.01-.39.02-.58z"/></svg>
+          <span>Follow @kharkaresort</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Horizontal Responsive Row of Vertical 9:16 TikTok Video Cards -->
+    <div class="tiktok-cards-track" id="tiktokCardsTrack">
+      {% for video in tiktok_videos %}
+      <article class="tiktok-vertical-card"
+               data-tiktok-url="{{ video.video_url }}"
+               data-clean-url="{{ video.clean_tiktok_url }}"
+               data-embed-url="{{ video.embed_url }}"
+               data-video-id="{{ video.embed_id }}">
+        <!-- 9:16 Vertical Media Frame -->
+        <div class="tiktok-card-media-frame">
+          <!-- Thumbnail / Poster Fallback Layer (Updated dynamically via TikTok oEmbed API when available) -->
+          {% if video.poster_image %}
+          <img src="{{ video.poster_image.url }}" alt="{{ video.caption|default:video.title }}" class="tiktok-card-thumb" loading="lazy">
+          {% elif forloop.counter == 1 %}
+          <img src="{% static 'images/photo2-garden-walkway.webp' %}" onerror="this.onerror=null;this.src='{% static 'images/photo2-garden-walkway.jpg' %}'" alt="{{ video.caption|default:video.title }}" class="tiktok-card-thumb" loading="lazy">
+          {% elif forloop.counter == 2 %}
+          <img src="{% static 'images/photo4-outdoor-lounge.webp' %}" onerror="this.onerror=null;this.src='{% static 'images/photo4-outdoor-lounge.jpg' %}'" alt="{{ video.caption|default:video.title }}" class="tiktok-card-thumb" loading="lazy">
+          {% elif forloop.counter == 3 %}
+          <img src="{% static 'images/photo1-music-stage.webp' %}" onerror="this.onerror=null;this.src='{% static 'images/photo1-music-stage.jpg' %}'" alt="{{ video.caption|default:video.title }}" class="tiktok-card-thumb" loading="lazy">
+          {% else %}
+          <img src="{% static 'images/photo3-restaurant-interior.webp' %}" onerror="this.onerror=null;this.src='{% static 'images/photo3-restaurant-interior.jpg' %}'" alt="{{ video.caption|default:video.title }}" class="tiktok-card-thumb" loading="lazy">
+          {% endif %}
+
+          <!-- Official Muted TikTok Embed Player Container (Activated only when verified by oEmbed or preview click) -->
+          <div class="tiktok-card-embed-holder" aria-hidden="true"></div>
+
+          <!-- Top Bar: Username Pill & TikTok Badge -->
+          <div class="tiktok-card-top-bar">
+            <span class="tiktok-username-tag">{{ video.tiktok_username }}</span>
+            <span class="tiktok-platform-icon" title="Official TikTok Video">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.27 1.76-.23.85-.09 1.8.38 2.54.49.77 1.36 1.25 2.27 1.29 1.12.07 2.23-.42 2.89-1.34.42-.55.65-1.24.67-1.93.06-3.87.03-7.75.04-11.62.01-.19.01-.39.02-.58z"/>
+              </svg>
+            </span>
+          </div>
+
+          <!-- Center Play / Watch Exact Video Overlay Link (Opens EXACT TikTok Video URL in New Tab) -->
+          <a href="{{ video.video_url }}"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="tiktok-card-exact-link"
+             aria-label="Watch {{ video.caption|default:video.title }} on TikTok (Opens in new tab)">
+            <div class="tiktok-play-circle">
+              <span class="material-symbols-outlined" style="font-size:1.75rem;">play_arrow</span>
+            </div>
+          </a>
+
+          <!-- Bottom Caption & Muted Status / Watch Link Overlay -->
+          <div class="tiktok-card-bottom-overlay">
+            <p class="tiktok-card-caption">{{ video.caption|default:video.title }}</p>
+            <div class="tiktok-card-bottom-actions">
+              <a href="{{ video.video_url }}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="tiktok-watch-exact-pill">
+                <span>Watch on TikTok</span>
+                <span class="material-symbols-outlined" style="font-size:0.95rem;">open_in_new</span>
+              </a>
+              <button type="button"
+                      class="tiktok-mute-preview-btn"
+                      title="Preview Muted Video"
+                      aria-label="Preview Muted Video"
+                      style="display:none;">
+                <span class="material-symbols-outlined" style="font-size:1rem;">volume_off</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const track = document.getElementById('tiktokCardsTrack');
+  const prevBtn = document.getElementById('tiktokSlidePrev');
+  const nextBtn = document.getElementById('tiktokSlideNext');
+  const cards = document.querySelectorAll('.tiktok-vertical-card');
+
+  if (prevBtn && track) {
+    prevBtn.addEventListener('click', () => {
+      track.scrollBy({ left: -280, behavior: 'smooth' });
+    });
+  }
+  if (nextBtn && track) {
+    nextBtn.addEventListener('click', () => {
+      track.scrollBy({ left: 280, behavior: 'smooth' });
+    });
+  }
+
+  // Autoplay muted TikTok video embeds when visible, while keeping exact TikTok video link clickable
+  function startTikTokAutoplay(card) {
+    if (!card || card.classList.contains('is-previewing')) return;
+    const embedUrl = card.getAttribute('data-embed-url');
+    const embedHolder = card.querySelector('.tiktok-card-embed-holder');
+    if (!embedUrl || !embedHolder) return;
+
+    card.classList.add('is-previewing');
+    embedHolder.innerHTML = `<iframe src="${embedUrl}" class="tiktok-inline-iframe" loading="lazy" allow="autoplay; encrypted-media;" allowfullscreen title="TikTok Muted Autoplay" style="pointer-events:none;"></iframe>`;
+  }
+
+  if ('IntersectionObserver' in window && cards.length > 0) {
+    const tiktokObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          startTikTokAutoplay(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '100px' });
+
+    cards.forEach(card => tiktokObserver.observe(card));
+  } else {
+    cards.forEach(card => startTikTokAutoplay(card));
+  }
+
+  // Hydrate each TikTok card with actual TikTok thumbnail, author & caption via official TikTok oEmbed API
+  cards.forEach(async (card) => {
+    const tiktokUrl = card.getAttribute('data-tiktok-url');
+    if (!tiktokUrl || !tiktokUrl.includes('tiktok.com')) return;
+
+    const thumbImg = card.querySelector('.tiktok-card-thumb');
+    const captionEl = card.querySelector('.tiktok-card-caption');
+    const userEl = card.querySelector('.tiktok-username-tag');
+
+    try {
+      const oembedRes = await fetch(`https://www.tiktok.com/oembed?url=${encodeURIComponent(tiktokUrl)}`);
+      if (!oembedRes.ok) return;
+      const meta = await oembedRes.json();
+
+      if (meta.thumbnail_url && thumbImg) {
+        thumbImg.src = meta.thumbnail_url;
+      }
+      if (meta.author_unique_id && userEl) {
+        userEl.textContent = `@${meta.author_unique_id}`;
+      }
+      if (meta.title && captionEl && (!captionEl.textContent || captionEl.textContent.trim().length < 4)) {
+        captionEl.textContent = meta.title;
+      }
+    } catch (err) {
+      // Fallback: Keeps thumbnail + clickable link to the exact TikTok video URL
+    }
+  });
+});
+</script>
+{% endif %}
+
+<!-- Outdoor Lounge & Live Music Showcase — Photo 4 (Outdoor Lounge) & Photo 1 (Music Stage) -->
+<section class="section reveal-on-scroll">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-subtitle">Entertainment & Relaxation</span>
+      <h2>Artistic Lounges & Live Music</h2>
+      <p class="section-description">Handcrafted murals, live jam sessions, and peaceful open-air relaxation.</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- Photo 4: Outdoor Lounge -->
+      <article class="card">
+        <div class="card-img-wrapper" style="aspect-ratio:16/11;">
+          <picture>
+            <source srcset="{% static 'images/photo4-outdoor-lounge.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo4-outdoor-lounge.jpg' %}" alt="Outdoor relaxation lounge booth with Starry Night mural backdrop and dining table" class="responsive-resort-img" loading="lazy">
+          </picture>
+          <span class="card-badge badge-available">Relaxation Space</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Starry Night Outdoor Lounge</h3>
+          <p class="card-text">
+            A distinctive sheltered garden seating area adorned with a handcrafted Van Gogh mural, pebble courtyard flooring, and lush tropical greenery.
+          </p>
+          <a href="{% url 'facilities:list' %}" class="btn btn-outline-forest btn-sm">
+            <span>Explore Lounge</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Photo 1: Music Stage -->
+      <article class="card">
+        <div class="card-img-wrapper" style="aspect-ratio:16/11;">
+          <picture>
+            <source srcset="{% static 'images/photo1-music-stage.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo1-music-stage.jpg' %}" alt="Covered live music performance stage with rock band mural and drum kit" class="responsive-resort-img" loading="lazy">
+          </picture>
+          <span class="card-badge badge-available">Live Entertainment</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Live Acoustic & Jamming Stage</h3>
+          <p class="card-text">
+            Our covered performance venue complete with rock art mural, drum kit, and warm hanging bulbs—perfect for musical evenings and celebrations.
+          </p>
+          <a href="{% url 'core:events' %}" class="btn btn-outline-forest btn-sm">
+            <span>Event & Music Details</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Critical Facility Status Section: Full Facilities Overview -->
+<section class="section" style="padding-top:2.5rem;">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-subtitle">Transparent Status</span>
+      <h2>Resort Facilities & Services</h2>
+      <p class="section-description">A transparent overview of open facilities and upcoming developments.</p>
+    </div>
+
+    <div class="grid-3">
+      {% for facility in featured_facilities %}
+      <article class="card">
+        <div class="card-img-wrapper">
+          <picture>
+            {% if 'walkway' in facility.slug or 'garden' in facility.slug %}
+            <source srcset="{% static 'images/photo2-garden-walkway.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo2-garden-walkway.jpg' %}" alt="{{ facility.name }}" class="responsive-resort-img" loading="lazy">
+            {% elif 'restaurant' in facility.slug or 'bar' in facility.slug or 'dining' in facility.slug %}
+            <source srcset="{% static 'images/photo3-restaurant-interior.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo3-restaurant-interior.jpg' %}" alt="{{ facility.name }}" class="responsive-resort-img" loading="lazy">
+            {% elif 'starry' in facility.slug or 'lounge' in facility.slug %}
+            <source srcset="{% static 'images/photo4-outdoor-lounge.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo4-outdoor-lounge.jpg' %}" alt="{{ facility.name }}" class="responsive-resort-img" loading="lazy">
+            {% elif 'music' in facility.slug or 'stage' in facility.slug or 'event' in facility.slug %}
+            <source srcset="{% static 'images/photo1-music-stage.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo1-music-stage.jpg' %}" alt="{{ facility.name }}" class="responsive-resort-img" loading="lazy">
+            {% else %}
+            <source srcset="{% static 'images/photo2-garden-walkway.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo2-garden-walkway.jpg' %}" alt="{{ facility.name }}" class="responsive-resort-img" loading="lazy">
+            {% endif %}
+          </picture>
+          
+          {% if facility.status == 'available' %}
+          <span class="card-badge badge-available">Open & Available</span>
+          {% elif facility.status == 'under_construction' %}
+          <span class="card-badge badge-upcoming">Under Construction</span>
+          {% elif facility.status == 'planned' %}
+          <span class="card-badge badge-planned">Planned Expansion</span>
+          {% endif %}
+        </div>
+        <div class="card-body">
+          <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.35rem;">
+            <span class="material-symbols-outlined text-gold" style="font-size:1.3rem;">{{ facility.icon }}</span>
+            <h3 class="card-title" style="margin-bottom:0; font-size:1.15rem;">{{ facility.name }}</h3>
+          </div>
+          <p class="card-text">{{ facility.tagline }}</p>
+
+          {% if facility.status == 'under_construction' or facility.status == 'planned' %}
+          <div style="background:var(--color-sand-100); padding:0.6rem 0.8rem; border-radius:var(--radius-sm); border-left:3px solid var(--color-gold-500); margin-bottom:0.8rem; font-size:0.82rem;">
+            <strong>Status:</strong> {{ facility.construction_progress_note|default:"Civil & structural development underway." }}
+            {% if facility.estimated_opening %}
+            <div style="margin-top:0.2rem; color:var(--color-gold-600); font-weight:600;">{{ facility.estimated_opening }}</div>
+            {% endif %}
+          </div>
+          <a href="{% url 'bookings:inquire' %}?type=upcoming_facility&facility={{ facility.name|urlencode }}" class="btn btn-outline-forest btn-sm" style="width:100%;">
+            <span class="material-symbols-outlined" style="font-size:0.95rem;">notifications</span> Notify Me Upon Opening
+          </a>
+          {% else %}
+          <a href="{% url 'facilities:detail' facility.slug %}" class="btn btn-forest btn-sm" style="width:100%;">
+            <span>Explore Details</span>
+          </a>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <!-- Coming Soon Banner -->
+    <div class="notice-box" style="margin-top:2rem;">
+      <div class="notice-header">
+        <span class="material-symbols-outlined" style="font-size:1.4rem;">construction</span>
+        <h3 style="margin-bottom:0; font-size:1.15rem; color:var(--color-gold-600);">Coming Soon at The Kharka Resort</h3>
+      </div>
+      <p class="notice-text">
+        We believe in complete transparency. Our luxury swimming pool, children’s splash zone, and grand banquet conference hall are currently under active development.
+      </p>
+      <div style="margin-top:0.8rem;">
+        <a href="{% url 'facilities:upcoming' %}" class="btn btn-primary btn-sm">
+          <span>Read Construction Updates</span> <span class="material-symbols-outlined" style="font-size:1rem;">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Garden Dining & Culinary Showcase -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;">
+      <div>
+        <span class="section-subtitle">Authentic Flavors</span>
+        <h2>Garden Dining & Terai Specialties</h2>
+        <p style="font-size:1.05rem; margin-top:1.2rem;">
+          Dine under lush trees with gentle evening lights. From traditional Thakali thalis to sizzling charcoal chicken sekuwa and refreshing mint coolers, our chefs prepare meals fresh to order.
+        </p>
+        
+        <div class="responsive-subgrid-2" style="margin:1.75rem 0;">
+          <div style="background:rgba(255,255,255,0.06); padding:1.2rem; border-radius:var(--radius-sm); border:1px solid rgba(212,163,89,0.2);">
+            <h4 style="color:var(--color-gold-300); margin-bottom:0.3rem;">Nepali & Terai Thali</h4>
+            <p style="font-size:0.85rem; color:var(--color-sand-300); margin:0;">Organic regional rice, black dal, gundruk & local spices.</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.06); padding:1.2rem; border-radius:var(--radius-sm); border:1px solid rgba(212,163,89,0.2);">
+            <h4 style="color:var(--color-gold-300); margin-bottom:0.3rem;">Garden BBQ Sekuwa</h4>
+            <p style="font-size:0.85rem; color:var(--color-sand-300); margin:0;">Charcoal grilled tender chicken skewers and paneer tikka.</p>
+          </div>
+        </div>
+
+        <div class="editorial-actions">
+          <a href="{% url 'dining:menu' %}" class="btn btn-primary">
+            <span>Explore Full Menu</span> <span class="material-symbols-outlined">restaurant_menu</span>
+          </a>
+          <a href="{% url 'bookings:inquire' %}?type=dining" class="btn btn-outline-gold">
+            <span>Table Inquiry</span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div style="border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-xl); border:2px solid rgba(212,163,89,0.4);">
+          <img src="{% static 'images/garden-dining.jpg' %}" alt="The Kharka Resort Garden Dining" style="width:100%; height:auto;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const toggleBtn = document.getElementById('btnToggleReviewUpload');
+  const closeBtn = document.getElementById('btnCloseReviewUpload');
+  const drawer = document.getElementById('reviewUploadDrawer');
+  const starBtns = document.querySelectorAll('.star-pick-btn');
+  const ratingInput = document.getElementById('reviewRatingInput');
+  const ratingLabel = document.getElementById('starRatingLabel');
+  const photoInput = document.getElementById('revPhotoUpload');
+  const photoName = document.getElementById('revPhotoFileName');
+  const photoPreview = document.getElementById('revPhotoPreview');
+  const dropzoneEmpty = document.getElementById('revDropzoneEmpty');
+  const dropzonePreviewWrap = document.getElementById('revDropzonePreviewWrap');
+  const form = document.getElementById('guestReviewUploadForm');
+  const feedback = document.getElementById('reviewSubmitFeedback');
+  const submitBtn = document.getElementById('btnSubmitReview');
+  const primaryGroup = document.getElementById('reviewsGroupPrimary');
+  const cloneGroup = document.getElementById('reviewsGroupClone');
+  const defaultFallbackBanner = "{% static 'images/photo2-garden-walkway.webp' %}";
+
+  const ratingDescriptions = {
+    1: '1 / 5 — Needs Improvement',
+    2: '2 / 5 — Fair Experience',
+    3: '3 / 5 — Good Experience',
+    4: '4 / 5 — Great Hospitality',
+    5: '5 / 5 — Exceptional Experience'
+  };
+
+  function toggleReviewDrawer(forceOpen) {
+    if (!drawer) return;
+    const isOpen = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+    drawer.classList.toggle('open', isOpen);
+    drawer.setAttribute('aria-hidden', String(!isOpen));
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) {
+      setTimeout(() => document.getElementById('revGuestName')?.focus(), 150);
+    }
+  }
+
+  if (toggleBtn) toggleBtn.addEventListener('click', () => toggleReviewDrawer());
+  if (closeBtn) closeBtn.addEventListener('click', () => toggleReviewDrawer(false));
+
+  starBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = parseInt(btn.getAttribute('data-value'), 10) || 5;
+      if (ratingInput) ratingInput.value = val;
+      if (ratingLabel) ratingLabel.textContent = ratingDescriptions[val] || '';
+      starBtns.forEach(b => {
+        const bVal = parseInt(b.getAttribute('data-value'), 10);
+        b.classList.toggle('active', bVal <= val);
+      });
+    });
+  });
+
+  if (photoInput) {
+    photoInput.addEventListener('change', () => {
+      const file = photoInput.files && photoInput.files[0];
+      if (file) {
+        if (photoName) photoName.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          if (photoPreview) {
+            photoPreview.src = e.target.result;
+          }
+          if (dropzoneEmpty) dropzoneEmpty.style.display = 'none';
+          if (dropzonePreviewWrap) dropzonePreviewWrap.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      } else {
+        if (photoName) photoName.textContent = 'Supports JPG, PNG, WEBP from phone or PC';
+        if (dropzoneEmpty) dropzoneEmpty.style.display = 'flex';
+        if (dropzonePreviewWrap) dropzonePreviewWrap.style.display = 'none';
+      }
+    });
+  }
+
+  function createReviewCardElement(r) {
+    const article = document.createElement('article');
+    article.className = 'review-ltr-card review-card-new-highlight';
+    const starsStr = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+    const bannerSrc = r.avatar_url || defaultFallbackBanner;
+    const avatarHtml = r.avatar_url
+      ? `<img src="${r.avatar_url}" alt="${r.guest_name}" class="review-ltr-avatar-img">`
+      : `<div class="author-avatar-badge">${r.initial || 'G'}</div>`;
+
+    article.innerHTML = `
+      <div class="review-card-photo-banner">
+        <img src="${bannerSrc}" alt="Review photo" class="review-card-banner-img">
+        <span class="review-verified-pill review-banner-badge">
+          <span class="material-symbols-outlined" style="font-size:0.85rem;">verified</span> Just Added
+        </span>
+      </div>
+      <div class="review-card-content-body">
+        <div class="review-ltr-top">
+          <div class="review-ltr-stars">${starsStr}</div>
+          <span style="font-size:0.74rem; color:var(--color-charcoal-400); font-weight:600;">Just Now</span>
+        </div>
+        <p class="review-ltr-quote"></p>
+        <div class="review-ltr-author">
+          ${avatarHtml}
+          <div class="review-ltr-author-info">
+            <strong class="author-name"></strong>
+            <span class="author-meta"></span>
+          </div>
+        </div>
+      </div>
+    `;
+    article.querySelector('.review-ltr-quote').textContent = `“${r.comment}”`;
+    article.querySelector('.author-name').textContent = r.guest_name;
+    article.querySelector('.author-meta').textContent = `${r.guest_location} • ${r.guest_type}`;
+    return article;
+  }
+
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (submitBtn) submitBtn.disabled = true;
+      if (feedback) {
+        feedback.style.color = 'var(--color-forest-700)';
+        feedback.textContent = 'Publishing your review & photo...';
+      }
+
+      try {
+        const formData = new FormData(form);
+        const res = await fetch('{% url "core:submit_review" %}', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          if (primaryGroup) primaryGroup.prepend(createReviewCardElement(data.review));
+          if (cloneGroup) cloneGroup.prepend(createReviewCardElement(data.review));
+          form.reset();
+          if (dropzoneEmpty) dropzoneEmpty.style.display = 'flex';
+          if (dropzonePreviewWrap) dropzonePreviewWrap.style.display = 'none';
+          if (photoName) photoName.textContent = 'Supports JPG, PNG, WEBP from phone or PC';
+          if (feedback) {
+            feedback.style.color = '#15803D';
+            feedback.textContent = '✓ Thank you! Your review & photo are now live in the slider.';
+          }
+          setTimeout(() => {
+            toggleReviewDrawer(false);
+            if (feedback) feedback.textContent = '';
+          }, 1400);
+        } else {
+          if (feedback) {
+            feedback.style.color = '#B91C1C';
+            feedback.textContent = data.error || 'Could not publish review. Please try again.';
+          }
+        }
+      } catch (err) {
+        if (feedback) {
+          feedback.style.color = '#B91C1C';
+          feedback.textContent = 'Network error while uploading review. Please try again.';
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+});
+</script>
+<!-- Meet Us & About The Kharka Resort (Homepage Feature) -->
+<section class="section" style="background: var(--color-sand-50); border-top: 1px solid var(--color-sand-200); padding: 5rem 0 4.5rem;">
+  <div class="container">
+    <div class="section-header text-center" style="max-width:760px; margin: 0 auto 3rem;">
+      <span class="section-subtitle">The People Behind Your Stay</span>
+      <h2>Meet Us — The Kharka Family</h2>
+      <p class="section-description">Dedicated local artisans and hosts bringing authentic Far-Western hospitality to every corner of your stay.</p>
+    </div>
+
+    <div class="team-showcase-grid">
+      <!-- Owner: Kailash Karki -->
+      <article class="team-card">
+        <div class="team-card-image-wrap">
+          <img src="{% static 'images/owner-kailash-karki.jpg' %}" alt="Kailash Karki, Owner of The Kharka Resort" class="team-card-image" loading="lazy">
+          <span class="team-card-badge">Founder & Owner</span>
+        </div>
+        <div class="team-card-body">
+          <h3 class="team-member-name">Kailash Karki</h3>
+          <div class="team-member-role">
+            <span class="material-symbols-outlined" style="font-size:1.1rem;">verified_user</span>
+            <span>Owner & Eco-Hospitality Visionary</span>
+          </div>
+          <p class="team-member-bio">
+            Dedicated to genuine care, tranquil garden spaces, and sustainable eco-hospitality in Mahendranagar.
+          </p>
+          <div class="team-member-quote">
+            “Every traveler who walks through our doors is welcomed as family.”
+          </div>
+        </div>
+      </article>
+
+      <!-- Culinary -->
+      <article class="team-card">
+        <div class="team-card-image-wrap">
+          <img src="{% static 'images/team/chef.jpg' %}" alt="Culinary & Kitchen Team at The Kharka Resort" class="team-card-image" loading="lazy">
+          <span class="team-card-badge">Master of Flavors</span>
+        </div>
+        <div class="team-card-body">
+          <h3 class="team-member-name">Culinary & Kitchen Team</h3>
+          <div class="team-member-role">
+            <span class="material-symbols-outlined" style="font-size:1.1rem;">restaurant</span>
+            <span>Timur Restaurant & Grill</span>
+          </div>
+          <p class="team-member-bio">
+            Crafting fresh farm-to-table Terai specialties, Himalayan Timur dishes, and sizzling outdoor barbecue.
+          </p>
+          <div class="team-member-quote">
+            “True food carries the soul of local soil and the love of honest cooking.”
+          </div>
+        </div>
+      </article>
+
+      <!-- Guest Relations -->
+      <article class="team-card">
+        <div class="team-card-image-wrap">
+          <img src="{% static 'images/team/guest_relations.jpg' %}" alt="Guest Experience Team at The Kharka Resort" class="team-card-image" loading="lazy">
+          <span class="team-card-badge">Warm Nepali Care</span>
+        </div>
+        <div class="team-card-body">
+          <h3 class="team-member-name">Guest Experience Team</h3>
+          <div class="team-member-role">
+            <span class="material-symbols-outlined" style="font-size:1.1rem;">volunteer_activism</span>
+            <span>Hospitality & Celebrations</span>
+          </div>
+          <p class="team-member-bio">
+            Orchestrating memorable celebrations, garden dining evenings, and sincere Atithi Devo Bhava care.
+          </p>
+          <div class="team-member-quote">
+            “We take heartfelt joy in ensuring every moment of your stay is peaceful.”
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div style="text-align:center; margin-top: 2.5rem;">
+      <a href="{% url 'core:about' %}" class="btn btn-forest">
+        <span>Read Our Full Story & Meet Our Team</span> <span class="material-symbols-outlined">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Fast Booking CTA Banner -->
+<section class="section section-alt" style="border-top:1px solid var(--color-sand-300);">
+  <div class="container text-center" style="max-width:760px;">
+    <span class="section-subtitle">Plan Your Visit</span>
+    <h2>Ready to Experience The Kharka Resort?</h2>
+    <p style="font-size:1.1rem; margin:1.2rem 0 2rem;">
+      Whether you need cottage accommodation, event venue reservations, or a table in the garden cafe, our front desk is ready to assist you.
+    </p>
+    <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:1rem;">
+      <a href="{% url 'bookings:inquire' %}" class="btn btn-primary btn-lg">
+        <span class="material-symbols-outlined">send</span> Send Booking Inquiry
+      </a>
+      <a href="tel:{{ resort.phone_primary }}" class="btn btn-forest btn-lg">
+        <span class="material-symbols-outlined">call</span> Call Reception: {{ resort.phone_primary }}
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

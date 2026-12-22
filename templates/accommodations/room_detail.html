@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ room.name }} — Accommodations | {{ resort.name|default:"The Kharka Resort" }}{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:3rem;">
+  <div class="container">
+    <div style="margin-bottom:1.5rem;">
+      <a href="{% url 'accommodations:list' %}" style="display:inline-flex; align-items:center; gap:0.4rem; color:var(--color-forest-700); font-weight:600; font-size:0.9rem;">
+        <span class="material-symbols-outlined">arrow_back</span> Back to Accommodations
+      </a>
+    </div>
+
+    <div class="grid-2" style="align-items:flex-start;">
+      <div>
+        <div style="border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-xl); border:3px solid var(--color-sand-200); margin-bottom:1.5rem; aspect-ratio:16/11;">
+          <picture>
+            {% if room.slug == 'deluxe-nature-cottage' %}
+            <source srcset="{% static 'images/resort-brick-cottage-exterior.webp' %}" type="image/webp">
+            <img src="{% static 'images/resort-brick-cottage-exterior.jpg' %}" alt="{{ room.name }}" style="width:100%; height:100%; object-fit:cover;">
+            {% elif room.slug == 'executive-garden-suite' %}
+            <source srcset="{% static 'images/resort-garden-canopy-suite.webp' %}" type="image/webp">
+            <img src="{% static 'images/resort-garden-canopy-suite.jpg' %}" alt="{{ room.name }}" style="width:100%; height:100%; object-fit:cover;">
+            {% else %}
+            <source srcset="{% static 'images/resort-covered-gazebo-patio.webp' %}" type="image/webp">
+            <img src="{% static 'images/resort-covered-gazebo-patio.jpg' %}" alt="{{ room.name }}" style="width:100%; height:100%; object-fit:cover;">
+            {% endif %}
+          </picture>
+        </div>
+
+        <h3>Room Overview & Atmosphere</h3>
+        <p style="font-size:1.05rem; margin-top:0.8rem; line-height:1.7;">
+          {{ room.description }}
+        </p>
+
+        <h4 style="margin:2rem 0 1rem; color:var(--color-forest-900);">All Amenities & Features</h4>
+        <div class="responsive-subgrid-2" style="gap:0.8rem;">
+          {% for am in room.get_amenities_list %}
+          <div style="display:flex; align-items:center; gap:0.5rem; background:var(--color-sand-100); padding:0.6rem 0.9rem; border-radius:var(--radius-sm); font-size:0.9rem;">
+            <span class="material-symbols-outlined text-gold" style="font-size:1.1rem;">check</span>
+            <span>{{ am }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div>
+        <div class="form-card sticky-detail-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.2rem; border-bottom:1px solid var(--color-sand-200); padding-bottom:1rem;">
+            <div>
+              <span class="section-subtitle" style="margin-bottom:0.2rem;">Room Category</span>
+              <h2 style="font-size:1.6rem;">{{ room.name }}</h2>
+            </div>
+            {% if room.is_available %}
+            <span class="card-badge badge-available" style="position:static;">Available</span>
+            {% endif %}
+          </div>
+
+          <div class="responsive-specs-grid" style="margin-bottom:1.5rem; background:var(--color-sand-50); padding:1rem; border-radius:var(--radius-sm); border:1px solid var(--color-sand-200);">
+            <div>
+              <span style="font-size:0.75rem; color:var(--color-charcoal-500); text-transform:uppercase;">Capacity</span>
+              <div style="font-weight:700; color:var(--color-forest-900);">{{ room.max_guests }} Guests</div>
+            </div>
+            <div>
+              <span style="font-size:0.75rem; color:var(--color-charcoal-500); text-transform:uppercase;">Bed Type</span>
+              <div style="font-weight:700; color:var(--color-forest-900);">{{ room.bed_type }}</div>
+            </div>
+            <div>
+              <span style="font-size:0.75rem; color:var(--color-charcoal-500); text-transform:uppercase;">Room Size</span>
+              <div style="font-weight:700; color:var(--color-forest-900);">{{ room.room_size_sqft }} sq.ft.</div>
+            </div>
+            <div>
+              <span style="font-size:0.75rem; color:var(--color-charcoal-500); text-transform:uppercase;">View</span>
+              <div style="font-weight:700; color:var(--color-forest-900);">{{ room.view_type }}</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:1.8rem;">
+            <span style="font-size:0.85rem; color:var(--color-charcoal-500);">Starting Price</span>
+            {% if room.price_per_night %}
+            <div style="font-family:var(--font-serif); font-size:2rem; font-weight:700; color:var(--color-forest-800);">
+              NPR {{ room.price_per_night|floatformat:0 }}
+              <span style="font-size:0.9rem; font-family:var(--font-sans); color:var(--color-charcoal-500); font-weight:normal;">{{ room.price_label }}</span>
+            </div>
+            {% else %}
+            <div style="font-family:var(--font-serif); font-size:1.6rem; font-weight:700; color:var(--color-forest-800);">
+              Inquire for Seasonal Rates
+            </div>
+            {% endif %}
+          </div>
+
+          <a href="{% url 'bookings:inquire' %}?type=room&room={{ room.name|urlencode }}" class="btn btn-primary btn-lg" style="width:100%; margin-bottom:0.8rem;">
+            <span class="material-symbols-outlined">send</span> Send Booking Inquiry
+          </a>
+          <a href="tel:{{ resort.phone_primary }}" class="btn btn-outline-forest btn-sm" style="width:100%;">
+            <span class="material-symbols-outlined">call</span> Call Front Desk: {{ resort.phone_primary }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

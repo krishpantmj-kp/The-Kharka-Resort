@@ -1,0 +1,76 @@
+{% load static %}
+<!-- ==========================================================================
+     THE KHARKA RESORT — SIGNATURE CINEMATIC ENTRANCE
+     Nepali Namaste • Village Warmth • Nature Awakening • Hand-Opening Reveal
+     ========================================================================== -->
+
+<div id="kharkaCinematicEntrance" class="cinematic-entrance-root" role="region" aria-label="Welcome Greeting — The Kharka Resort" style="display:none;">
+  <!-- Skip Button -->
+  <button type="button" id="entranceSkipBtn" class="entrance-skip-btn" aria-label="Skip welcome animation and enter resort website">
+    <span>Skip Welcome</span>
+    <span class="skip-arrow">→</span>
+  </button>
+
+  <!-- Replay Button (Discreet corner badge for visitors who want to re-experience the welcome) -->
+  <div id="entranceReplayBtn" class="entrance-replay-trigger" role="button" tabindex="0" title="Replay Namaste Welcome" aria-label="Replay Namaste Welcome">
+    <span class="material-symbols-outlined" style="font-size:1.1rem;">replay</span>
+    <span>Namaste</span>
+  </div>
+
+  <!-- Left Portal Curtain (Contains Left Background, Edge Glow, and Left Hand) -->
+  <div class="portal-curtain portal-curtain-left" id="portalLeft">
+    <div class="curtain-bg-gradient"></div>
+    <div class="curtain-edge-glow"></div>
+    
+    <!-- Left Hand Anchor (User's Official Namaste Hand Left Half) -->
+    <div class="hand-anchor hand-anchor-left" id="handAnchorLeft">
+      <img src="{% static 'images/namaste-hand-left.png' %}" alt="Namaste Left Hand" class="namaste-hand-svg namaste-hand-left-svg">
+    </div>
+  </div>
+
+  <!-- Right Portal Curtain (Contains Right Background, Edge Glow, and Right Hand) -->
+  <div class="portal-curtain portal-curtain-right" id="portalRight">
+    <div class="curtain-bg-gradient"></div>
+    <div class="curtain-edge-glow"></div>
+    
+    <!-- Right Hand Anchor (User's Official Namaste Hand Right Half) -->
+    <div class="hand-anchor hand-anchor-right" id="handAnchorRight">
+      <img src="{% static 'images/namaste-hand-right.png' %}" alt="Namaste Right Hand" class="namaste-hand-svg namaste-hand-right-svg">
+    </div>
+  </div>
+
+  <!-- Central Light Seam (Awakens when hands meet, expands during separation) -->
+  <div class="portal-seam-light" id="portalSeamLight"></div>
+
+  <!-- Center Stage: Radiance & Cultural Typography -->
+  <div class="entrance-center-stage" id="entranceCenterStage">
+    <!-- Warm Golden Dawn Aura -->
+    <div class="radiance-aura" id="radianceAura"></div>
+
+    <!-- Phase 1: Namaste Welcome Greeting -->
+    <div class="greeting-badge" id="greetingNamaste">
+      <div class="nepali-namaste-word">नमस्ते</div>
+      <div class="greeting-subtitle">WELCOME TO THE KHARKA</div>
+      <div class="nepali-cultural-motif">
+        <span class="motif-line"></span>
+        <span class="motif-diamond">◆</span>
+        <span class="motif-line"></span>
+      </div>
+    </div>
+
+    <!-- Phase 2: Brand Invitation during Hand-Opening Separation -->
+    <div class="invitation-badge" id="greetingInvitation">
+      <div class="nepali-aunuhos-word">“आउनुहोस्।”</div>
+      <div class="invitation-brand-title">THE KHARKA RESORT</div>
+      <div class="invitation-tagline">Rooted in Nature • Warmed by Hospitality</div>
+      <div class="invitation-prompt">Step into our sanctuary</div>
+    </div>
+  </div>
+
+  <!-- Future Drone Video Container (Architecture hook for kharka-drone.mp4 when available) -->
+  <!--
+  <video id="kharkaDroneVideo" class="future-drone-video" playsinline muted preload="none" style="display:none;">
+    <source src="{% static 'videos/kharka-drone.mp4' %}" type="video/mp4">
+  </video>
+  -->
+</div>

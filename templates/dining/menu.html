@@ -1,0 +1,533 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Kharka Resort Menu — Food & Beverage, Mahendranagar{% endblock %}
+{% block meta_description %}The full food & beverage menu of The Kharka Resort, Mahendranagar, Nepal — sekuwa, momo, thakali thali, platters, and refreshing drinks with authentic NPR prices.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="section section-dark text-center" style="padding: 2.8rem 0 2rem; position: relative; overflow: hidden;">
+  <div style="position:absolute; inset:0; background: radial-gradient(circle at center, rgba(212, 163, 89, 0.12) 0%, rgba(20, 41, 29, 0.95) 75%); pointer-events:none;"></div>
+  <div class="container" style="position:relative; z-index:2;">
+    <a href="{% url 'core:home' %}#hero" class="brand-logo" style="display:inline-flex; justify-content:center; margin-bottom:0.8rem;" aria-label="The Kharka Resort — Go to Hero Section">
+      <div class="logo-animated-container">
+        <img src="{% static 'images/kharka-logo-navbar.png' %}" alt="Kharka Resort" class="brand-logo-img" style="height:52px; width:auto;">
+        <div class="logo-shimmer-sweep" aria-hidden="true"></div>
+        <div class="logo-ambient-glow" aria-hidden="true"></div>
+      </div>
+    </a>
+    <p class="section-subtitle" style="color:var(--color-gold-400); letter-spacing:0.3em; margin-bottom:0.3rem;">MAHENDRANAGAR • SUDURPASHCHIM • NEPAL</p>
+    <h1 style="font-size:clamp(2rem, 4vw, 3.2rem); margin:0.3rem 0;">Food & Beverage Menu</h1>
+    <p style="font-family:var(--font-serif); font-size:1.15rem; color:var(--color-gold-300); font-style:italic; max-width:560px; margin:0 auto 1.2rem;">
+      “Good food, warm hospitality, unforgettable moments.”
+    </p>
+    <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+      <a href="#menu-catalog" class="btn btn-primary btn-sm">
+        <span class="material-symbols-outlined" style="font-size:1rem;">restaurant_menu</span> Explore Full Menu
+      </a>
+      <button type="button" class="btn btn-outline-gold btn-sm" id="btnOpenTableModalHero">
+        <span class="material-symbols-outlined" style="font-size:1rem;">table_restaurant</span> Book a Table Now
+      </button>
+      <a href="{% url 'bookings:inquire' %}?type=dining" class="btn btn-forest btn-sm">
+        <span class="material-symbols-outlined" style="font-size:1rem;">calendar_month</span> Room & Dining Inquiry
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Genuine Bar & Dining Atmosphere Showcase -->
+<section class="section" style="padding:2.2rem 0 1.5rem;">
+  <div class="container">
+    <div class="grid-2" style="align-items:center;">
+      <div>
+        <span class="section-subtitle">Timur Restaurant & Bar</span>
+        <h2>Fresh Draft Beer & Cozy Ambiance</h2>
+        <p style="font-size:0.98rem; margin-top:0.6rem; line-height:1.5;">
+          Our rustic bar counter features authentic stone textures, warm hanging pendant lights, and <strong>Fresh Gorkha Beer on Tap</strong> alongside an extensive selection of juices, hot beverages, and savory mountain snacks.
+        </p>
+        <p style="font-size:0.95rem; line-height:1.5;">
+          Whether you dine inside our air-conditioned <strong>Timur Restaurant Hall</strong> or in the illuminated garden gazebo, every dish is prepared fresh to order.
+        </p>
+        <div style="display:flex; gap:0.75rem; margin-top:1.1rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm btn-open-table-modal">
+            <span class="material-symbols-outlined" style="font-size:1rem;">table_restaurant</span> Book Garden / Hall Table
+          </button>
+          <a href="tel:{{ resort.phone_primary|default:'+9779822701212' }}" class="btn btn-forest btn-sm">
+            <span class="material-symbols-outlined" style="font-size:1rem;">call</span> Call Restaurant Desk
+          </a>
+        </div>
+      </div>
+
+      <div class="responsive-subgrid-2" style="gap:0.85rem;">
+        <div class="card card-interactive" style="border-radius:var(--radius-md); overflow:hidden; border:2px solid var(--color-sand-200); aspect-ratio:4/3;">
+          <img src="{% static 'images/photo3-restaurant-interior.webp' %}" onerror="this.onerror=null; this.src='{% static 'images/photo3-restaurant-interior.jpg' %}'" alt="Resort Bar Counter & Dining Hall" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <div class="card card-interactive" style="border-radius:var(--radius-md); overflow:hidden; border:2px solid var(--color-sand-200); aspect-ratio:4/3;">
+          <img src="{% static 'images/photo5-restaurant-wide-ambience.webp' %}" onerror="this.onerror=null; this.src='{% static 'images/photo5-restaurant-wide-ambience.jpg' %}'" alt="Timur Restaurant Dining Ambience" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sticky Interactive Category Navigation & Live Search Bar -->
+<div class="menu-sticky-bar" id="menu-catalog">
+  <div class="container">
+    <div class="menu-filter-row">
+      <div class="menu-search-wrapper">
+        <span class="material-symbols-outlined menu-search-icon">search</span>
+        <input type="search" id="menuSearchInput" class="menu-search-input" placeholder="Search dishes, momo, sekuwa, drinks..." aria-label="Search menu items">
+      </div>
+
+      <div class="menu-diet-filter">
+        <button type="button" class="diet-toggle-btn" id="filterVegOnly" aria-pressed="false">
+          <span style="width:9px; height:9px; border-radius:50%; background:#2E7D32;"></span> Veg Only
+        </button>
+        <button type="button" class="diet-toggle-btn" id="filterSpecials" aria-pressed="false">
+          <span class="material-symbols-outlined" style="font-size:0.95rem; color:var(--color-gold-500);">star</span> Specials
+        </button>
+      </div>
+    </div>
+
+    <!-- Automatic Sliding Category Pill Navigation with Left/Right Controls -->
+    <div class="menu-cat-slider-shell">
+      <button type="button" class="menu-cat-slide-arrow prev" id="catSlideLeftBtn" aria-label="Slide categories left" title="Previous Categories">
+        <span class="material-symbols-outlined">chevron_left</span>
+      </button>
+
+      <nav class="menu-cat-nav" aria-label="Menu category quick jump" id="categoryNavPills">
+        <a href="#all" class="menu-cat-pill active" data-category="all" data-cat-title="All Items">
+          <span class="material-symbols-outlined">restaurant</span> All Items
+        </a>
+        {% for cat in categories %}
+        <a href="#cat-{{ cat.slug }}" class="menu-cat-pill" data-category="{{ cat.slug }}" data-cat-title="{{ cat.name }}">
+          <span class="material-symbols-outlined">{{ cat.icon }}</span> {{ cat.name }}
+        </a>
+        {% endfor %}
+      </nav>
+
+      <button type="button" class="menu-cat-slide-arrow next" id="catSlideRightBtn" aria-label="Slide categories right" title="More Categories">
+        <span class="material-symbols-outlined">chevron_right</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Main Catalog Container -->
+<section class="section" style="padding:2.5rem 0 6rem;">
+  <div class="container">
+
+    <!-- Table Booking Reminder Floating Banner in Menu -->
+    <div style="background:linear-gradient(135deg, rgba(20,41,29,0.95), rgba(10,22,15,0.98)); border:1.5px solid var(--color-gold-500); border-radius:var(--radius-lg); padding:1.2rem 1.8rem; margin-bottom:2.5rem; display:flex; align-items:center; justify-content:space-between; gap:1.2rem; flex-wrap:wrap; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+      <div style="display:flex; align-items:center; gap:1rem;">
+        <div style="width:48px; height:48px; border-radius:50%; background:rgba(212,163,89,0.18); display:flex; align-items:center; justify-content:center; color:var(--color-gold-400); flex-shrink:0;">
+          <span class="material-symbols-outlined" style="font-size:1.6rem;">table_restaurant</span>
+        </div>
+        <div>
+          <h3 style="color:#FFFFFF; margin:0 0 0.2rem; font-size:1.15rem;">Dining In or Planning an Evening?</h3>
+          <p style="color:var(--color-sand-300); margin:0; font-size:0.88rem;">Reserve your table in our garden gazebo, live acoustic lawn, or indoor AC hall in advance.</p>
+        </div>
+      </div>
+      <button type="button" class="btn btn-outline-gold btn-sm btn-open-table-modal" style="flex-shrink:0;">
+        <span class="material-symbols-outlined" style="font-size:1.05rem;">book_online</span> Reserve Table Now
+      </button>
+    </div>
+
+    <!-- No Search Results Found Alert -->
+    <div id="noResultsAlert" style="display:none; text-align:center; padding:3rem 1rem; background:#FFFFFF; border-radius:var(--radius-lg); border:1px solid var(--color-sand-200); margin-bottom:2rem;">
+      <span class="material-symbols-outlined" style="font-size:2.6rem; color:var(--color-gold-500); margin-bottom:0.4rem;">search_off</span>
+      <h3>No matching dishes found</h3>
+      <p style="color:var(--color-charcoal-500); max-width:400px; margin:0.4rem auto 1.2rem; font-size:0.9rem;">Try searching for a different dish name like "Momo", "Sekuwa", "Biryani", or "Coffee".</p>
+      <button type="button" class="btn btn-forest btn-sm" id="resetSearchBtn">Clear Search Filter</button>
+    </div>
+
+    <!-- Render Categorized Sections -->
+    {% for cat in categories %}
+    <div class="menu-section-block" id="cat-{{ cat.slug }}" data-cat-slug="{{ cat.slug }}">
+      
+      {% if cat.slug == 'per-kg' %}
+      <!-- Special Showcase Layout for Per-Kg Sekuwa & Gravy -->
+      <div class="per-kg-hero">
+        <div class="text-center">
+          <span style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.3rem 0.9rem; border-radius:var(--radius-full); border:1px solid rgba(212,163,89,0.5); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.25em; color:var(--color-gold-400);">
+            <span class="material-symbols-outlined" style="font-size:1rem;">local_fire_department</span> House Charcoal Grill
+          </span>
+          <h2 class="menu-category-title" style="color:#FFFFFF; margin-top:0.6rem;">{{ cat.name }}</h2>
+          <p class="menu-category-desc" style="color:var(--color-sand-200);">{{ cat.description }}</p>
+        </div>
+
+        <div class="per-kg-grid">
+          {% for item in cat.items.all %}
+          <div class="per-kg-card menu-item-card" data-id="{{ item.id }}" data-name="{{ item.name }}" data-price="{{ item.price|floatformat:0 }}" data-veg="{{ item.is_vegetarian|yesno:'true,false' }}" data-special="{{ item.is_chef_special|yesno:'true,false' }}">
+            <div class="per-kg-name">{{ item.name }}</div>
+            <div class="per-kg-price"><small style="font-size:0.6rem; color:var(--color-sand-300); margin-right:0.2rem;">NPR</small>{{ item.price|floatformat:0 }}</div>
+            {% if item.description %}
+            <p style="font-size:0.8rem; color:var(--color-sand-300); margin:0.4rem 0 0.4rem;">{{ item.description }}</p>
+            {% else %}
+            <div class="per-kg-unit" style="margin-bottom:0.4rem;">Authentic Kharka Taste</div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% elif cat.slug == 'combos' %}
+      <!-- Special Platter & Combo Layout -->
+      <div class="menu-category-header">
+        <h2 class="menu-category-title">{{ cat.name }}</h2>
+        <div class="menu-divider-gold">
+          <span class="material-symbols-outlined text-gold">{{ cat.icon }}</span>
+        </div>
+        <p class="menu-category-desc">{{ cat.description }}</p>
+      </div>
+
+      <div class="combo-grid">
+        {% for item in cat.items.all %}
+        <article class="combo-card menu-item-card" data-id="{{ item.id }}" data-name="{{ item.name }}" data-price="{{ item.price|floatformat:0 }}" data-veg="{{ item.is_vegetarian|yesno:'true,false' }}" data-special="{{ item.is_chef_special|yesno:'true,false' }}">
+          <div class="combo-card-header">
+            <div>
+              <h3>{{ item.name }}</h3>
+              {% if item.is_vegetarian %}
+              <span style="font-size:0.7rem; color:#2E7D32; background:#E8F5E9; padding:0.15rem 0.5rem; border-radius:var(--radius-full); font-weight:600;">100% Pure Veg</span>
+              {% else %}
+              <span style="font-size:0.7rem; color:#C62828; background:#FFEBEE; padding:0.15rem 0.5rem; border-radius:var(--radius-full); font-weight:600;">Non-Veg Feast</span>
+              {% endif %}
+            </div>
+            <div style="font-family:var(--font-serif); font-size:1.3rem; font-weight:700; color:var(--color-forest-900); text-align:right;">
+              <small style="font-size:0.62rem; color:var(--color-charcoal-400); display:block;">NPR</small>
+              {{ item.price|floatformat:0 }}
+            </div>
+          </div>
+          <div class="combo-card-body">
+            {% if item.description %}
+            <p style="font-size:0.88rem; color:var(--color-charcoal-600); line-height:1.45; margin-bottom:0;">{{ item.description }}</p>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      {% else %}
+      <!-- Standard Elegant Menu Box with Dot Leaders -->
+      <div class="menu-category-header">
+        <h2 class="menu-category-title">{{ cat.name }}</h2>
+        <div class="menu-divider-gold">
+          <span class="material-symbols-outlined text-gold">{{ cat.icon }}</span>
+        </div>
+        {% if cat.description %}
+        <p class="menu-category-desc">{{ cat.description }}</p>
+        {% endif %}
+      </div>
+
+      <div class="menu-items-box">
+        <div class="menu-items-grid">
+          {% for item in cat.items.all %}
+          <div class="menu-item-row menu-item-card" data-id="{{ item.id }}" data-name="{{ item.name|lower }}" data-veg="{{ item.is_vegetarian|yesno:'true,false' }}" data-special="{{ item.is_chef_special|yesno:'true,false' }}">
+            <div class="menu-item-main">
+              <div class="menu-item-title-wrap">
+                <span class="menu-item-name">{{ item.name }}</span>
+                {% if item.is_vegetarian %}
+                <span style="width:8px; height:8px; border-radius:50%; background:#2E7D32; display:inline-block;" title="Vegetarian"></span>
+                {% endif %}
+                {% if item.is_spicy %}
+                <span title="Spicy Dish" style="font-size:0.8rem;">🌶️</span>
+                {% endif %}
+                {% if item.is_chef_special %}
+                <span style="font-size:0.65rem; color:var(--color-gold-700); background:rgba(212,163,89,0.2); padding:0.1rem 0.4rem; border-radius:var(--radius-full); font-weight:700;">Chef Special</span>
+                {% endif %}
+              </div>
+              {% if item.description %}
+              <div class="menu-item-desc">{{ item.description }}</div>
+              {% endif %}
+            </div>
+
+            <span class="menu-leader-dots" aria-hidden="true"></span>
+
+            <div class="menu-item-price">
+              <small>NPR</small>{{ item.price|floatformat:0 }}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+    {% endfor %}
+
+    <!-- Next / Previous Menu Category Quick-Slide Switcher Bar -->
+    <div class="menu-next-cat-switcher" id="nextCategoryQuickBar" style="display:none;">
+      <button type="button" class="btn btn-outline-forest btn-sm" id="btnPrevMenuCat">
+        <span class="material-symbols-outlined" style="font-size:1.05rem;">arrow_back</span>
+        <span id="prevMenuCatLabel">Previous Category</span>
+      </button>
+      <button type="button" class="btn btn-outline-forest btn-sm" id="btnShowAllMenuCats">
+        <span class="material-symbols-outlined" style="font-size:1.05rem;">grid_view</span>
+        <span>Show All Menu Items</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-sm" id="btnNextMenuCat">
+        <span id="nextMenuCatLabel">Next Category</span>
+        <span class="material-symbols-outlined" style="font-size:1.05rem;">arrow_forward</span>
+      </button>
+    </div>
+
+    <!-- Group Dining & Special Order Notice -->
+    <div class="notice-box text-center" style="max-width:720px; margin:3.5rem auto 0; padding:2rem 1.5rem;">
+      <span class="material-symbols-outlined text-gold" style="font-size:2.2rem; margin-bottom:0.4rem;">outdoor_grill</span>
+      <h3 style="margin-bottom:0.5rem; font-size:1.25rem;">Hosting a Private Dinner or Celebration?</h3>
+      <p style="margin:0 auto 1.2rem; max-width:560px; color:var(--color-charcoal-600); font-size:0.92rem;">
+        We prepare custom buffet menus, lawn BBQ stations, live music dining, and birthday packages upon reservation.
+      </p>
+      <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm btn-open-table-modal">
+          <span class="material-symbols-outlined" style="font-size:1rem;">table_restaurant</span> Book a Dining Table
+        </button>
+        <a href="{% url 'bookings:inquire' %}?type=dining" class="btn btn-outline-forest btn-sm">
+          <span class="material-symbols-outlined" style="font-size:1rem;">restaurant</span> Send Dining Inquiry
+        </a>
+        <a href="tel:{{ resort.phone_primary|default:'+9779822701212' }}" class="btn btn-forest btn-sm">
+          <span class="material-symbols-outlined" style="font-size:1rem;">call</span> Call Front Desk
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- Order System & Client Script -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Search & Filter logic
+  const searchInput = document.getElementById('menuSearchInput');
+  const vegBtn = document.getElementById('filterVegOnly');
+  const specialsBtn = document.getElementById('filterSpecials');
+  const catPills = document.querySelectorAll('.menu-cat-pill');
+  const allCards = document.querySelectorAll('.menu-item-card');
+  const allBlocks = document.querySelectorAll('.menu-section-block');
+  const noResultsAlert = document.getElementById('noResultsAlert');
+  const resetBtn = document.getElementById('resetSearchBtn');
+
+  let activeCat = 'all';
+  let vegOnly = false;
+  let specialsOnly = false;
+
+  function filterMenu() {
+    const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    let visibleCount = 0;
+
+    allBlocks.forEach(block => {
+      const blockCat = block.getAttribute('data-cat-slug');
+      const isCatMatch = (activeCat === 'all' || activeCat === blockCat);
+
+      const itemsInBlock = block.querySelectorAll('.menu-item-card');
+      let blockVisibleItems = 0;
+
+      itemsInBlock.forEach(card => {
+        const name = (card.getAttribute('data-name') || '').toLowerCase();
+        const isVeg = card.getAttribute('data-veg') === 'true';
+        const isSpecial = card.getAttribute('data-special') === 'true';
+
+        const matchesSearch = !query || name.includes(query);
+        const matchesVeg = !vegOnly || isVeg;
+        const matchesSpecial = !specialsOnly || isSpecial;
+
+        if (isCatMatch && matchesSearch && matchesVeg && matchesSpecial) {
+          card.style.display = '';
+          blockVisibleItems++;
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (blockVisibleItems > 0) {
+        block.style.display = '';
+      } else {
+        block.style.display = 'none';
+      }
+    });
+
+    if (noResultsAlert) {
+      noResultsAlert.style.display = (visibleCount === 0) ? 'block' : 'none';
+    }
+  }
+
+  if (searchInput) searchInput.addEventListener('input', filterMenu);
+
+  if (vegBtn) {
+    vegBtn.addEventListener('click', () => {
+      vegOnly = !vegOnly;
+      vegBtn.classList.toggle('active', vegOnly);
+      vegBtn.setAttribute('aria-pressed', vegOnly);
+      filterMenu();
+    });
+  }
+
+  if (specialsBtn) {
+    specialsBtn.addEventListener('click', () => {
+      specialsOnly = !specialsOnly;
+      specialsBtn.classList.toggle('active', specialsOnly);
+      specialsBtn.setAttribute('aria-pressed', specialsOnly);
+      filterMenu();
+    });
+  }
+
+  // Automatic horizontal sliding of the category pill bar to center & reveal the NEXT category pills
+  const catNavContainer = document.getElementById('categoryNavPills');
+  const slideLeftBtn = document.getElementById('catSlideLeftBtn');
+  const slideRightBtn = document.getElementById('catSlideRightBtn');
+  const nextCatBar = document.getElementById('nextCategoryQuickBar');
+  const btnPrevCat = document.getElementById('btnPrevMenuCat');
+  const btnNextCat = document.getElementById('btnNextMenuCat');
+  const btnShowAllCats = document.getElementById('btnShowAllMenuCats');
+  const prevCatLabel = document.getElementById('prevMenuCatLabel');
+  const nextCatLabel = document.getElementById('nextMenuCatLabel');
+  const pillsArray = Array.from(catPills);
+
+  function updateCategorySlideArrows() {
+    if (!catNavContainer) return;
+    const maxScroll = catNavContainer.scrollWidth - catNavContainer.clientWidth;
+    if (slideLeftBtn) {
+      slideLeftBtn.classList.toggle('disabled', catNavContainer.scrollLeft <= 6);
+    }
+    if (slideRightBtn) {
+      slideRightBtn.classList.toggle('disabled', catNavContainer.scrollLeft >= maxScroll - 6);
+    }
+  }
+
+  function autoSlideCategoryBarToRevealNext(clickedPill) {
+    if (!catNavContainer || !clickedPill) return;
+    const navRect = catNavContainer.getBoundingClientRect();
+    const pillRect = clickedPill.getBoundingClientRect();
+
+    // Position the clicked pill at ~32% from the left edge of the bar so the NEXT 2-3 category pills on the right automatically slide into full view!
+    const desiredLeftOffset = navRect.width * 0.30;
+    const currentPillOffset = pillRect.left - navRect.left;
+    const targetScrollLeft = catNavContainer.scrollLeft + (currentPillOffset - desiredLeftOffset);
+
+    catNavContainer.scrollTo({
+      left: Math.max(0, targetScrollLeft),
+      behavior: 'smooth'
+    });
+    setTimeout(updateCategorySlideArrows, 360);
+  }
+
+  function updateNextPrevCategoryBar(activeIndex) {
+    if (!nextCatBar) return;
+    if (activeIndex <= 0) {
+      nextCatBar.style.display = 'none';
+      return;
+    }
+    nextCatBar.style.display = 'flex';
+    const prevIdx = activeIndex - 1;
+    const nextIdx = (activeIndex + 1) < pillsArray.length ? (activeIndex + 1) : 1;
+
+    const prevTitle = pillsArray[prevIdx]?.getAttribute('data-cat-title') || 'Previous';
+    const nextTitle = pillsArray[nextIdx]?.getAttribute('data-cat-title') || 'Next';
+
+    if (prevCatLabel) prevCatLabel.textContent = `Prev: ${prevTitle}`;
+    if (nextCatLabel) nextCatLabel.textContent = `Next: ${nextTitle}`;
+
+    if (btnPrevCat) {
+      btnPrevCat.onclick = () => selectCategoryPill(pillsArray[prevIdx], true);
+    }
+    if (btnNextCat) {
+      btnNextCat.onclick = () => selectCategoryPill(pillsArray[nextIdx], true);
+    }
+    if (btnShowAllCats) {
+      btnShowAllCats.onclick = () => selectCategoryPill(pillsArray[0], true);
+    }
+  }
+
+  function selectCategoryPill(pill, scrollToCatalogTop = false) {
+    if (!pill) return;
+    const targetCat = pill.getAttribute('data-category');
+    if (!targetCat) return;
+
+    catPills.forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    activeCat = targetCat;
+
+    // 1. Automatically slide the horizontal category bar to reveal the next menu pills
+    autoSlideCategoryBarToRevealNext(pill);
+
+    // 2. Filter and animate the menu blocks smoothly
+    filterMenu();
+    allBlocks.forEach(block => {
+      if (block.style.display !== 'none') {
+        block.classList.remove('menu-cat-slide-anim');
+        void block.offsetWidth; // trigger reflow for smooth slide-in animation
+        block.classList.add('menu-cat-slide-anim');
+      }
+    });
+
+    // 3. Update the Next/Prev category switcher bar
+    const activeIndex = pillsArray.indexOf(pill);
+    updateNextPrevCategoryBar(activeIndex);
+
+    // 4. If user is scrolled far down the page, smoothly glide up to the top of the menu catalog
+    const catalogEl = document.getElementById('menu-catalog');
+    if (catalogEl && (scrollToCatalogTop || window.scrollY > catalogEl.offsetTop + 180)) {
+      const topPos = catalogEl.getBoundingClientRect().top + window.scrollY - 70;
+      window.scrollTo({ top: Math.max(0, topPos), behavior: 'smooth' });
+    }
+  }
+
+  catPills.forEach(pill => {
+    pill.addEventListener('click', (e) => {
+      e.preventDefault();
+      selectCategoryPill(pill, false);
+    });
+  });
+
+  if (slideLeftBtn && catNavContainer) {
+    slideLeftBtn.addEventListener('click', () => {
+      catNavContainer.scrollBy({ left: -Math.max(220, catNavContainer.clientWidth * 0.55), behavior: 'smooth' });
+      setTimeout(updateCategorySlideArrows, 350);
+    });
+  }
+
+  if (slideRightBtn && catNavContainer) {
+    slideRightBtn.addEventListener('click', () => {
+      catNavContainer.scrollBy({ left: Math.max(220, catNavContainer.clientWidth * 0.55), behavior: 'smooth' });
+      setTimeout(updateCategorySlideArrows, 350);
+    });
+  }
+
+  if (catNavContainer) {
+    catNavContainer.addEventListener('scroll', updateCategorySlideArrows, { passive: true });
+    window.addEventListener('resize', updateCategorySlideArrows);
+    updateCategorySlideArrows();
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      vegOnly = false;
+      specialsOnly = false;
+      if (vegBtn) { vegBtn.classList.remove('active'); vegBtn.setAttribute('aria-pressed', 'false'); }
+      if (specialsBtn) { specialsBtn.classList.remove('active'); specialsBtn.setAttribute('aria-pressed', 'false'); }
+      selectCategoryPill(pillsArray[0], false);
+    });
+  }
+
+  // 2. Table Reservation Modal Triggers on Menu Page
+  const heroTableBtn = document.getElementById('btnOpenTableModalHero');
+  const tableModalTriggers = document.querySelectorAll('.btn-open-table-modal');
+
+  function openTableModal() {
+    if (window.KharkaTableBooking) {
+      window.KharkaTableBooking.open();
+    } else {
+      const modal = document.getElementById('tableBookingModal');
+      if (modal) modal.classList.add('open');
+    }
+  }
+
+  if (heroTableBtn) heroTableBtn.addEventListener('click', openTableModal);
+  tableModalTriggers.forEach(btn => btn.addEventListener('click', openTableModal));
+});
+</script>
+{% endblock %}

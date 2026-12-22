@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Photo Gallery — {{ resort.name|default:"The Kharka Resort" }}{% endblock %}
+
+{% block content %}
+<section class="section section-dark text-center" style="padding: 3rem 0 2.5rem;">
+  <div class="container">
+    <span class="section-subtitle">Visual Tour</span>
+    <h1 style="margin:0.4rem 0;">Resort Photo Gallery</h1>
+    <p class="section-description" style="max-width:620px; margin:0.4rem auto 0;">
+      A genuine glimpse into our manicured lawns, cottage bedrooms, garden dining, and tranquil atmosphere in Mahendranagar.
+    </p>
+  </div>
+</section>
+
+<section class="section" style="padding: 2.5rem 0 4rem;">
+  <div class="container">
+    <!-- Dynamic Category Filter Pills -->
+    {% if categories %}
+    <div style="display:flex; justify-content:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:2rem;" id="galleryCategoryFilter">
+      <button type="button" class="btn btn-primary btn-sm gallery-filter-btn active" data-category="all">
+        All Photos ({{ gallery_items|length }})
+      </button>
+      {% for cat_key, cat_label in categories %}
+      <button type="button" class="btn btn-outline-forest btn-sm gallery-filter-btn" data-category="{{ cat_key }}">
+        {{ cat_label }}
+      </button>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="gallery-modern-grid" id="galleryGrid">
+      {% for item in gallery_items %}
+      <article class="gallery-card" data-category="{{ item.category }}">
+        <div class="gallery-card-img-wrap">
+          {% if item.image %}
+          <img src="{{ item.image.url }}" alt="{{ item.alt_text|default:item.title }}" class="gallery-card-img" loading="{% if forloop.counter <= 4 %}eager{% else %}lazy{% endif %}">
+          {% endif %}
+        </div>
+        <div class="gallery-card-caption">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.2rem;">
+            <h3 class="gallery-card-title">{{ item.title }}</h3>
+            <span style="font-size:0.7rem; color:var(--color-gold-700); background:rgba(212,163,89,0.15); padding:0.15rem 0.5rem; border-radius:var(--radius-full); font-weight:600; text-transform:uppercase;">{{ item.get_category_display }}</span>
+          </div>
+          {% if item.caption %}
+          <span class="gallery-card-sub">{{ item.caption }}</span>
+          {% endif %}
+        </div>
+      </article>
+      {% empty %}
+      <div style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+        <p style="color: var(--color-charcoal-500);">Photos can be added anytime through the Admin Portal.</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="notice-box text-center" style="max-width:680px; margin:2.5rem auto 0; padding:1.5rem;">
+      <h3 style="margin-bottom:0.4rem; font-size:1.2rem;">Planning a Visit or Photo Session?</h3>
+      <p style="margin:0 auto 1rem; font-size:0.9rem; color:var(--color-charcoal-600);">Our garden walkways and evening lights provide a picturesque backdrop for family visits and celebration events.</p>
+      <a href="{% url 'bookings:inquire' %}" class="btn btn-primary btn-sm">
+        <span class="material-symbols-outlined" style="font-size:1rem;">calendar_today</span> Inquire for Reservation
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+  const cards = document.querySelectorAll('.gallery-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const selectedCat = btn.getAttribute('data-category');
+
+      filterBtns.forEach(b => {
+        b.classList.remove('active', 'btn-primary');
+        b.classList.add('btn-outline-forest');
+      });
+      btn.classList.add('active', 'btn-primary');
+      btn.classList.remove('btn-outline-forest');
+
+      cards.forEach(card => {
+        const itemCat = card.getAttribute('data-category');
+        if (selectedCat === 'all' || itemCat === selectedCat) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+});
+</script>
+{% endblock %}

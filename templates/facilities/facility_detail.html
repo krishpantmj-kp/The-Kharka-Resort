@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ facility.name }} — Facilities | {{ resort.name|default:"The Kharka Resort" }}{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:3rem;">
+  <div class="container">
+    <div style="margin-bottom:1.5rem;">
+      <a href="{% url 'facilities:list' %}" style="display:inline-flex; align-items:center; gap:0.4rem; color:var(--color-forest-700); font-weight:600; font-size:0.9rem;">
+        <span class="material-symbols-outlined">arrow_back</span> Back to Facilities
+      </a>
+    </div>
+
+    <div class="grid-2" style="align-items:flex-start;">
+      <div>
+        <div style="border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-xl); border:3px solid var(--color-sand-200); margin-bottom:1.5rem; aspect-ratio:16/10;">
+          <picture>
+            {% if facility.slug == 'garden-nature-walkway' %}
+            <source srcset="{% static 'images/photo2-garden-walkway.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo2-garden-walkway.jpg' %}" alt="{{ facility.name }}" style="width:100%; height:100%; object-fit:cover;">
+            {% elif facility.slug == 'restaurant-bar-lounge' %}
+            <source srcset="{% static 'images/photo3-restaurant-interior.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo3-restaurant-interior.jpg' %}" alt="{{ facility.name }}" style="width:100%; height:100%; object-fit:cover;">
+            {% elif facility.slug == 'starry-night-outdoor-lounge' %}
+            <source srcset="{% static 'images/photo4-outdoor-lounge.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo4-outdoor-lounge.jpg' %}" alt="{{ facility.name }}" style="width:100%; height:100%; object-fit:cover;">
+            {% elif facility.slug == 'live-music-stage' %}
+            <source srcset="{% static 'images/photo1-music-stage.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo1-music-stage.jpg' %}" alt="{{ facility.name }}" style="width:100%; height:100%; object-fit:cover;">
+            {% else %}
+            <source srcset="{% static 'images/photo5-restaurant-wide-ambience.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo5-restaurant-wide-ambience.jpg' %}" alt="{{ facility.name }}" style="width:100%; height:100%; object-fit:cover;">
+            {% endif %}
+          </picture>
+        </div>
+
+        <h3>About {{ facility.name }}</h3>
+        <p style="font-size:1.05rem; margin-top:0.8rem; line-height:1.7;">
+          {{ facility.description }}
+        </p>
+
+        {% if facility.features %}
+        <h4 style="margin:2rem 0 1rem; color:var(--color-forest-900);">Highlights & Specifications</h4>
+        <div class="responsive-subgrid-2" style="gap:0.8rem;">
+          {% for ft in facility.get_features_list %}
+          <div style="display:flex; align-items:center; gap:0.5rem; background:var(--color-sand-100); padding:0.6rem 0.9rem; border-radius:var(--radius-sm); font-size:0.9rem;">
+            <span class="material-symbols-outlined text-gold" style="font-size:1.1rem;">check_circle</span>
+            <span>{{ ft }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      <div>
+        <div class="form-card sticky-detail-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.2rem; border-bottom:1px solid var(--color-sand-200); padding-bottom:1rem;">
+            <div>
+              <span class="section-subtitle" style="margin-bottom:0.2rem;">Resort Amenity</span>
+              <h2 style="font-size:1.6rem;">{{ facility.name }}</h2>
+            </div>
+            <span class="card-badge {% if facility.status == 'available' %}badge-available{% elif facility.status == 'under_construction' %}badge-upcoming{% else %}badge-planned{% endif %}" style="position:static;">
+              {{ facility.get_status_display }}
+            </span>
+          </div>
+
+          <p style="font-size:0.95rem; color:var(--color-charcoal-700); margin-bottom:1.5rem;">
+            {{ facility.tagline }}
+          </p>
+
+          {% if facility.status == 'available' %}
+          <a href="{% url 'bookings:inquire' %}?type=general&facility={{ facility.name|urlencode }}" class="btn btn-primary btn-lg" style="width:100%; margin-bottom:0.8rem;">
+            <span class="material-symbols-outlined">send</span> Send Facility Inquiry
+          </a>
+          {% else %}
+          <div style="background:var(--color-sand-100); padding:1rem; border-radius:var(--radius-sm); border-left:3px solid var(--color-gold-500); margin-bottom:1.2rem; font-size:0.88rem;">
+            <strong>Notice:</strong> {{ facility.construction_progress_note|default:"Under development." }}
+          </div>
+          <a href="{% url 'bookings:inquire' %}?type=upcoming_facility&facility={{ facility.name|urlencode }}" class="btn btn-primary btn-lg" style="width:100%; margin-bottom:0.8rem;">
+            <span class="material-symbols-outlined">notifications</span> Notify Me Upon Opening
+          </a>
+          {% endif %}
+
+          <a href="tel:{{ resort.phone_primary }}" class="btn btn-outline-forest btn-sm" style="width:100%;">
+            <span class="material-symbols-outlined">call</span> Call Reception: {{ resort.phone_primary }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

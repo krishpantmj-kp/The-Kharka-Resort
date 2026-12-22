@@ -1,0 +1,642 @@
+/* ==========================================================================
+   THE KHARKA RESORT — SIGNATURE CINEMATIC ENTRANCE STYLES
+   Nepali Namaste • Village Warmth • Nature Awakening • Hand-Opening Reveal
+   ========================================================================== */
+
+/* 1. Root Overlay Container */
+.cinematic-entrance-root {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  height: 100dvh;
+  z-index: 99999;
+  overflow: hidden;
+  overflow: clip;
+  pointer-events: auto;
+  background-color: #07120B;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Hide bottom nav & floating buttons while splash screen is active */
+body.entrance-in-progress .mobile-bottom-nav,
+body.entrance-in-progress .floating-whatsapp-btn,
+body.entrance-in-progress .assistant-trigger {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.cinematic-entrance-root.entrance-dismissed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  display: none !important;
+}
+
+/* 2. Skip Button */
+.entrance-skip-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(14, 28, 20, 0.65);
+  border: 1px solid rgba(212, 163, 89, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--color-gold-300, #F3DCAC);
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  animation: skipBtnFadeIn 1s ease 1.2s forwards;
+}
+
+.entrance-skip-btn:hover {
+  background: rgba(212, 163, 89, 0.2);
+  border-color: rgba(212, 163, 89, 0.7);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(212, 163, 89, 0.3);
+}
+
+.entrance-skip-btn .skip-arrow {
+  transition: transform 0.25s ease;
+}
+
+.entrance-skip-btn:hover .skip-arrow {
+  transform: translateX(3px);
+}
+
+@keyframes skipBtnFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 3. Replay Trigger (discreet icon shown on page after splash completes) */
+.entrance-replay-trigger {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 990;
+  display: none; /* activated when entrance finishes */
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(14, 28, 20, 0.85);
+  border: 1px solid rgba(212, 163, 89, 0.35);
+  color: var(--color-gold-300, #F3DCAC);
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.entrance-replay-trigger:hover {
+  background: rgba(212, 163, 89, 0.25);
+  border-color: var(--color-gold-400, #E4BD7A);
+  color: #FFF;
+  transform: translateY(-2px);
+}
+
+/* 4. Dual Portal Curtains (The Screen That Opens With The Hands) */
+.portal-curtain {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50.2%;
+  z-index: 10;
+  will-change: transform;
+  overflow: visible;
+  transition: transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.portal-curtain-left {
+  left: 0;
+  transform: translate3d(0, 0, 0);
+}
+
+.portal-curtain-right {
+  right: 0;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Background Gradients: Rich, warm, organic dark forest awakening */
+.portal-curtain .curtain-bg-gradient {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 100% 50%, rgba(212, 163, 89, 0.12) 0%, rgba(12, 26, 18, 0.96) 60%),
+    linear-gradient(180deg, #07120B 0%, #0E2216 50%, #08150D 100%);
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.6);
+}
+
+.portal-curtain-right .curtain-bg-gradient {
+  background: 
+    radial-gradient(circle at 0% 50%, rgba(212, 163, 89, 0.12) 0%, rgba(12, 26, 18, 0.96) 60%),
+    linear-gradient(180deg, #07120B 0%, #0E2216 50%, #08150D 100%);
+}
+
+/* Golden Edge Seam on the inner border of each curtain */
+.curtain-edge-glow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(255, 235, 191, 0.6) 20%, 
+    rgba(212, 163, 89, 0.95) 50%, 
+    rgba(255, 235, 191, 0.6) 80%, 
+    transparent 100%
+  );
+  box-shadow: 
+    0 0 16px rgba(212, 163, 89, 0.8),
+    0 0 32px rgba(212, 163, 89, 0.4);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.portal-curtain-left .curtain-edge-glow {
+  right: 0;
+}
+
+.portal-curtain-right .curtain-edge-glow {
+  left: 0;
+}
+
+/* 5. Central Vertical Light Seam */
+.portal-seam-light {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  transform: translateX(-50%);
+  z-index: 15;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.8) 35%, 
+    rgba(243, 220, 172, 1) 50%, 
+    rgba(255, 255, 255, 0.8) 65%, 
+    transparent 100%
+  );
+  box-shadow: 
+    0 0 24px rgba(255, 235, 191, 0.9), 
+    0 0 60px rgba(212, 163, 89, 0.65);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+/* 6. Hand Anchors and Choreography */
+.hand-anchor {
+  position: absolute;
+  top: 40%;
+  z-index: 25;
+  width: 115px;
+  height: 235px;
+  will-change: transform, opacity;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+}
+
+/* Left Hand Anchor: starts retracted to the LEFT away from center seam */
+.hand-anchor-left {
+  right: 0;
+  transform: translate(-42px, -50%);
+}
+
+/* Right Hand Anchor: starts retracted to the RIGHT away from center seam */
+.hand-anchor-right {
+  left: 0;
+  transform: translate(42px, -50%);
+}
+
+/* Hand Image Halves */
+.namaste-hand-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 0 16px rgba(212, 163, 89, 0.55)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+  transition: filter 0.5s ease;
+}
+
+.namaste-hand-left-svg {
+  object-position: right center;
+}
+
+.namaste-hand-right-svg {
+  object-position: left center;
+}
+
+/* 7. Center Stage: Warm Dawn Radiance & Devanagari Typography */
+.entrance-center-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  width: 90%;
+  max-width: 680px;
+}
+
+/* Ambient Radiance Aura behind the hands */
+.radiance-aura {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, 
+    rgba(212, 163, 89, 0.35) 0%, 
+    rgba(184, 134, 59, 0.18) 45%, 
+    transparent 70%
+  );
+  filter: blur(28px);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+/* Greeting Badge (Phase 1 — Namaste Moment) */
+.greeting-badge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 175px; /* positioned gracefully below the Namaste hands */
+}
+
+.nepali-namaste-word {
+  font-family: 'Noto Serif Devanagari', 'Cinzel', serif;
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F5E6CC 45%, #D4A359 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(212, 163, 89, 0.4));
+  margin-bottom: 0.35rem;
+}
+
+.greeting-subtitle {
+  font-family: var(--font-serif, 'Cinzel', serif);
+  font-size: clamp(0.75rem, 2vw, 0.92rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: var(--color-gold-300, #F3DCAC);
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  opacity: 0.9;
+}
+
+.nepali-cultural-motif {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  opacity: 0.75;
+}
+
+.nepali-cultural-motif .motif-line {
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 163, 89, 0.8), transparent);
+}
+
+.nepali-cultural-motif .motif-diamond {
+  font-size: 0.55rem;
+  color: var(--color-gold-400, #E4BD7A);
+}
+
+/* Invitation Badge (Phase 2 — During Hand Separation) */
+.invitation-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: center;
+  width: 100%;
+}
+
+.nepali-aunuhos-word {
+  font-family: 'Noto Serif Devanagari', 'Cinzel', serif;
+  font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 16px rgba(212, 163, 89, 0.6));
+  margin-bottom: 0.25rem;
+}
+
+.invitation-brand-title {
+  font-family: var(--font-serif, 'Cinzel', serif);
+  font-size: clamp(1rem, 2.5vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--color-gold-300, #F3DCAC);
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.invitation-tagline {
+  font-family: var(--font-sans, sans-serif);
+  font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+  color: rgba(255, 255, 255, 0.9);
+  font-style: italic;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+.invitation-prompt {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold-400, #E4BD7A);
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   ANIMATION STATES CHOREOGRAPHY
+   ========================================================================== */
+
+/* State 1: Darkness Awakening (0ms - 600ms) */
+.cinematic-entrance-root.state-awakening .curtain-bg-gradient {
+  animation: dawnWarmthAwaken 1.4s ease forwards;
+}
+
+@keyframes dawnWarmthAwaken {
+  from { filter: brightness(0.7) saturate(0.8); }
+  to { filter: brightness(1) saturate(1.1); }
+}
+
+/* State 2: Hands Approach Toward Center (600ms - 1500ms) */
+.cinematic-entrance-root.state-hands-approach .hand-anchor-left {
+  transform: translate(0, -50%); /* meets perfectly at seam */
+}
+
+.cinematic-entrance-root.state-hands-approach .hand-anchor-right {
+  transform: translate(0, -50%); /* meets perfectly at seam */
+}
+
+/* State 3: Namaste Meet Moment (1500ms - 2400ms) */
+.cinematic-entrance-root.state-namaste-meet .curtain-edge-glow {
+  opacity: 1;
+}
+
+.cinematic-entrance-root.state-namaste-meet .portal-seam-light {
+  opacity: 0.9;
+}
+
+.cinematic-entrance-root.state-namaste-meet .radiance-aura {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.cinematic-entrance-root.state-namaste-meet .greeting-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cinematic-entrance-root.state-namaste-meet .namaste-hand-svg {
+  filter: drop-shadow(0 0 14px rgba(212, 163, 89, 0.65)) drop-shadow(0 6px 20px rgba(0, 0, 0, 0.6));
+}
+
+/* State 4: Signature Hand-Opening Separation (2400ms - 4200ms) */
+/* The Hands Part and Take The Curtains With Them! */
+.cinematic-entrance-root.state-opening-begins .greeting-badge {
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.cinematic-entrance-root.state-opening-begins .radiance-aura {
+  opacity: 0.3;
+  transform: scale(1.8);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.cinematic-entrance-root.state-opening-begins .portal-seam-light {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.cinematic-entrance-root.state-opening-begins .portal-curtain-left {
+  transform: translate3d(-102%, 0, 0); /* slides open to left */
+}
+
+.cinematic-entrance-root.state-opening-begins .portal-curtain-right {
+  transform: translate3d(102%, 0, 0); /* slides open to right */
+}
+
+.cinematic-entrance-root.state-opening-begins .hand-anchor-left {
+  transform: translate(0, -50%);
+}
+
+.cinematic-entrance-root.state-opening-begins .hand-anchor-right {
+  transform: translate(0, -50%);
+}
+
+/* Reveal Invitation Word “आउनुहोस्।” midway through opening */
+.cinematic-entrance-root.state-invitation-reveal .invitation-badge {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* State 5: Complete Dissolve into Website (4200ms - 4800ms) */
+.cinematic-entrance-root.state-complete {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.7s;
+}
+
+/* Homepage Hero Settling Transition when Entrance finishes */
+body.entrance-in-progress #hero .hero-content {
+  opacity: 0.95;
+  transform: scale(0.985);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+}
+
+body.entrance-revealed #hero .hero-content {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN CHOREOGRAPHY
+   ========================================================================== */
+
+/* Laptops & Tablets */
+@media (max-width: 1024px) {
+  .hand-anchor {
+    width: 120px;
+    height: 270px;
+  }
+  .greeting-badge {
+    margin-top: 155px;
+  }
+}
+
+/* Mobile Devices (iPhone, Android Portrait) */
+@media (max-width: 768px) {
+  .hand-anchor {
+    width: 95px;
+    height: 220px;
+  }
+
+  .hand-anchor-left {
+    transform: translate(50px, -50%);
+  }
+
+  .hand-anchor-right {
+    transform: translate(-50px, -50%);
+  }
+
+  .radiance-aura {
+    width: 260px;
+    height: 260px;
+    filter: blur(20px);
+  }
+
+  .greeting-badge {
+    margin-top: 130px;
+    width: 92%;
+  }
+
+  .nepali-namaste-word {
+    font-size: 2.3rem;
+  }
+
+  .greeting-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+  }
+
+  .nepali-aunuhos-word {
+    font-size: 2.2rem;
+  }
+
+  .invitation-brand-title {
+    font-size: 1.05rem;
+    letter-spacing: 0.16em;
+  }
+
+  .invitation-tagline {
+    font-size: 0.8rem;
+  }
+
+  .entrance-skip-btn {
+    top: 1rem;
+    right: 1rem;
+    padding: 0.38rem 0.8rem;
+    font-size: 0.72rem;
+  }
+
+  .entrance-replay-trigger {
+    bottom: 16px;
+    left: 14px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.72rem;
+  }
+}
+
+/* Small Screens (<= 400px width) */
+@media (max-width: 400px) {
+  .hand-anchor {
+    width: 82px;
+    height: 195px;
+  }
+
+  .greeting-badge {
+    margin-top: 115px;
+  }
+
+  .nepali-namaste-word {
+    font-size: 2rem;
+  }
+
+  .nepali-aunuhos-word {
+    font-size: 1.95rem;
+  }
+}
+
+/* Landscape on Mobile */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hand-anchor {
+    width: 75px;
+    height: 180px;
+  }
+
+  .greeting-badge {
+    margin-top: 100px;
+  }
+
+  .nepali-namaste-word {
+    font-size: 1.8rem;
+  }
+
+  .greeting-subtitle {
+    font-size: 0.7rem;
+    margin-bottom: 0.2rem;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .portal-curtain,
+  .hand-anchor,
+  .radiance-aura,
+  .greeting-badge,
+  .invitation-badge,
+  .curtain-edge-glow,
+  .portal-seam-light {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .cinematic-entrance-root.state-opening-begins {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: opacity 0.4s ease !important;
+  }
+}

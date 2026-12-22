@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Coming Soon — Upcoming Facilities | {{ resort.name|default:"The Kharka Resort" }}{% endblock %}
+
+{% block content %}
+<section class="section section-dark" style="padding:4rem 0;">
+  <div class="container text-center">
+    <span class="section-subtitle">Transparency in Hospitality</span>
+    <h1>Coming Soon at The Kharka Resort</h1>
+    <p class="section-description" style="max-width:680px; margin:1rem auto 0;">
+      Verified status updates on upcoming swimming pools, grand conference venues, and wellness expansion projects.
+    </p>
+  </div>
+</section>
+
+<!-- Detailed Construction Updates -->
+<section class="section">
+  <div class="container" style="max-width:960px;">
+    
+    <div class="notice-box" style="margin-bottom:3rem;">
+      <div class="notice-header">
+        <span class="material-symbols-outlined" style="font-size:1.6rem;">verified</span>
+        <h3 style="margin-bottom:0; color:var(--color-gold-600);">Our Honest Commitment to Guests</h3>
+      </div>
+      <p class="notice-text">
+        At The Kharka Resort, we never advertise an upcoming facility as an existing amenity. The facilities below are under active construction or in architectural planning. Opening dates will be announced once finalized by management.
+      </p>
+    </div>
+
+    <!-- Active Construction Projects -->
+    <h2 style="margin-bottom:1.5rem; color:var(--color-forest-900);">Active Construction Projects</h2>
+    <div style="display:flex; flex-direction:column; gap:2rem; margin-bottom:4rem;">
+      {% for fac in under_construction %}
+      <div class="card" style="border:1.5px solid var(--color-gold-400); box-shadow:var(--shadow-md);">
+        <div class="card-body">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.8rem;">
+            <div style="display:flex; align-items:center; gap:0.6rem;">
+              <span class="material-symbols-outlined text-gold" style="font-size:2rem;">{{ fac.icon }}</span>
+              <h3 style="margin:0; font-size:1.5rem;">{{ fac.name }}</h3>
+            </div>
+            <span class="card-badge badge-upcoming" style="position:static;">
+              Under Construction
+            </span>
+          </div>
+
+          <p style="font-size:1rem; color:var(--color-charcoal-700); margin-bottom:1.2rem;">
+            {{ fac.description }}
+          </p>
+
+          <div style="background:var(--color-sand-50); padding:1.2rem; border-radius:var(--radius-sm); border-left:4px solid var(--color-gold-500); margin-bottom:1.5rem;">
+            <div style="font-weight:700; color:var(--color-forest-900); margin-bottom:0.3rem;">Current Status & Verified Progress:</div>
+            <p style="margin-bottom:0.5rem; font-size:0.92rem;">{{ fac.construction_progress_note }}</p>
+            {% if fac.estimated_opening %}
+            <div style="color:var(--color-gold-600); font-weight:700; font-size:0.95rem;">
+              <span class="material-symbols-outlined" style="font-size:1rem; vertical-align:middle;">schedule</span> {{ fac.estimated_opening }}
+            </div>
+            {% endif %}
+          </div>
+
+          {% if fac.features %}
+          <div style="margin-bottom:1.5rem;">
+            <strong style="color:var(--color-forest-900); font-size:0.9rem;">Planned Features:</strong>
+            <ul style="margin:0.5rem 0 0 1.2rem; font-size:0.9rem; color:var(--color-charcoal-700);">
+              {% for ft in fac.get_features_list %}
+              <li>{{ ft }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+
+          <div style="border-top:1px solid var(--color-sand-200); padding-top:1.2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+            <span style="font-size:0.85rem; color:var(--color-charcoal-500);">Want to be notified when this facility opens?</span>
+            <a href="{% url 'bookings:inquire' %}?type=upcoming_facility&facility={{ fac.name|urlencode }}" class="btn btn-primary btn-sm">
+              <span class="material-symbols-outlined">mail</span> Get Opening Notification
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Planned Future Projects -->
+    {% if planned_projects %}
+    <h2 style="margin-bottom:1.5rem; color:var(--color-forest-900);">Future Expansion Master Plan</h2>
+    <div style="display:flex; flex-direction:column; gap:1.5rem;">
+      {% for fac in planned_projects %}
+      <div class="card" style="border:1px solid var(--color-sand-300);">
+        <div class="card-body">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <span class="material-symbols-outlined text-gold">{{ fac.icon }}</span>
+              <h3 style="margin:0; font-size:1.25rem;">{{ fac.name }}</h3>
+            </div>
+            <span class="card-badge badge-planned" style="position:static;">Master Plan Phase</span>
+          </div>
+          <p style="font-size:0.95rem; color:var(--color-charcoal-700); margin:0;">{{ fac.description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}

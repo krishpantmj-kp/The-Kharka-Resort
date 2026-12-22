@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Booking & Inquiries — {{ resort.name|default:"The Kharka Resort" }}{% endblock %}
+
+{% block content %}
+<section class="section section-dark" style="padding:4rem 0;">
+  <div class="container text-center">
+    <span class="section-subtitle">Reservations & Requests</span>
+    <h1>Book Your Stay or Inquire</h1>
+    <p class="section-description" style="max-width:680px; margin:1rem auto 0;">
+      Submit your details for accommodation reservations, lawn event hosting, dining bookings, or upcoming facility opening alerts.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container container-narrow">
+    <div class="form-card">
+      
+      <div style="margin-bottom:2rem; border-bottom:1px solid var(--color-sand-200); padding-bottom:1.5rem;">
+        <h2 style="font-size:1.8rem; margin-bottom:0.5rem;">Inquiry Submission Form</h2>
+        <p style="color:var(--color-charcoal-500); font-size:0.92rem; margin:0;">
+          Please note: Submission is a reservation request. Our reception desk will contact you with confirmation, availability, and finalized pricing.
+        </p>
+      </div>
+
+      <form method="post" action="{% url 'bookings:inquire' %}" novalidate id="resortInquiryForm">
+        {% csrf_token %}
+        
+        <!-- Spam honeypot -->
+        {{ form.resort_security_check }}
+
+        {% if form.errors %}
+        <div style="background:#FFEBEE; color:#C62828; padding:1rem; border-radius:var(--radius-sm); margin-bottom:1.5rem; font-size:0.9rem;">
+          Please correct the highlighted fields below:
+          <ul style="margin:0.4rem 0 0 1.2rem;">
+            {% for field in form %}
+              {% for error in field.errors %}
+                <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+              {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+        <div class="form-group">
+          <label class="form-label" for="id_inquiry_type">Inquiry Type *</label>
+          {{ form.inquiry_type }}
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="id_full_name">Full Name *</label>
+            {{ form.full_name }}
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="id_phone">Phone Number (WhatsApp preferred) *</label>
+            {{ form.phone }}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="id_email">Email Address *</label>
+          {{ form.email }}
+        </div>
+
+        <div class="form-row" id="roomCategoryRow">
+          <div class="form-group">
+            <label class="form-label" for="id_room_category_preference">Room Category Preference</label>
+            {{ form.room_category_preference }}
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="id_guest_count">Number of Guests</label>
+            {{ form.guest_count }}
+          </div>
+        </div>
+
+        <div class="form-row" id="dateRow">
+          <div class="form-group">
+            <label class="form-label" for="id_check_in_date">Preferred Check-in / Date</label>
+            {{ form.check_in_date }}
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="id_check_out_date">Check-out Date</label>
+            {{ form.check_out_date }}
+          </div>
+        </div>
+
+        <div class="form-group" id="eventTypeGroup">
+          <label class="form-label" for="id_event_type">Event Type (if planning a celebration)</label>
+          {{ form.event_type }}
+        </div>
+
+        <div class="form-group" id="facilityInterestGroup">
+          <label class="form-label" for="id_facility_interest">Upcoming Facility Interest (e.g. Swimming Pool)</label>
+          {{ form.facility_interest }}
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="id_message">Special Requests / Message</label>
+          {{ form.message }}
+        </div>
+
+        <div style="margin-top:2rem;">
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+            <span class="material-symbols-outlined">send</span> Submit Inquiry to Front Desk
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

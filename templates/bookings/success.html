@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Inquiry Received — {{ resort.name|default:"The Kharka Resort" }}{% endblock %}
+
+{% block content %}
+<section class="section" style="padding:6rem 0; min-height:60vh; display:flex; align-items:center;">
+  <div class="container text-center" style="max-width:650px;">
+    <div style="width:84px; height:84px; border-radius:50%; background:#E8F5E9; display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem; color:#2E7D32;">
+      <span class="material-symbols-outlined" style="font-size:3.2rem;">check_circle</span>
+    </div>
+    
+    <span class="section-subtitle">Thank You</span>
+    <h1>Inquiry Successfully Received</h1>
+    
+    <p style="font-size:1.1rem; color:var(--color-charcoal-700); margin:1.2rem 0 2rem; line-height:1.7;">
+      Your request has been forwarded to our resort reservations team in Mahendranagar. We will review your dates and details and connect with you shortly via phone or WhatsApp.
+    </p>
+
+    <div style="background:#FFF; padding:1.5rem; border-radius:var(--radius-md); border:1px solid var(--color-sand-200); box-shadow:var(--shadow-sm); margin-bottom:2rem; text-align:left;">
+      <h4 style="margin-bottom:0.5rem; color:var(--color-forest-900);">Immediate Assistance:</h4>
+      <p style="margin:0; font-size:0.95rem; color:var(--color-charcoal-700);">
+        If your arrival is within the next 24 hours, feel free to call our reception desk directly at <a href="tel:{{ resort.phone_primary }}" style="color:var(--color-forest-800); font-weight:700;">{{ resort.phone_primary }}</a>.
+      </p>
+    </div>
+
+    <div style="display:flex; justify-content:center; gap:1rem;">
+      <a href="{% url 'core:home' %}" class="btn btn-forest">
+        <span class="material-symbols-outlined">home</span> Return to Homepage
+      </a>
+      <a href="{% url 'accommodations:list' %}" class="btn btn-outline-forest">
+        <span>Explore Rooms</span>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

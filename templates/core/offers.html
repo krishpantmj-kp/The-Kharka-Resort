@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Special Offers & Packages — {{ resort.name|default:"The Kharka Resort" }}{% endblock %}
+
+{% block content %}
+<section class="section section-dark" style="padding:4rem 0;">
+  <div class="container text-center">
+    <span class="section-subtitle">Promotions & Value</span>
+    <h1>Special Offers & Packages</h1>
+    <p class="section-description" style="max-width:680px; margin:1rem auto 0;">
+      Seasonal promotions, weekend cottage retreats, and event celebration packages.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-2">
+      {% for offer in offers %}
+      <article class="card" style="border:1.5px solid var(--color-gold-400);">
+        <div class="card-body">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.8rem;">
+            <span class="card-badge badge-upcoming" style="position:static;">{{ offer.badge }}</span>
+            <span style="font-size:0.8rem; color:var(--color-charcoal-500);">Valid until {{ offer.valid_until|date:"M d, Y" }}</span>
+          </div>
+
+          <h3 class="card-title">{{ offer.title }}</h3>
+          <div style="font-family:var(--font-serif); font-size:1.3rem; font-weight:700; color:var(--color-forest-800); margin-bottom:1rem;">
+            {{ offer.discount_text }}
+          </div>
+
+          <p class="card-text">{{ offer.description }}</p>
+
+          <div style="margin:1.2rem 0; padding-top:0.8rem; border-top:1px solid var(--color-sand-200);">
+            <strong style="color:var(--color-forest-900); font-size:0.88rem;">Package Inclusions:</strong>
+            <ul style="margin:0.5rem 0 0 1.2rem; font-size:0.88rem; color:var(--color-charcoal-700);">
+              {% for ft in offer.get_features_list %}
+              <li>{{ ft }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <a href="{% url 'bookings:inquire' %}?type=room&room={{ offer.title|urlencode }}" class="btn btn-primary" style="width:100%; margin-top:auto;">
+            <span class="material-symbols-outlined">local_offer</span> Inquire for Package
+          </a>
+        </div>
+      </article>
+      {% empty %}
+      <div style="grid-column:1/-1; text-align:center;">
+        <p>No promotional packages are currently active. Check back soon!</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

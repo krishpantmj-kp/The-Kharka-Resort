@@ -1,0 +1,612 @@
+[
+  {
+    "id": "hot-drinks",
+    "category": "Hot Drinks",
+    "count": 6,
+    "items": [
+      {
+        "name": "Black Coffee",
+        "price_str": "50"
+      },
+      {
+        "name": "Milk Coffee",
+        "price_str": "120"
+      },
+      {
+        "name": "Black Tea",
+        "price_str": "40"
+      },
+      {
+        "name": "Milk Tea",
+        "price_str": "60"
+      },
+      {
+        "name": "Hot Lemon with Honey",
+        "price_str": "120"
+      },
+      {
+        "name": "Lemon Tea",
+        "price_str": "50"
+      }
+    ]
+  },
+  {
+    "id": "cold-drinks",
+    "category": "Cold Drinks",
+    "count": 13,
+    "items": [
+      {
+        "name": "Lemonade Soda",
+        "price_str": "120"
+      },
+      {
+        "name": "Masala Lemon",
+        "price_str": "80"
+      },
+      {
+        "name": "Slice",
+        "price_str": "90"
+      },
+      {
+        "name": "Coke, Dew, Fanta, Sprite",
+        "price_str": "80"
+      },
+      {
+        "name": "Coke, Dew, Fanta (Jumbo)",
+        "price_str": "380"
+      },
+      {
+        "name": "Real Juice (Glass)",
+        "price_str": "140"
+      },
+      {
+        "name": "Real Juice (Full)",
+        "price_str": "400"
+      },
+      {
+        "name": "Badam Shake",
+        "price_str": "120"
+      },
+      {
+        "name": "Red Bull",
+        "price_str": "160"
+      },
+      {
+        "name": "Fruity",
+        "price_str": "40"
+      },
+      {
+        "name": "Shake (Banana, Oreo)",
+        "price_str": "150"
+      },
+      {
+        "name": "Masala Dew, Pepsi, Sprite",
+        "price_str": "120"
+      },
+      {
+        "name": "Mojito",
+        "price_str": "160"
+      }
+    ]
+  },
+  {
+    "id": "salad",
+    "category": "Salad",
+    "count": 3,
+    "items": [
+      {
+        "name": "Green Salad",
+        "price_str": "160"
+      },
+      {
+        "name": "Fruit Salad",
+        "price_str": "280"
+      },
+      {
+        "name": "Mix Veg Salad",
+        "price_str": "200"
+      }
+    ]
+  },
+  {
+    "id": "veg-items",
+    "category": "Veg Items",
+    "count": 14,
+    "items": [
+      {
+        "name": "Popcorn Bucket",
+        "price_str": "60"
+      },
+      {
+        "name": "Veg Pakoda",
+        "price_str": "220"
+      },
+      {
+        "name": "Mushroom Chilly",
+        "price_str": "300"
+      },
+      {
+        "name": "Paneer Chilly",
+        "price_str": "320"
+      },
+      {
+        "name": "French Fry",
+        "price_str": "200"
+      },
+      {
+        "name": "Paneer Pakoda",
+        "price_str": "300"
+      },
+      {
+        "name": "Aloo Sandheko",
+        "price_str": "200"
+      },
+      {
+        "name": "Aloo Stick",
+        "price_str": "200"
+      },
+      {
+        "name": "Peanut Sandheko",
+        "price_str": "200"
+      },
+      {
+        "name": "Bhatmas Sandheko",
+        "price_str": "180"
+      },
+      {
+        "name": "Sweet Corn Fried/Boiled",
+        "price_str": "250"
+      },
+      {
+        "name": "Kaju Fry",
+        "price_str": "200"
+      },
+      {
+        "name": "Mix Veg Boiled",
+        "price_str": "250"
+      },
+      {
+        "name": "Mustang Aloo",
+        "price_str": "250"
+      }
+    ]
+  },
+  {
+    "id": "soup",
+    "category": "Soup",
+    "count": 6,
+    "items": [
+      {
+        "name": "Veg Soup",
+        "price_str": "150"
+      },
+      {
+        "name": "Chicken Soup",
+        "price_str": "250"
+      },
+      {
+        "name": "Mushroom Soup",
+        "price_str": "200"
+      },
+      {
+        "name": "Hot & Sour Soup",
+        "price_str": "280"
+      },
+      {
+        "name": "Mutton Soup",
+        "price_str": "300"
+      },
+      {
+        "name": "Mix Veg Soup",
+        "price_str": "220"
+      }
+    ]
+  },
+  {
+    "id": "chicken",
+    "category": "Chicken",
+    "count": 15,
+    "items": [
+      {
+        "name": "Chicken Wings Polaku",
+        "price_str": "400"
+      },
+      {
+        "name": "Chicken Wings Masala",
+        "price_str": "400"
+      },
+      {
+        "name": "Chicken Sekuwa",
+        "price_str": "380"
+      },
+      {
+        "name": "Chicken Polaku Sandheko",
+        "price_str": "390"
+      },
+      {
+        "name": "Chicken Roast",
+        "price_str": "380"
+      },
+      {
+        "name": "Chicken Timbur",
+        "price_str": "380"
+      },
+      {
+        "name": "Garlic Chicken",
+        "price_str": "380"
+      },
+      {
+        "name": "Chicken Lollypop",
+        "price_str": "400"
+      },
+      {
+        "name": "Chicken Chilly",
+        "price_str": "390"
+      },
+      {
+        "name": "Chicken 65",
+        "price_str": "380"
+      },
+      {
+        "name": "Chicken Crispy",
+        "price_str": "380"
+      },
+      {
+        "name": "Pangra Chilly Dry",
+        "price_str": "400"
+      },
+      {
+        "name": "Chicken Chhoila",
+        "price_str": "390"
+      },
+      {
+        "name": "Local Chicken Chhoila",
+        "price_str": "400"
+      },
+      {
+        "name": "Pangra Fry",
+        "price_str": "400"
+      }
+    ]
+  },
+  {
+    "id": "momo",
+    "category": "Momo",
+    "count": 7,
+    "items": [
+      {
+        "name": "Chicken Steam Momo",
+        "price_str": "200"
+      },
+      {
+        "name": "Chicken Fry Momo",
+        "price_str": "220"
+      },
+      {
+        "name": "Chicken Jhol Momo",
+        "price_str": "250"
+      },
+      {
+        "name": "Chicken C Momo",
+        "price_str": "250"
+      },
+      {
+        "name": "Chicken Momo Sandheko",
+        "price_str": "250"
+      },
+      {
+        "name": "Chicken Kothe Momo",
+        "price_str": "260"
+      },
+      {
+        "name": "Veg Steam Momo",
+        "price_str": "180"
+      }
+    ]
+  },
+  {
+    "id": "noodles",
+    "category": "Noodles",
+    "count": 5,
+    "items": [
+      {
+        "name": "Veg Noodle",
+        "price_str": "150"
+      },
+      {
+        "name": "Mix Veg Noodle",
+        "price_str": "200"
+      },
+      {
+        "name": "Chicken Noodle",
+        "price_str": "200"
+      },
+      {
+        "name": "Egg Noodle",
+        "price_str": "180"
+      },
+      {
+        "name": "Mix Non-Veg Noodle",
+        "price_str": "260"
+      }
+    ]
+  },
+  {
+    "id": "fried-rice",
+    "category": "Fried Rice",
+    "count": 5,
+    "items": [
+      {
+        "name": "Veg Fried Rice",
+        "price_str": "180"
+      },
+      {
+        "name": "Mix Veg Fried Rice",
+        "price_str": "220"
+      },
+      {
+        "name": "Chicken Rice",
+        "price_str": "220"
+      },
+      {
+        "name": "Mix Non-Veg Fried Rice",
+        "price_str": "260"
+      },
+      {
+        "name": "Egg Fried Rice",
+        "price_str": "190"
+      }
+    ]
+  },
+  {
+    "id": "mutton",
+    "category": "Mutton",
+    "count": 4,
+    "items": [
+      {
+        "name": "Mutton Sekuwa",
+        "price_str": "440"
+      },
+      {
+        "name": "Mutton Tass",
+        "price_str": "440"
+      },
+      {
+        "name": "Mutton Boiled",
+        "price_str": "420"
+      },
+      {
+        "name": "Mutton Choila",
+        "price_str": "450"
+      }
+    ]
+  },
+  {
+    "id": "pork",
+    "category": "Pork",
+    "count": 5,
+    "items": [
+      {
+        "name": "Pork Sekuwa",
+        "price_str": "380"
+      },
+      {
+        "name": "Pork Polaku Sandheko",
+        "price_str": "390"
+      },
+      {
+        "name": "Pork Tawa",
+        "price_str": "380"
+      },
+      {
+        "name": "Pork Fry",
+        "price_str": "370"
+      },
+      {
+        "name": "Pork Choila",
+        "price_str": "390"
+      }
+    ]
+  },
+  {
+    "id": "pizza",
+    "category": "Pizza",
+    "count": 6,
+    "items": [
+      {
+        "name": "Chicken Pizza",
+        "price_str": "550"
+      },
+      {
+        "name": "Mushroom Pizza",
+        "price_str": "480"
+      },
+      {
+        "name": "Veg Pizza",
+        "price_str": "450"
+      },
+      {
+        "name": "Cheese Pizza",
+        "price_str": "425"
+      },
+      {
+        "name": "Paneer Pizza",
+        "price_str": "500"
+      },
+      {
+        "name": "Extra Cheese",
+        "price_str": "100"
+      }
+    ]
+  },
+  {
+    "id": "sausage",
+    "category": "Sausage",
+    "count": 4,
+    "items": [
+      {
+        "name": "Sausage Fry",
+        "price_str": "300"
+      },
+      {
+        "name": "Sausage Stick",
+        "price_str": "300"
+      },
+      {
+        "name": "Crunchy Sausage",
+        "price_str": "320"
+      },
+      {
+        "name": "Sausage Chilly",
+        "price_str": "300"
+      }
+    ]
+  },
+  {
+    "id": "biryani",
+    "category": "Biryani",
+    "count": 2,
+    "items": [
+      {
+        "name": "Small Handi Biryani",
+        "price_str": "600"
+      },
+      {
+        "name": "Big Handi Biryani",
+        "price_str": "1000"
+      }
+    ]
+  },
+  {
+    "id": "gravy",
+    "category": "Gravy",
+    "count": 4,
+    "items": [
+      {
+        "name": "Boiler Chicken Gravy Gharelu Style",
+        "price_str": "400"
+      },
+      {
+        "name": "Local Chicken Gravy Gharelu Style",
+        "price_str": "500"
+      },
+      {
+        "name": "Mutton Gravy Gharelu Style",
+        "price_str": "580"
+      },
+      {
+        "name": "Pork Gravy Gharelu Style",
+        "price_str": "380"
+      }
+    ]
+  },
+  {
+    "id": "indian-main-course",
+    "category": "Indian Main Course",
+    "count": 10,
+    "items": [
+      {
+        "name": "Chicken Curry",
+        "price_str": "400"
+      },
+      {
+        "name": "Butter Chicken",
+        "price_str": "700"
+      },
+      {
+        "name": "Kadhai Chicken",
+        "price_str": "500"
+      },
+      {
+        "name": "Kadhai Paneer",
+        "price_str": "450"
+      },
+      {
+        "name": "Dal Tadka",
+        "price_str": "200"
+      },
+      {
+        "name": "Dal Fry",
+        "price_str": "220"
+      },
+      {
+        "name": "Mutton Curry",
+        "price_str": "750"
+      },
+      {
+        "name": "Tawa Roti",
+        "price_str": "25"
+      },
+      {
+        "name": "Zera Rice",
+        "price_str": "150"
+      },
+      {
+        "name": "Plain Rice",
+        "price_str": "130"
+      }
+    ]
+  },
+  {
+    "id": "thakali-khana",
+    "category": "Thakali Khana",
+    "count": 5,
+    "items": [
+      {
+        "name": "Chicken Thali",
+        "price_str": "400"
+      },
+      {
+        "name": "Mutton Thali",
+        "price_str": "550"
+      },
+      {
+        "name": "Pork Thali",
+        "price_str": "380"
+      },
+      {
+        "name": "Local Chicken Thali",
+        "price_str": "450"
+      },
+      {
+        "name": "Veg Thali",
+        "price_str": "350"
+      }
+    ]
+  },
+  {
+    "id": "kharka-special",
+    "category": "Kharka Special",
+    "count": 4,
+    "items": [
+      {
+        "name": "Chicken",
+        "price_str": "380"
+      },
+      {
+        "name": "Pork",
+        "price_str": "380"
+      },
+      {
+        "name": "Mutton",
+        "price_str": "450"
+      },
+      {
+        "name": "Local",
+        "price_str": "430"
+      }
+    ]
+  },
+  {
+    "id": "per-kg",
+    "category": "Per Kg Sekuwa",
+    "count": 0,
+    "items": []
+  },
+  {
+    "id": "combos",
+    "category": "Combo Set",
+    "count": 0,
+    "items": []
+  }
+]

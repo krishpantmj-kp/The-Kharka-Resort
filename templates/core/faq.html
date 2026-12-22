@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Frequently Asked Questions — {{ resort.name|default:"The Kharka Resort" }}{% endblock %}
+
+{% block content %}
+<section class="section section-dark" style="padding:4rem 0;">
+  <div class="container text-center">
+    <span class="section-subtitle">Help & Clarity</span>
+    <h1>Frequently Asked Questions</h1>
+    <p class="section-description" style="max-width:680px; margin:1rem auto 0;">
+      Common questions about resort bookings, dining, pool status, and policies.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:860px;">
+    
+    <div style="display:flex; flex-direction:column; gap:1.5rem;">
+      {% for faq in faqs %}
+      <div style="background:#FFF; border-radius:var(--radius-md); padding:1.8rem; border:1px solid var(--color-sand-200); box-shadow:var(--shadow-sm);">
+        <h3 style="font-size:1.25rem; color:var(--color-forest-900); margin-bottom:0.8rem; display:flex; align-items:flex-start; gap:0.6rem;">
+          <span class="material-symbols-outlined text-gold" style="font-size:1.4rem;">help</span>
+          <span>{{ faq.question }}</span>
+        </h3>
+        <p style="color:var(--color-charcoal-700); margin:0; line-height:1.65; padding-left:2rem;">
+          {{ faq.answer }}
+        </p>
+      </div>
+      {% empty %}
+      <p style="text-align:center;">FAQ items will be published shortly.</p>
+      {% endfor %}
+    </div>
+
+    <div class="notice-box text-center" style="margin-top:3.5rem;">
+      <h3>Have a Specific Question Not Listed Here?</h3>
+      <p style="margin:0.8rem 0 1.5rem;">
+        You can ask our interactive <strong>Kharka Resort Assistant</strong> widget at the bottom right, or reach our front desk directly.
+      </p>
+      <a href="{% url 'core:contact' %}" class="btn btn-forest">
+        <span class="material-symbols-outlined">call</span> Contact Front Desk
+      </a>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,351 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us — {{ resort.name|default:"The Kharka Resort" }} | Meet Our Team & Heritage{% endblock %}
+
+{% block meta_description %}Learn about The Kharka Resort in Mahendranagar, Kanchanpur. Meet our dedicated team, our
+story, our authentic Nepali hospitality, and our serene nature sanctuary.{% endblock %}
+
+{% block content %}
+<!-- Page Hero Banner -->
+<section class="section section-dark" style="padding: 4.5rem 0 3.5rem; position:relative; overflow:hidden;">
+  <div
+    style="position:absolute; inset:0; background: radial-gradient(circle at 50% 20%, rgba(212, 163, 89, 0.15) 0%, rgba(12, 26, 18, 0.96) 75%); z-index:1;">
+  </div>
+
+  <div class="container text-center" style="position:relative; z-index:2; max-width:850px;">
+    <div class="about-hero-badge">
+      <span class="material-symbols-outlined" style="font-size:1rem; color:var(--color-gold-400);">nature_people</span>
+      <span>Our Heritage • Our People • Our Hospitality</span>
+    </div>
+
+    <h1
+      style="font-family:var(--font-serif); font-size:clamp(2.4rem, 5vw, 3.6rem); color:#FFFFFF; margin-bottom:1rem; line-height:1.2;">
+      About Us & The Kharka Resort
+    </h1>
+
+    <p class="section-description"
+      style="max-width:720px; margin:0 auto; color:var(--color-sand-200); font-size:1.1rem; line-height:1.7;">
+      An unhurried nature retreat in Bhimdatta Municipality (Mahendranagar), Kanchanpur. Where the ancient spirit of
+      <em>Atithi Devo Bhava</em> meets fragrant gardens, rustic brick pathways, and warm Terai culinary arts.
+    </p>
+
+    <div class="about-stats-grid">
+      <div class="about-stat-card">
+        <span class="stat-num">100%</span>
+        <span class="stat-desc">Locally Sourced Farm Produce</span>
+      </div>
+      <div class="about-stat-card">
+        <span class="stat-num">25+</span>
+        <span class="stat-desc">Passionate Local Team Members</span>
+      </div>
+      <div class="about-stat-card">
+        <span class="stat-num">24/7</span>
+        <span class="stat-desc">Genuine Warmth & Attentive Care</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- The Vision & Story Section -->
+<section class="section" style="padding: 5rem 0 4rem; background: var(--color-sand-50);">
+  <div class="container">
+    <div class="editorial-showcase-grid">
+      <div class="editorial-text-col">
+        <div class="experience-pill">
+          <span class="material-symbols-outlined"
+            style="font-size:1.05rem; color:var(--color-gold-500);">history_edu</span>
+          <span>The Vision & Roots</span>
+        </div>
+        <h2 class="editorial-heading">Born from Love for Far-Western Nature</h2>
+        <p class="editorial-lead">
+          {% if resort.story %}{{ resort.story }}{% else %}The Kharka Resort was born out of a desire to create an oasis of calm for travelers exploring the wilderness of Shuklaphanta and locals seeking an authentic garden getaway. We believe true luxury is found in quiet moments—the whisper of breeze through bamboo, the warmth of open brick cottages, and the comforting taste of honest cooking.{% endif %}
+        </p>
+        <p class="editorial-body">
+          Unlike crowded city hotels, we built The Kharka Resort with respect for the natural topography. You will find
+          sunlit lawns, indigenous flowering plants, artisanal timber gazebos, and brick walkways illuminated by warm
+          hanging festoons.
+        </p>
+
+        <div class="experience-highlights" style="margin-top:2rem;">
+          <div class="highlight-box">
+            <div class="highlight-icon">
+              <span class="material-symbols-outlined">spa</span>
+            </div>
+            <div>
+              <strong>Pure Living Sanctuary</strong>
+              <span>Open-air dining pavilions surrounded by birdsong and peaceful nature</span>
+            </div>
+          </div>
+          <div class="highlight-box">
+            <div class="highlight-icon">
+              <span class="material-symbols-outlined">verified</span>
+            </div>
+            <div>
+              <strong>Complete Authenticity</strong>
+              <span>Every photo, review, and amenity detail is verified and true to life</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-visual-col">
+        <div class="editorial-stacked-frame">
+          <div class="editorial-img-frame master-photo-frame">
+            <picture>
+              <source srcset="{% static 'images/photo2-garden-walkway.webp' %}" type="image/webp">
+              <img src="{% static 'images/photo2-garden-walkway.jpg' %}" alt="Garden pathway at The Kharka Resort"
+                class="responsive-resort-img" loading="eager" width="800" height="600">
+            </picture>
+            <div class="frame-caption-tag">
+              <span class="material-symbols-outlined" style="font-size:1rem;">photo_camera</span>
+              <span>Our Signature Nature Pathway</span>
+            </div>
+          </div>
+          <div class="floating-accent-badge">
+            <span class="badge-num">Peace</span>
+            <span class="badge-text">Mindful Hospitality</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEET US / OUR TEAM SECTION -->
+<section class="section" id="meet-our-team"
+  style="padding: 5.5rem 0 5rem; background: #FFFFFF; border-top: 1px solid var(--color-sand-200); border-bottom: 1px solid var(--color-sand-200);">
+  <div class="container">
+    <div class="section-header text-center" style="max-width:760px; margin:0 auto 3rem;">
+      <span class="section-subtitle">The People Behind Your Stay</span>
+      <h2 style="font-family:var(--font-serif); font-size:clamp(2rem, 4vw, 2.8rem); color:var(--color-forest-900);">
+        Meet Us — The Kharka Family
+      </h2>
+      <p class="section-description" style="margin-top:0.8rem; font-size:1.05rem; color:var(--color-charcoal-700);">
+        Behind every fresh garden bloom, aromatic culinary specialty, and comfortable night’s rest is our dedicated
+        on-site team. We take personal pride in hosting you with genuine Far-Western care.
+      </p>
+    </div>
+
+    <!-- 3 Core Hospitality Teams (Authentic Department Profiles) -->
+    <div class="team-showcase-grid">
+      <!-- Owner: Kailash Karki -->
+      <article class="team-card">
+        <div class="team-card-image-wrap">
+          <img src="{% static 'images/owner-kailash-karki.jpg' %}"
+            alt="Kailash Karki, Owner of The Kharka Resort" class="team-card-image" loading="lazy">
+          <span class="team-card-badge">Founder & Owner</span>
+        </div>
+        <div class="team-card-body">
+          <h3 class="team-member-name">Kailash Karki</h3>
+          <div class="team-card-role team-member-role">
+            <span class="material-symbols-outlined" style="font-size:1.1rem;">verified_user</span>
+            <span>Owner & Eco-Hospitality Visionary</span>
+          </div>
+          <p class="team-member-bio">
+            Rooted in Kanchanpur with deep affection for Far-Western nature, Kailash Karki leads The Kharka Resort's vision, eco-conscious expansions, and warm local hospitality.
+          </p>
+          <div class="team-member-quote">
+            “Our resort is not just a place to dine or stay—it is a home where every guest is welcomed as family.”
+          </div>
+        </div>
+      </article>
+
+      <!-- Team 2: Culinary & Kitchen -->
+      <article class="team-card">
+        <div class="team-card-image-wrap">
+          <img src="{% static 'images/team/chef.jpg' %}"
+            alt="Culinary & Kitchen Team at The Kharka Resort" class="team-card-image" loading="lazy">
+          <span class="team-card-badge">Master of Flavors</span>
+        </div>
+        <div class="team-card-body">
+          <h3 class="team-member-name">Culinary & Kitchen Team</h3>
+          <div class="team-member-role">
+            <span class="material-symbols-outlined" style="font-size:1.1rem;">restaurant</span>
+            <span>Timur Restaurant & Grill</span>
+          </div>
+          <p class="team-member-bio">
+            Our kitchen artisans harmonize traditional Terai recipes with mountain spices like wild Timur and Jimbu—from slow-cooked curries to sizzling outdoor Sekuwa grills.
+          </p>
+          <div class="team-member-quote">
+            “True food carries the soul of the soil and the warmth of honest, fresh-to-order cooking.”
+          </div>
+        </div>
+      </article>
+
+      <!-- Team 3: Guest Experience & Events -->
+      <article class="team-card">
+        <div class="team-card-image-wrap">
+          <img src="{% static 'images/team/guest_relations.jpg' %}"
+            alt="Guest Experience & Events Team at The Kharka Resort" class="team-card-image" loading="lazy">
+          <span class="team-card-badge">Warm Nepali Care</span>
+        </div>
+        <div class="team-card-body">
+          <h3 class="team-member-name">Guest Experience Team</h3>
+          <div class="team-member-role">
+            <span class="material-symbols-outlined" style="font-size:1.1rem;">volunteer_activism</span>
+            <span>Hospitality & Celebrations</span>
+          </div>
+          <p class="team-member-bio">
+            Bringing the spirit of ‘Atithi Devo Bhava’ to life from your first inquiry to your farewell—curating garden dinners, family gatherings, and peaceful moments.
+          </p>
+          <div class="team-member-quote">
+            “Seeing our guests arrive weary from their journey and leave with glowing smiles is our greatest reward.”
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- The Wider Staff & Local Community Banner -->
+    <div class="staff-community-banner">
+      <div class="staff-community-icon">
+        <span class="material-symbols-outlined" style="font-size:4rem;">diversity_1</span>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-serif); font-size:1.6rem; color:#FFFFFF; margin-bottom:0.6rem;">
+          The Dedicated Kharka Support Family
+        </h3>
+        <p style="color:var(--color-sand-200); line-height:1.65; font-size:1rem; margin:0;">
+          Beyond our leadership team stands a community of over <strong>25 dedicated local staff</strong>—including our
+          skilled landscaping artisans who nurture our garden blooms, our hardworking housekeeping angels who keep our
+          cottages pristine, and our evening acoustic artists. We are proud to provide meaningful, sustainable local
+          employment in Bhimdatta Municipality.
+        </p>
+      </div>
+      <div style="flex-shrink:0;">
+        <a href="https://wa.me/{{ resort.whatsapp_number|cut:'+'|cut:'-'|cut:' '|default:'97798587508701' }}?text=Hello%20Kharka%20Team%2C%20I%20would%20like%20to%20connect%20with%20you..."
+          target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="white-space:nowrap;">
+          <span class="material-symbols-outlined">chat</span> Speak With Us
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Core Hospitality Pillars Section -->
+<section class="section" style="padding: 5rem 0; background: var(--color-sand-50);">
+  <div class="container">
+    <div class="section-header text-center" style="max-width:700px; margin:0 auto 2.5rem;">
+      <span class="section-subtitle">Our Promise To You</span>
+      <h2 style="font-family:var(--font-serif); font-size:clamp(1.9rem, 3.8vw, 2.6rem); color:var(--color-forest-900);">
+        The Pillars of Our Hospitality
+      </h2>
+      <p class="section-description">
+        We hold ourselves to authentic principles so you always feel respected, peaceful, and refreshed.
+      </p>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-card-icon">
+          <span class="material-symbols-outlined" style="font-size:1.8rem;">nature</span>
+        </div>
+        <h3>Nature-First Architecture</h3>
+        <p>
+          We build with natural stone, local brick, and sustainable timber. Our spacious grounds prioritize birdsong,
+          fresh breeze, and open sky over concrete walls.
+        </p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-card-icon">
+          <span class="material-symbols-outlined" style="font-size:1.8rem;">local_florist</span>
+        </div>
+        <h3>Kanchanpur Farm Sourcing</h3>
+        <p>
+          Our kitchens partner directly with local farming families for unadulterated dairy, organic mountain spices,
+          and seasonal greens that celebrate Terai flavors.
+        </p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-card-icon">
+          <span class="material-symbols-outlined" style="font-size:1.8rem;">favorite</span>
+        </div>
+        <h3>Atithi Devo Bhava</h3>
+        <p>
+          In our culture, the guest is revered as an embodiment of the divine. You receive unpretentious, sincere care
+          from your arrival to your farewell.
+        </p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-card-icon">
+          <span class="material-symbols-outlined" style="font-size:1.8rem;">fact_check</span>
+        </div>
+        <h3>Honesty & Transparency</h3>
+        <p>
+          All pictures on our website are real photos of our grounds. We provide accurate progress updates on our
+          upcoming swimming pool and banquet spaces without exaggeration.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Verified Guest Reviews (If Available) -->
+{% if testimonials %}
+<section class="section section-dark" style="padding: 5rem 0;">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-subtitle">Words from Our Visitors</span>
+      <h2 style="color:#FFFFFF;">What Guests Say About Us</h2>
+      <p class="section-description" style="color:var(--color-sand-200);">Real feedback from families, travelers, and
+        retreat guests.</p>
+    </div>
+
+    <div class="testimonials-slider-track"
+      style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap:1.75rem;">
+      {% for t in testimonials|slice:":3" %}
+      <div class="testimonial-card dark-testimonial"
+        style="background:rgba(255,255,255,0.05); border:1px solid rgba(212,163,89,0.25); border-radius:var(--radius-md); padding:1.75rem;">
+        <div class="rating-stars" style="color:var(--color-gold-400); margin-bottom:0.75rem;">
+          {% for i in "12345" %}★{% endfor %}
+        </div>
+        <p style="color:var(--color-sand-100); font-style:italic; line-height:1.6; margin-bottom:1.25rem;">
+          "{{ t.comment }}"
+        </p>
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <div
+            style="width:40px; height:40px; border-radius:50%; background:var(--color-gold-500); color:var(--color-forest-950); display:flex; align-items:center; justify-content:center; font-weight:700;">
+            {{ t.guest_name|first|upper }}
+          </div>
+          <div>
+            <strong style="color:#FFFFFF; display:block; font-size:0.95rem;">{{ t.guest_name }}</strong>
+            <span style="color:var(--color-sand-300); font-size:0.8rem;">{{ t.guest_type|default:t.guest_location }}</span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Location & Direct Inquiry CTA -->
+<section class="section"
+  style="padding: 5rem 0; background: linear-gradient(180deg, #FFFFFF 0%, var(--color-sand-100) 100%);">
+  <div class="container text-center" style="max-width:820px;">
+    <span class="section-subtitle">Visit Our Sanctuary</span>
+    <h2 style="font-family:var(--font-serif); font-size:clamp(2rem, 4vw, 2.7rem); color:var(--color-forest-900);">
+      We Would Be Honored To Host You
+    </h2>
+    <p style="margin:1rem auto 2.2rem; font-size:1.1rem; color:var(--color-charcoal-700); line-height:1.7;">
+      Whether you are planning a relaxing family weekend, an intimate dining evening under the stars, or an exploration
+      of Shuklaphanta National Park, our team is at your service.
+    </p>
+    <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+      <a href="{% url 'bookings:inquire' %}" class="btn btn-primary btn-lg">
+        <span class="material-symbols-outlined">calendar_today</span> Plan Your Stay / Inquire
+      </a>
+      <a href="https://wa.me/{{ resort.whatsapp_number|cut:'+'|cut:'-'|cut:' '|default:'97798587508701' }}?text=Hello%20Kharka%20Team%2C%20I%20would%20like%20to%20visit..."
+        target="_blank" rel="noopener noreferrer" class="btn btn-forest btn-lg">
+        <span class="material-symbols-outlined">chat</span> Chat With Our Front Desk
+      </a>
+      <a href="{% url 'core:contact' %}" class="btn btn-outline-forest btn-lg">
+        <span class="material-symbols-outlined">map</span> View Location & Map
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Privacy Policy — {{ resort.name|default:"The Kharka Resort" }}{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:3rem;">
+  <div class="container container-narrow">
+    <span class="section-subtitle">Legal & Data Protection</span>
+    <h1>Privacy Policy</h1>
+    <p style="color:var(--color-charcoal-500); font-size:0.9rem; margin-bottom:2rem;">Last Updated: October 2026</p>
+
+    <div style="background:#FFF; padding:2.5rem; border-radius:var(--radius-md); border:1px solid var(--color-sand-200); box-shadow:var(--shadow-sm); line-height:1.7;">
+      <h3>1. Information We Collect</h3>
+      <p>
+        When you submit an accommodation inquiry, event quote request, or table reservation through The Kharka Resort website, we collect personal information you provide, including your name, email address, phone number, and requested stay dates.
+      </p>
+
+      <h3 style="margin-top:1.5rem;">2. Use of Your Information</h3>
+      <p>
+        The information collected is used exclusively by authorized resort management to respond to your booking inquiries, provide price estimates, and confirm guest arrangements. We do not sell, rent, or share customer contact details with third-party marketers.
+      </p>
+
+      <h3 style="margin-top:1.5rem;">3. Web Push Notifications</h3>
+      <p>
+        If you opt-in to receive Web Push Notifications, your device subscription token is stored securely to broadcast occasional resort announcements and facility updates. You may opt out or unsubscribe at any time directly through your browser or website notification settings.
+      </p>
+
+      <h3 style="margin-top:1.5rem;">4. Contact Us</h3>
+      <p>
+        If you have questions regarding your data privacy, please contact our team at <a href="mailto:{{ resort.email_primary }}" style="color:var(--color-forest-700); font-weight:600;">{{ resort.email_primary }}</a>.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Accommodations & Cottages — {{ resort.name|default:"The Kharka Resort" }}{% endblock %}
+
+{% block content %}
+<section class="section section-dark" style="padding:4rem 0;">
+  <div class="container text-center">
+    <span class="section-subtitle">Comfort in Nature</span>
+    <h1>Rooms & Cottages</h1>
+    <p class="section-description" style="max-width:680px; margin:1rem auto 0;">
+      Thoughtfully appointed standalone cottages and suites overlooking tranquil lawns and garden foliage.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-3">
+      {% for room in rooms %}
+      <article class="card">
+        <div class="card-img-wrapper" style="aspect-ratio: 16/11;">
+          <picture>
+            {% if forloop.counter == 1 %}
+            <source srcset="{% static 'images/resort-brick-cottage-exterior.webp' %}" type="image/webp">
+            <img src="{% static 'images/resort-brick-cottage-exterior.jpg' %}" alt="{{ room.name }}" class="card-img">
+            {% elif forloop.counter == 2 %}
+            <source srcset="{% static 'images/resort-garden-canopy-suite.webp' %}" type="image/webp">
+            <img src="{% static 'images/resort-garden-canopy-suite.jpg' %}" alt="{{ room.name }}" class="card-img">
+            {% else %}
+            <source srcset="{% static 'images/resort-covered-gazebo-patio.webp' %}" type="image/webp">
+            <img src="{% static 'images/resort-covered-gazebo-patio.jpg' %}" alt="{{ room.name }}" class="card-img">
+            {% endif %}
+          </picture>
+          {% if room.is_available %}
+          <span class="card-badge badge-available">Available</span>
+          {% else %}
+          <span class="card-badge" style="background:#B91C1C; color:#FFF;">Unavailable</span>
+          {% endif %}
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">{{ room.name }}</h3>
+          <p class="card-text">{{ room.tagline }}</p>
+          
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+            <span style="font-size:0.8rem; background:var(--color-sand-100); padding:0.25rem 0.6rem; border-radius:var(--radius-full);">
+              <span class="material-symbols-outlined" style="font-size:0.95rem; vertical-align:middle;">group</span> {{ room.max_guests }} Max Guests
+            </span>
+            <span style="font-size:0.8rem; background:var(--color-sand-100); padding:0.25rem 0.6rem; border-radius:var(--radius-full);">
+              <span class="material-symbols-outlined" style="font-size:0.95rem; vertical-align:middle;">bed</span> {{ room.bed_type }}
+            </span>
+            <span style="font-size:0.8rem; background:var(--color-sand-100); padding:0.25rem 0.6rem; border-radius:var(--radius-full);">
+              <span class="material-symbols-outlined" style="font-size:0.95rem; vertical-align:middle;">square_foot</span> {{ room.room_size_sqft }} sq.ft.
+            </span>
+          </div>
+
+          <div style="margin:1rem 0; padding-top:0.8rem; border-top:1px solid var(--color-sand-200);">
+            <strong style="font-size:0.85rem; color:var(--color-forest-900);">Included Amenities:</strong>
+            <ul style="margin:0.5rem 0 0 1.2rem; font-size:0.85rem; color:var(--color-charcoal-700);">
+              {% for am in room.get_amenities_list|slice:":4" %}
+              <li>{{ am }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <div class="card-meta">
+            <div class="price-box">
+              {% if room.price_per_night %}
+              <span class="price-amount">NPR {{ room.price_per_night|floatformat:0 }}</span>
+              <span class="price-suffix">{{ room.price_label }}</span>
+              {% else %}
+              <span class="price-amount">Inquire Rates</span>
+              <span class="price-suffix">Seasonal</span>
+              {% endif %}
+            </div>
+            <div style="display:flex; gap:0.5rem;">
+              <a href="{% url 'accommodations:detail' room.slug %}" class="btn btn-outline-forest btn-sm">
+                Details
+              </a>
+              <a href="{% url 'bookings:inquire' %}?type=room&room={{ room.name|urlencode }}" class="btn btn-forest btn-sm">
+                Inquire
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+      {% empty %}
+      <div style="grid-column:1/-1; text-align:center;">
+        <p>No room categories currently published.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

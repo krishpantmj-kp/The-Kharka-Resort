@@ -1,0 +1,568 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{% block title %}{{ resort.name|default:"The Kharka Resort" }} — Mahendranagar, Kanchanpur{% endblock %}
+  </title>
+
+  <!-- SEO & Social Sharing Meta -->
+  <meta name="description"
+    content="{% block meta_description %}{{ resort.short_description|default:'Experience serene nature hospitality, garden dining, and comfortable accommodation in Mahendranagar, Kanchanpur, Nepal.' }}{% endblock %}">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+  <meta property="og:title" content="{% block og_title %}{{ resort.name|default:'The Kharka Resort' }}{% endblock %}">
+  <meta property="og:description"
+    content="{% block og_description %}{{ resort.short_description|default:'Serene resort in Mahendranagar, Nepal.' }}{% endblock %}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}/static/images/hero-resort.jpg">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta property="og:type" content="website">
+
+  <!-- PWA Settings -->
+  <link rel="manifest" href="{% url 'core:manifest' %}" crossorigin="use-credentials">
+  <meta name="theme-color" content="#14291D">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kharka Resort">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192x192.png">
+  <link rel="icon" type="image/png" href="/static/icons/icon-72x72.png">
+  <script>
+    window.__deferredPwaPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__deferredPwaPrompt = e;
+      window.dispatchEvent(new CustomEvent('kharka:pwa-ready'));
+    });
+    if ('caches' in window) {
+      caches.keys().then(function (keys) {
+        keys.forEach(function (k) {
+          if (k !== 'kharka-resort-v4') caches.delete(k);
+        });
+      });
+    }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
+        reg.update();
+      }).catch(function () { });
+    }
+  </script>
+
+  <!-- Google Material Symbols & Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Noto+Serif+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3.6">
+  <link rel="stylesheet" href="{% static 'css/cinematic_entrance.css' %}?v=3.6">
+  <link rel="stylesheet" href="{% static 'css/page_transition.css' %}?v=3.6">
+
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Resort",
+    "name": "{{ resort.name|default:'The Kharka Resort' }}",
+    "description": "{{ resort.short_description }}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ resort.address_line1 }}",
+      "addressLocality": "Mahendranagar",
+      "addressRegion": "Sudurpashchim Province",
+      "addressCountry": "NP"
+    },
+    "telephone": "{{ resort.phone_primary }}",
+    "email": "{{ resort.email_primary }}",
+    "priceRange": "$$"
+  }
+  </script>
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+  <!-- Toast / Flash Messages -->
+  {% if messages %}
+  <div class="alert-container" id="alertContainer">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">
+      <span class="material-symbols-outlined">
+        {% if message.tags == 'success' %}
+        check_circle
+        {% else %}
+        info
+        {% endif %}
+      </span>
+      <div>{{ message }}</div>
+      <button type="button" style="background:none;border:none;cursor:pointer;"
+        onclick="this.parentElement.remove()">✕</button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="navbar-wrapper">
+      <a href="{% url 'core:home' %}#hero" class="brand-logo" id="navbarBrandLogo"
+        aria-label="The Kharka Resort — Go to Hero Section">
+        <div class="logo-animated-container">
+          <img src="{% static 'images/kharka-logo-navbar.png' %}" alt="The Kharka Resort" class="brand-logo-img"
+            width="180" height="48">
+          <div class="logo-shimmer-sweep" aria-hidden="true"></div>
+          <div class="logo-ambient-glow" aria-hidden="true"></div>
+          <svg class="logo-sparkle-star sparkle-pos-1" viewBox="0 0 24 24" fill="none"
+            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z"
+              fill="url(#sparkleGoldGradNav)" />
+            <defs>
+              <linearGradient id="sparkleGoldGradNav" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFF5DC" />
+                <stop offset="0.5" stop-color="#D4A359" />
+                <stop offset="1" stop-color="#B8863B" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <svg class="logo-sparkle-star sparkle-pos-2" viewBox="0 0 24 24" fill="none"
+            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z"
+              fill="url(#sparkleGoldGradNav2)" />
+            <defs>
+              <linearGradient id="sparkleGoldGradNav2" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFFFFF" />
+                <stop offset="1" stop-color="#D4A359" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </a>
+
+      <!-- Main Site Navigation (Desktop & Mobile Drawer) -->
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <!-- Backdrop Overlay for Left-to-Right Drawer -->
+        <div class="nav-drawer-backdrop" id="navDrawerBackdrop"></div>
+
+        <ul class="nav-menu" id="navMenu">
+          <!-- Mobile Drawer Top Header with Cut / Back Option -->
+          <li class="mobile-drawer-header">
+            <span class="drawer-header-label">Navigation Menu</span>
+            <button type="button" id="drawerCloseBtn" class="drawer-close-btn" aria-label="Close navigation menu"
+              title="Close Menu">
+              <span class="material-symbols-outlined" style="font-size:1.15rem;">close</span>
+              <span>Close</span>
+            </button>
+          </li>
+          <li><a href="{% url 'core:home' %}"
+              class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+          <li><a href="{% url 'core:about' %}"
+              class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+          <li><a href="{% url 'dining:menu' %}"
+              class="nav-link {% if 'dining' in request.path %}active{% endif %}">Dining</a></li>
+          <li><a href="{% url 'facilities:list' %}"
+              class="nav-link {% if 'facilities' in request.path and 'upcoming' not in request.path %}active{% endif %}">Facilities</a>
+          </li>
+          <li><a href="{% url 'facilities:upcoming' %}"
+              class="nav-link {% if 'upcoming' in request.path %}active{% endif %}">Coming Soon</a></li>
+          <li><a href="{% url 'core:events' %}"
+              class="nav-link {% if request.resolver_match.url_name == 'events' %}active{% endif %}">Events</a></li>
+          <li><a href="{% url 'core:offers' %}"
+              class="nav-link {% if request.resolver_match.url_name == 'offers' %}active{% endif %}">Offers</a></li>
+          <li><a href="{% url 'core:gallery' %}"
+              class="nav-link {% if request.resolver_match.url_name == 'gallery' %}active{% endif %}">Gallery</a></li>
+          <li><a href="{% url 'core:contact' %}"
+              class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
+
+          <!-- Mobile only actions inside the slide-out drawer -->
+          <li class="mobile-drawer-actions">
+            <!-- Push Notifications Subscribe Button inside Hamburger Drawer -->
+            <button type="button" id="pushNotifyBtnMobile" class="btn btn-outline-gold btn-sm"
+              style="width:100%; justify-content:center; gap:0.5rem;" title="Enable Notifications">
+              <span class="material-symbols-outlined" style="font-size:1.15rem;">notifications_active</span>
+              <span>Enable Notifications</span>
+            </button>
+
+            <!-- Install Resort App Button inside Hamburger Drawer -->
+            <button type="button" id="pwaInstallBtnMobile" class="btn btn-outline-gold btn-sm"
+              style="width:100%; justify-content:center; gap:0.5rem;" title="Install The Kharka Resort App">
+              <span class="material-symbols-outlined" style="font-size:1.15rem;">install_mobile</span>
+              <span>Install Resort App</span>
+            </button>
+
+            <div class="social-links-row" style="justify-content:center; margin-top:0.6rem;">
+              <a href="{{ resort.facebook_url|default:'https://www.facebook.com/GRVRestaurant' }}" target="_blank"
+                rel="noopener noreferrer" class="social-icon-round social-btn-facebook" aria-label="Facebook Page"
+                title="Follow us on Facebook">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+              </a>
+              <a href="{{ resort.tiktok_url|default:'https://www.tiktok.com/@kharkaresort?is_from_webapp=1&sender_device=pc' }}"
+                target="_blank" rel="noopener noreferrer" class="social-icon-round social-btn-tiktok"
+                aria-label="TikTok Account" title="Follow us on TikTok">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.27 1.76-.23.85-.09 1.8.38 2.54.49.77 1.36 1.25 2.27 1.29 1.12.07 2.23-.42 2.89-1.34.42-.55.65-1.24.67-1.93.06-3.87.03-7.75.04-11.62.01-.19.01-.39.02-.58z" />
+                </svg>
+              </a>
+              <a href="https://wa.me/{{ resort.whatsapp_number|cut:'+'|cut:'-'|cut:' '|default:'97798587508701' }}"
+                target="_blank" rel="noopener noreferrer" class="social-icon-round social-btn-whatsapp"
+                aria-label="WhatsApp Chat" title="Chat on WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+                </svg>
+              </a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="nav-actions">
+        <!-- Quick Table Reservation Action Button -->
+        <button type="button" id="navBookTableBtn" class="nav-table-book-btn" title="Reserve a Dining Table"
+          aria-label="Book a Dining Table">
+          <span class="material-symbols-outlined nav-table-icon">table_restaurant</span>
+          <span class="nav-table-label">Book Table</span>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Block -->
+  <main id="mainContent">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Dedicated Table & Dining Reservation Modal -->
+  <div class="reservation-modal-backdrop" id="tableBookingModal" role="dialog" aria-modal="true"
+    aria-labelledby="tableModalTitle">
+    <div class="reservation-modal-box">
+      <div class="reservation-modal-header">
+        <div style="display:flex; align-items:center; gap:0.6rem;">
+          <div class="reservation-modal-icon-badge">
+            <span class="material-symbols-outlined"
+              style="color:var(--color-gold-400); font-size:1.5rem;">table_restaurant</span>
+          </div>
+          <div>
+            <h3 id="tableModalTitle" style="margin:0; font-size:1.2rem; color:#FFFFFF;">Reserve a Dining Table</h3>
+            <span style="font-size:0.75rem; color:var(--color-gold-300); letter-spacing:0.05em;">THE KHARKA RESORT &
+              RESTAURANT</span>
+          </div>
+        </div>
+        <button type="button" id="tableModalClose" class="reservation-modal-close" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="tableReservationForm" class="reservation-modal-body">
+        <p style="font-size:0.85rem; color:var(--color-charcoal-600); margin:0 0 1rem; line-height:1.45;">
+          Choose your preferred dining atmosphere. We hold your table and prepare fresh culinary delicacies right upon
+          arrival.
+        </p>
+
+        <div class="reservation-form-grid">
+          <div>
+            <label class="form-label" for="resGuestName">Full Name *</label>
+            <input type="text" id="resGuestName" class="form-input" placeholder="e.g. Aashish Sharma" required>
+          </div>
+          <div>
+            <label class="form-label" for="resPhone">WhatsApp / Phone *</label>
+            <input type="tel" id="resPhone" class="form-input" placeholder="e.g. +977-98XXXXXXXX" required>
+          </div>
+        </div>
+
+        <div class="reservation-form-grid">
+          <div>
+            <label class="form-label" for="resDate">Reservation Date *</label>
+            <input type="date" id="resDate" class="form-input" required>
+          </div>
+          <div>
+            <label class="form-label" for="resTime">Preferred Time Slot *</label>
+            <select id="resTime" class="form-select" required>
+              <option value="12:00 PM — Lunch">12:00 PM (Lunch)</option>
+              <option value="01:30 PM — Afternoon">01:30 PM (Afternoon)</option>
+              <option value="04:00 PM — High Tea & Snacks">04:00 PM (Snacks & Tea)</option>
+              <option value="06:30 PM — Sunset Dining">06:30 PM (Sunset / Twilight)</option>
+              <option value="08:00 PM — Dinner & Music" selected>08:00 PM (Dinner & Music)</option>
+              <option value="09:30 PM — Late Night">09:30 PM (Late Dining)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="reservation-form-grid">
+          <div>
+            <label class="form-label" for="resGuests">Number of Guests *</label>
+            <select id="resGuests" class="form-select" required>
+              <option value="2 Guests (Couple / Pair)">2 Guests (Couple)</option>
+              <option value="3 - 4 Guests (Small Family / Friends)" selected>3 – 4 Guests</option>
+              <option value="5 - 8 Guests (Family Gathering)">5 – 8 Guests</option>
+              <option value="9 - 15 Guests (Large Celebration)">9 – 15 Guests</option>
+              <option value="16+ Guests (Private Lawn / Hall Booking)">16+ Guests (Banquet / Group)</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="resDiningZone">Seating Ambience *</label>
+            <select id="resDiningZone" class="form-select" required>
+              <option value="Starry Night Garden Gazebo" selected>🌿 Garden Gazebo (Open Air)</option>
+              <option value="Indoor AC Timur Restaurant Hall">❄️ Indoor AC Timur Hall</option>
+              <option value="Live Acoustic Music Lawn">🎵 Acoustic Stage Lawn Side</option>
+              <option value="Rustic Bar Counter High Tables">🍺 Bar & Counter Lounge</option>
+              <option value="Private Celebration Canopy">✨ Private Romantic Canopy</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom:1rem;">
+          <label class="form-label" for="resNotes">Special Requests / Occasion</label>
+          <input type="text" id="resNotes" class="form-input"
+            placeholder="e.g. Birthday surprise, candlelight setup, mild spicy...">
+        </div>
+
+        <div class="reservation-action-bar">
+          <button type="submit" class="btn btn-whatsapp-reservation" id="btnSubmitTableWhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+            </svg>
+            <span>Confirm Table via WhatsApp</span>
+          </button>
+          <a href="{% url 'bookings:inquire' %}?type=dining" class="btn btn-outline-forest btn-sm"
+            style="text-decoration:none;">
+            <span>Or Submit Formal Web Inquiry</span>
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 1st Time Visit Notification Allow/Block Suggestion Toast -->
+  <div class="notify-prompt-toast" id="notifyPromptToast" role="alert" aria-live="polite">
+    <div class="notify-prompt-header">
+      <div class="notify-prompt-icon">
+        <span class="material-symbols-outlined" style="font-size:1.1rem;">notifications_active</span>
+      </div>
+      <h4 class="notify-prompt-title">Stay Updated</h4>
+    </div>
+    <p class="notify-prompt-text">
+      Allow notifications to receive instant updates on musical evenings, seasonal food specials, and special stay
+      offers.
+    </p>
+    <div class="notify-prompt-actions">
+      <button type="button" class="notify-btn-allow" id="notifyPromptAllow">
+        <span class="material-symbols-outlined" style="font-size:0.95rem;">check</span> Allow
+      </button>
+      <button type="button" class="notify-btn-block" id="notifyPromptBlock">
+        Later / Block
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Quick Action Button -->
+  <a href="https://wa.me/{{ resort.whatsapp_number|cut:'+'|cut:'-'|cut:' '|default:'97798587508701' }}?text=Hello%20Kharka%20Resort%2C%20I%20would%20like%20to%20inquire%20about..."
+    target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" aria-label="Chat on WhatsApp"
+    title="Direct WhatsApp Inquiries">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+    </svg>
+    <span class="label">WhatsApp Us</span>
+  </a>
+
+  <!-- Kharka Resort Assistant Widget (Icon-Only AI Chat Symbol) -->
+  <div class="assistant-trigger" id="assistantTrigger" role="button" tabindex="0"
+    aria-label="Open Kharka Resort AI Assistant" title="Kharka AI Assistant">
+    <div class="assistant-icon-badge">
+      <span class="material-symbols-outlined" style="font-size:1.55rem;">forum</span>
+    </div>
+  </div>
+
+  <div class="assistant-modal" id="assistantModal" role="dialog" aria-modal="true" aria-labelledby="assistantTitle">
+    <div class="assistant-header">
+      <div class="assistant-header-title" id="assistantTitle">
+        <span class="material-symbols-outlined">spa</span>
+        <span>Kharka Assistant</span>
+      </div>
+      <button type="button" id="assistantClose"
+        style="background:none;border:none;color:#FFFFFF;cursor:pointer;font-size:1.2rem;">✕</button>
+    </div>
+
+    <div class="assistant-body" id="assistantMessages">
+      <div class="chat-msg chat-msg-bot">
+        Namaste! 🙏 Welcome to The Kharka Resort Assistant. How may I assist you today?
+      </div>
+    </div>
+
+    <div class="assistant-suggestions" id="assistantSuggestions">
+      <button class="suggestion-pill" data-query="What facilities are currently available?">Available
+        Facilities</button>
+      <button class="suggestion-pill" data-query="Does the resort have a swimming pool?">Swimming Pool Status</button>
+      <button class="suggestion-pill" data-query="What room categories do you offer?">Rooms & Rates</button>
+      <button class="suggestion-pill" data-query="How do I reach the resort?">Location & Contact</button>
+    </div>
+
+    <form class="assistant-input-area" id="assistantForm">
+      <input type="text" class="assistant-input" id="assistantInput" placeholder="Ask about pool, rooms, menu..."
+        autocomplete="off">
+      <button type="submit" class="assistant-send" aria-label="Send message">
+        <span class="material-symbols-outlined" style="font-size:1.1rem;">send</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="{% url 'core:home' %}#hero" class="brand-logo" style="margin-bottom:1.2rem;"
+            aria-label="The Kharka Resort — Go to Hero Section">
+            <div class="logo-animated-container">
+              <img src="{% static 'images/kharka-logo-navbar.png' %}" alt="The Kharka Resort" class="brand-logo-img"
+                width="180" height="48">
+              <div class="logo-shimmer-sweep" aria-hidden="true"></div>
+              <div class="logo-ambient-glow" aria-hidden="true"></div>
+            </div>
+          </a>
+          <p style="color:var(--color-sand-300); font-size:0.92rem; max-width:340px;">
+            {{ resort.short_description|default:"A tranquil garden hospitality haven in Bhimdatta Municipality,
+            Mahendranagar. Providing genuine care, spacious cottage stays, and authentic Terai culinary experiences." }}
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'core:about' %}">About The Resort</a></li>
+            <li><a href="{% url 'dining:menu' %}">Dining & Garden Cafe</a></li>
+            <li><a href="{% url 'facilities:list' %}">Facilities & Services</a></li>
+            <li><a href="{% url 'facilities:upcoming' %}">Coming Soon Facilities</a></li>
+            <li><a href="{% url 'core:events' %}">Events & Lawn Venues</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Guest Services</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'bookings:inquire' %}">Online Inquiry</a></li>
+            <li><a href="{% url 'core:offers' %}">Special Packages</a></li>
+            <li><a href="{% url 'core:gallery' %}">Photo Gallery</a></li>
+            <li><a href="{% url 'core:faq' %}">FAQs & Policies</a></li>
+            <li><a href="{% url 'core:contact' %}">Location & Directions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Verified Contact</h4>
+          <p style="font-size:0.9rem; color:var(--color-sand-300); margin-bottom:0.4rem;">
+            <strong style="color:#FFF;">Address:</strong> {{ resort.address_line1 }}, {{ resort.address_line2 }}
+          </p>
+          <p style="font-size:0.9rem; color:var(--color-sand-300); margin-bottom:0.4rem;">
+            <strong style="color:#FFF;">Front Desk:</strong> <a href="tel:{{ resort.phone_primary }}"
+              style="color:var(--color-gold-400);">{{ resort.phone_primary }}</a>
+          </p>
+          <p style="font-size:0.9rem; color:var(--color-sand-300); margin-bottom:0.4rem;">
+            <strong style="color:#FFF;">Email:</strong> <a href="mailto:{{ resort.email_primary }}"
+              style="color:var(--color-gold-400);">{{ resort.email_primary }}</a>
+          </p>
+          <p style="font-size:0.9rem; color:var(--color-sand-300); margin-top:0.8rem;">
+            <strong style="color:#FFF;">Hours:</strong> {{ resort.reception_hours }}
+          </p>
+
+          <div style="margin-top:1rem;">
+            <div
+              style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--color-gold-400); margin-bottom:0.5rem;">
+              Connect With Us</div>
+            <div class="social-links-row" style="margin-top:0;">
+              <a href="{{ resort.facebook_url|default:'https://www.facebook.com/GRVRestaurant' }}" target="_blank"
+                rel="noopener noreferrer" class="social-btn social-btn-facebook" aria-label="Facebook Page">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+                <span>Facebook</span>
+              </a>
+              <a href="{{ resort.tiktok_url|default:'https://www.tiktok.com/@kharkaresort?is_from_webapp=1&sender_device=pc' }}"
+                target="_blank" rel="noopener noreferrer" class="social-btn social-btn-tiktok" aria-label="TikTok">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.27 1.76-.23.85-.09 1.8.38 2.54.49.77 1.36 1.25 2.27 1.29 1.12.07 2.23-.42 2.89-1.34.42-.55.65-1.24.67-1.93.06-3.87.03-7.75.04-11.62.01-.19.01-.39.02-.58z" />
+                </svg>
+                <span>TikTok</span>
+              </a>
+              <a href="https://wa.me/{{ resort.whatsapp_number|cut:'+'|cut:'-'|cut:' '|default:'97798587508701' }}"
+                target="_blank" rel="noopener noreferrer" class="social-btn social-btn-whatsapp" aria-label="WhatsApp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; {% now "Y" %} {{ resort.name|default:"The Kharka Resort" }}. All rights reserved.
+        </div>
+        <div style="display:flex; gap:1.5rem;">
+          <a href="{% url 'core:privacy' %}">Privacy Policy</a>
+          <a href="{% url 'core:terms' %}">Terms & Booking Conditions</a>
+          <a href="{% url 'core:faq' %}">FAQs</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile-Only Fixed Bottom Navigation Bar (App-Like Thumb-Friendly UX) -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Quick Navigation">
+    <a href="{% url 'core:home' %}#hero"
+      class="mobile-bottom-nav-item {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+      <span class="material-symbols-outlined">home</span>
+      <span>Home</span>
+    </a>
+    <a href="{% url 'dining:menu' %}" class="mobile-bottom-nav-item {% if 'dining' in request.path %}active{% endif %}">
+      <span class="material-symbols-outlined">restaurant_menu</span>
+      <span>Dining</span>
+    </a>
+    <a href="{% url 'facilities:list' %}"
+      class="mobile-bottom-nav-item {% if 'facilities' in request.path %}active{% endif %}">
+      <span class="material-symbols-outlined">deck</span>
+      <span>Facilities</span>
+    </a>
+    <a href="{% url 'core:gallery' %}"
+      class="mobile-bottom-nav-item {% if request.resolver_match.url_name == 'gallery' %}active{% endif %}">
+      <span class="material-symbols-outlined">photo_library</span>
+      <span>Gallery</span>
+    </a>
+    <a href="{% url 'core:contact' %}"
+      class="mobile-bottom-nav-item {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
+      <span class="material-symbols-outlined">location_on</span>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <!-- Scripts (Deferred for instant First Contentful Paint & Mobile Responsiveness) -->
+  <script>
+    window.VAPID_PUBLIC_KEY = "{{ VAPID_PUBLIC_KEY }}";
+    window.SITE_URL = "{{ SITE_URL }}";
+    window.RESORT_WHATSAPP = "{{ resort.whatsapp_number|cut:'+'|cut:'-'|cut:' '|default:'97798587508701' }}";
+  </script>
+  <script src="{% static 'js/main.js' %}?v=2.2" defer></script>
+  <script src="{% static 'js/pwa.js' %}?v=2.2" defer></script>
+  <script src="{% static 'js/notifications.js' %}?v=2.2" defer></script>
+  <script src="{% static 'js/assistant.js' %}?v=2.2" defer></script>
+  <script src="{% static 'js/cinematic_entrance.js' %}?v=2.2" defer></script>
+  <script src="{% static 'js/page_transition.js' %}?v=2.2" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+
+</html>

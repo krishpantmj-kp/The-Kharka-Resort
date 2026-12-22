@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Terms & Conditions — {{ resort.name|default:"The Kharka Resort" }}{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:3rem;">
+  <div class="container container-narrow">
+    <span class="section-subtitle">Policies & Terms</span>
+    <h1>Terms & Booking Conditions</h1>
+    <p style="color:var(--color-charcoal-500); font-size:0.9rem; margin-bottom:2rem;">Last Updated: October 2026</p>
+
+    <div style="background:#FFF; padding:2.5rem; border-radius:var(--radius-md); border:1px solid var(--color-sand-200); box-shadow:var(--shadow-sm); line-height:1.7;">
+      <h3>1. Inquiry vs. Confirmed Booking</h3>
+      <p>
+        Submitting an inquiry through our online website constitutes a reservation request, not an automatic instant booking confirmation. Our front desk staff will review room and lawn availability and contact you via phone, email, or WhatsApp to confirm reservations.
+      </p>
+
+      <h3 style="margin-top:1.5rem;">2. Check-in & Check-out Times</h3>
+      <p>
+        Standard check-in time begins at 1:00 PM. Standard check-out time is 11:00 AM. Early check-in or late check-out requests are subject to room availability and prior arrangement with the reception desk.
+      </p>
+
+      <h3 style="margin-top:1.5rem;">3. Facility Status & Under Construction Amenities</h3>
+      <p>
+        Facilities marked as "Under Construction" (such as the swimming pool or grand banquet hall) are actively being developed and are not open for guest usage. Booking a room during construction does not grant access to uncompleted amenities.
+      </p>
+
+      <h3 style="margin-top:1.5rem;">4. Guest Code of Conduct</h3>
+      <p>
+        Guests are requested to maintain the peaceful atmosphere of our natural garden setting. Excessive noise late at night in cottage areas is strictly prohibited to ensure quiet rest for all patrons.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

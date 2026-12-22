@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Facilities & Services — {{ resort.name|default:"The Kharka Resort" }}{% endblock %}
+
+{% block content %}
+<section class="section section-dark" style="padding:4rem 0;">
+  <div class="container text-center">
+    <span class="section-subtitle">Comfort & Recreation</span>
+    <h1>Resort Facilities & Services</h1>
+    <p class="section-description" style="max-width:680px; margin:1rem auto 0;">
+      A clear overview of our operational facilities and upcoming additions under development.
+    </p>
+  </div>
+</section>
+
+<!-- Currently Available Facilities -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-subtitle">Open & Operational</span>
+      <h2>Available Facilities</h2>
+      <p class="section-description">Enjoy our curated garden retreats, restaurant services, and event lawns.</p>
+    </div>
+
+    <div class="grid-3">
+      {% for fac in available_facilities %}
+      <article class="card">
+        <div class="card-img-wrapper" style="aspect-ratio: 16/11;">
+          <picture>
+            {% if fac.slug == 'garden-nature-walkway' %}
+            <source srcset="{% static 'images/photo2-garden-walkway.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo2-garden-walkway.jpg' %}" alt="{{ fac.name }}" class="card-img" loading="lazy">
+            {% elif fac.slug == 'restaurant-bar-lounge' %}
+            <source srcset="{% static 'images/photo3-restaurant-interior.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo3-restaurant-interior.jpg' %}" alt="{{ fac.name }}" class="card-img" loading="lazy">
+            {% elif fac.slug == 'starry-night-outdoor-lounge' %}
+            <source srcset="{% static 'images/photo4-outdoor-lounge.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo4-outdoor-lounge.jpg' %}" alt="{{ fac.name }}" class="card-img" loading="lazy">
+            {% elif fac.slug == 'live-music-stage' %}
+            <source srcset="{% static 'images/photo1-music-stage.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo1-music-stage.jpg' %}" alt="{{ fac.name }}" class="card-img" loading="lazy">
+            {% else %}
+            <source srcset="{% static 'images/photo5-restaurant-wide-ambience.webp' %}" type="image/webp">
+            <img src="{% static 'images/photo5-restaurant-wide-ambience.jpg' %}" alt="{{ fac.name }}" class="card-img" loading="lazy">
+            {% endif %}
+          </picture>
+          <span class="card-badge badge-available">Open & Ready</span>
+        </div>
+        <div class="card-body">
+          <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+            <span class="material-symbols-outlined text-gold">{{ fac.icon }}</span>
+            <h3 class="card-title" style="margin-bottom:0; font-size:1.25rem;">{{ fac.name }}</h3>
+          </div>
+          <p class="card-text">{{ fac.tagline }}</p>
+          <p style="font-size:0.9rem; color:var(--color-charcoal-700); margin-bottom:1rem;">{{ fac.description }}</p>
+          
+          {% if fac.features %}
+          <ul style="margin:0 0 1.2rem 1.2rem; font-size:0.85rem; color:var(--color-charcoal-700);">
+            {% for ft in fac.get_features_list|slice:":3" %}
+            <li>{{ ft }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+
+          <a href="{% url 'facilities:detail' fac.slug %}" class="btn btn-outline-forest btn-sm" style="width:100%; margin-top:auto;">
+            View Facility Details
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Upcoming Facilities Preview -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-subtitle">Under Construction & Planned</span>
+      <h2>Coming Soon at The Kharka Resort</h2>
+      <p class="section-description">
+        We are actively developing new leisure and hospitality venues. Below is verified status information.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      {% for fac in upcoming_facilities %}
+      <div class="card" style="border:1.5px dashed var(--color-gold-500);">
+        <div class="card-body">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.8rem;">
+            <div style="display:flex; align-items:center; gap:0.6rem;">
+              <span class="material-symbols-outlined text-gold" style="font-size:1.8rem;">{{ fac.icon }}</span>
+              <h3 style="margin:0; font-size:1.35rem;">{{ fac.name }}</h3>
+            </div>
+            <span class="card-badge {% if fac.status == 'under_construction' %}badge-upcoming{% else %}badge-planned{% endif %}" style="position:static;">
+              {{ fac.get_status_display }}
+            </span>
+          </div>
+
+          <p class="card-text">{{ fac.description }}</p>
+
+          <div style="background:var(--color-sand-50); padding:1rem; border-radius:var(--radius-sm); border-left:3px solid var(--color-gold-500); margin-bottom:1.2rem; font-size:0.88rem;">
+            <div><strong>Construction / Progress Note:</strong> {{ fac.construction_progress_note|default:"Civil & structural development actively progressing." }}</div>
+            {% if fac.estimated_opening %}
+            <div style="margin-top:0.4rem; color:var(--color-gold-600); font-weight:700;">{{ fac.estimated_opening }}</div>
+            {% endif %}
+          </div>
+
+          <a href="{% url 'bookings:inquire' %}?type=upcoming_facility&facility={{ fac.name|urlencode }}" class="btn btn-primary btn-sm">
+            <span class="material-symbols-outlined">notifications</span> Notify Me Upon Opening
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
