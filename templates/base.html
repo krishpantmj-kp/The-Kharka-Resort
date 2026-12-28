@@ -58,7 +58,7 @@
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
   <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3.6">
   <link rel="stylesheet" href="{% static 'css/cinematic_entrance.css' %}?v=3.6">
-  <link rel="stylesheet" href="{% static 'css/page_transition.css' %}?v=3.6">
+  <link rel="stylesheet" href="{% static 'css/page_transition.css' %}?v=3.7">
 
   <!-- Structured Data / JSON-LD -->
   <script type="application/ld+json">
@@ -333,10 +333,6 @@
             </svg>
             <span>Confirm Table via WhatsApp</span>
           </button>
-          <a href="{% url 'bookings:inquire' %}?type=dining" class="btn btn-outline-forest btn-sm"
-            style="text-decoration:none;">
-            <span>Or Submit Formal Web Inquiry</span>
-          </a>
         </div>
       </form>
     </div>
@@ -512,6 +508,7 @@
       <div class="footer-bottom">
         <div>
           &copy; {% now "Y" %} {{ resort.name|default:"The Kharka Resort" }}. All rights reserved.
+          <span style="margin-left:0.75rem;">| Made with ❤️ by <a href="https://masterjunction.com.np" target="_blank" rel="noopener noreferrer" style="color:var(--color-gold-400); text-decoration:none; font-weight:600;">masterjunction.com.np</a></span>
         </div>
         <div style="display:flex; gap:1.5rem;">
           <a href="{% url 'core:privacy' %}">Privacy Policy</a>

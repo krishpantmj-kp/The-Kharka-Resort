@@ -8,33 +8,20 @@
   navigation: auto;
 }
 
-::view-transition-old(root) {
-  animation: 260ms cubic-bezier(0.4, 0, 0.2, 1) both kharkaPageFadeOut;
-}
-
+::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: 340ms cubic-bezier(0.16, 1, 0.3, 1) both kharkaPageFadeInSlide;
+  animation: none;
 }
 
 @keyframes kharkaPageFadeOut {
-  0% {
+  0%, 100% {
     opacity: 1;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0.85;
-    transform: scale(0.998);
   }
 }
 
 @keyframes kharkaPageFadeInSlide {
-  0% {
-    opacity: 0;
-    transform: translateY(10px) scale(0.998);
-  }
-  100% {
+  0%, 100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
   }
 }
 
@@ -64,43 +51,22 @@
   transition: width 0.18s ease-out, opacity 0.35s ease 0.1s;
 }
 
-/* 3. Universal Page Content Smooth Entrance & Exit */
+/* 3. Instant Page Content Display (no white flash on navigation) */
 #mainContent {
-  animation: pageEntranceSmooth 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: opacity, transform;
-}
-
-@keyframes pageEntranceSmooth {
-  0% {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* When exiting to another page */
-.page-is-leaving #mainContent {
-  opacity: 0.72 !important;
-  transition: opacity 0.15s ease !important;
-  pointer-events: none;
-}
-
-/* Subtle non-blurring veil */
-.page-transition-veil {
-  position: fixed;
-  inset: 0;
-  background: rgba(20, 41, 29, 0.04);
-  z-index: 99998;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-
-.page-is-leaving .page-transition-veil {
   opacity: 1;
+  animation: none;
+}
+
+/* Keep content fully visible when leaving to another page */
+.page-is-leaving #mainContent {
+  opacity: 1 !important;
+  transition: none !important;
+  pointer-events: none;
+}
+
+/* Disable veil to avoid any blank/white flash */
+.page-transition-veil {
+  display: none;
 }
 
 /* Reduced Motion Override for Accessibility */
