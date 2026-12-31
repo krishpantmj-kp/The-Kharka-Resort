@@ -539,44 +539,113 @@ document.addEventListener('DOMContentLoaded', () => {
   const track = document.getElementById('tiktokCardsTrack');
   const prevBtn = document.getElementById('tiktokSlidePrev');
   const nextBtn = document.getElementById('tiktokSlideNext');
-  const cards = document.querySelectorAll('.tiktok-vertical-card');
+  const cards = Array.from(document.querySelectorAll('.tiktok-vertical-card'));
+  if (!track || cards.length === 0) return;
 
-  if (prevBtn && track) {
-    prevBtn.addEventListener('click', () => {
-      track.scrollBy({ left: -280, behavior: 'smooth' });
-    });
-  }
-  if (nextBtn && track) {
-    nextBtn.addEventListener('click', () => {
-      track.scrollBy({ left: 280, behavior: 'smooth' });
-    });
+  let activeIndex = Math.min(1, cards.length - 1);
+  let autoSlideTimer = null;
+
+  function isDirectVideoUrl(url) {
+    return !!url && /\.(mp4|webm|mov)(\?.*)?$/i.test(url);
   }
 
-  // Autoplay muted TikTok video embeds when visible, while keeping exact TikTok video link clickable
-  function startTikTokAutoplay(card) {
-    if (!card || card.classList.contains('is-previewing')) return;
-    const embedUrl = card.getAttribute('data-embed-url');
+  function setCardVideoState(card, shouldPlay) {
+    const rawUrl = card.getAttribute('data-tiktok-url') || '';
+    const embedUrl = card.getAttribute('data-embed-url') || '';
     const embedHolder = card.querySelector('.tiktok-card-embed-holder');
-    if (!embedUrl || !embedHolder) return;
+    if (!embedHolder) return;
 
-    card.classList.add('is-previewing');
-    embedHolder.innerHTML = `<iframe src="${embedUrl}" class="tiktok-inline-iframe" loading="lazy" allow="autoplay; encrypted-media;" allowfullscreen title="TikTok Muted Autoplay" style="pointer-events:none;"></iframe>`;
+    const targetUrl = isDirectVideoUrl(rawUrl) ? rawUrl : (isDirectVideoUrl(embedUrl) ? embedUrl : '');
+
+    if (shouldPlay && targetUrl) {
+      let videoEl = embedHolder.querySelector('video');
+      if (!videoEl) {
+        embedHolder.innerHTML = `<video src="${targetUrl}" class="tiktok-inline-iframe" autoplay muted loop playsinline preload="auto" style="width:100%;height:100%;object-fit:cover;pointer-events:none;"></video>`;
+        videoEl = embedHolder.querySelector('video');
+      }
+      card.classList.add('is-previewing');
+      if (videoEl) {
+        const playPromise = videoEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
+      }
+    } else {
+      const videoEl = embedHolder.querySelector('video');
+      if (videoEl) videoEl.pause();
+      if (card.classList.contains('is-previewing')) {
+        card.classList.remove('is-previewing');
+        if (!videoEl) embedHolder.innerHTML = '';
+      }
+    }
   }
 
-  if ('IntersectionObserver' in window && cards.length > 0) {
-    const tiktokObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          startTikTokAutoplay(entry.target);
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15, rootMargin: '100px' });
-
-    cards.forEach(card => tiktokObserver.observe(card));
-  } else {
-    cards.forEach(card => startTikTokAutoplay(card));
+  function updateCarousel() {
+    const total = cards.length;
+    cards.forEach((card, idx) => {
+      card.classList.remove('is-center', 'is-prev', 'is-next', 'is-blurred');
+      if (idx === activeIndex) {
+        card.classList.add('is-center');
+        setCardVideoState(card, true);
+      } else {
+        card.classList.add('is-blurred');
+        const prevIdx = (activeIndex - 1 + total) % total;
+        const nextIdx = (activeIndex + 1) % total;
+        if (idx === prevIdx) card.classList.add('is-prev');
+        else if (idx === nextIdx) card.classList.add('is-next');
+        setCardVideoState(card, false);
+      }
+    });
   }
+
+  function stepCarousel(delta) {
+    activeIndex = (activeIndex + delta + cards.length) % cards.length;
+    updateCarousel();
+  }
+
+  function startAutoSlide() {
+    stopAutoSlide();
+    if (cards.length > 1) {
+      autoSlideTimer = setInterval(() => stepCarousel(1), 6500);
+    }
+  }
+
+  function stopAutoSlide() {
+    if (autoSlideTimer) {
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = null;
+    }
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      stepCarousel(-1);
+      startAutoSlide();
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      stepCarousel(1);
+      startAutoSlide();
+    });
+  }
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', (e) => {
+      if (idx !== activeIndex && !e.target.closest('a')) {
+        e.preventDefault();
+        activeIndex = idx;
+        updateCarousel();
+        startAutoSlide();
+      }
+    });
+  });
+
+  track.addEventListener('mouseenter', stopAutoSlide);
+  track.addEventListener('mouseleave', startAutoSlide);
+
+  // Add center-focus mode class and initialize
+  track.classList.add('tiktok-coverflow-track');
+  updateCarousel();
+  startAutoSlide();
 
   // Hydrate each TikTok card with actual TikTok thumbnail, author & caption via official TikTok oEmbed API
   cards.forEach(async (card) => {
