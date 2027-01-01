@@ -84,7 +84,32 @@ class HomeView(TemplateView):
         ctx["testimonials"] = testimonials
         ctx["faqs"] = FAQ.objects.filter(is_published=True)[:6]
         resort_obj = ResortProfile.get_solo()
-        ctx["tiktok_videos"] = resort_obj.active_tiktok_videos
+        tiktok_videos = list(resort_obj.active_tiktok_videos)
+        if not tiktok_videos:
+            tiktok_videos = [
+                {
+                    "title": "Welcome to The Kharka Resort",
+                    "video_url": "https://www.tiktok.com/@kharkaresort/video/7640394246608014610?is_from_webapp=1&sender_device=pc",
+                    "platform": "tiktok",
+                    "caption": "",
+                    "display_order": 1,
+                },
+                {
+                    "title": "Evening Garden Vibes",
+                    "video_url": "https://www.tiktok.com/@kharkaresort/video/7541606264665541896?is_from_webapp=1&sender_device=pc",
+                    "platform": "tiktok",
+                    "caption": "",
+                    "display_order": 2,
+                },
+                {
+                    "title": "Kharka Resort Highlights",
+                    "video_url": "https://www.tiktok.com/@kharkaresort/video/7638626939514768647?is_from_webapp=1&sender_device=pc",
+                    "platform": "tiktok",
+                    "caption": "",
+                    "display_order": 3,
+                },
+            ]
+        ctx["tiktok_videos"] = tiktok_videos
         return ctx
 
 
