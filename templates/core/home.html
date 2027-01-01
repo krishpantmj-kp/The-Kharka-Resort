@@ -467,7 +467,8 @@
                data-tiktok-url="{{ video.video_url }}"
                data-clean-url="{{ video.clean_tiktok_url }}"
                data-embed-url="{{ video.embed_url }}"
-               data-video-id="{{ video.embed_id }}">
+               data-video-id="{{ video.embed_id }}"
+               {% if forloop.counter == 1 %}data-local-video="{% static 'videos/tiktok-video-1.mp4' %}"{% elif forloop.counter == 2 %}data-local-video="{% static 'videos/tiktok-featured.mp4' %}"{% elif forloop.counter == 3 %}data-local-video="{% static 'videos/tiktok-video-3.mp4' %}"{% endif %}>
         <!-- 9:16 Vertical Media Frame -->
         <div class="tiktok-card-media-frame">
           <!-- Thumbnail / Poster Fallback Layer (Updated dynamically via TikTok oEmbed API when available) -->
@@ -555,7 +556,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const embedHolder = card.querySelector('.tiktok-card-embed-holder');
     if (!embedHolder) return;
 
-    const targetUrl = isDirectVideoUrl(rawUrl) ? rawUrl : (isDirectVideoUrl(embedUrl) ? embedUrl : '');
+    const localVideoUrl = card.getAttribute('data-local-video') || '';
+    const targetUrl = localVideoUrl || (isDirectVideoUrl(rawUrl) ? rawUrl : (isDirectVideoUrl(embedUrl) ? embedUrl : ''));
 
     if (shouldPlay && targetUrl) {
       let videoEl = embedHolder.querySelector('video');

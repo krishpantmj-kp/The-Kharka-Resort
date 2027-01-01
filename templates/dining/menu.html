@@ -2,7 +2,11 @@
 {% load static %}
 
 {% block title %}Kharka Resort Menu — Food & Beverage, Mahendranagar{% endblock %}
+
+{% block extra_js %}
 {% block meta_description %}The full food & beverage menu of The Kharka Resort, Mahendranagar, Nepal — sekuwa, momo, thakali thali, platters, and refreshing drinks with authentic NPR prices.{% endblock %}
+
+{% block extra_js %}
 
 {% block content %}
 <!-- Hero Section -->
@@ -22,8 +26,11 @@
       “Good food, warm hospitality, unforgettable moments.”
     </p>
     <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
-      <a href="#menu-catalog" class="btn btn-primary btn-sm">
-        <span class="material-symbols-outlined" style="font-size:1rem;">restaurant_menu</span> Explore Full Menu
+      <button type="button" class="btn btn-primary btn-sm" id="btnOpenMenuPdfModal">
+        <span class="material-symbols-outlined" style="font-size:1rem;">menu_book</span> Explore Full Menu (PDF)
+      </button>
+      <a href="{% static 'docs/kharka-resort-menu.pdf' %}" download="Kharka-Resort-Menu.pdf" class="btn btn-outline-gold btn-sm">
+        <span class="material-symbols-outlined" style="font-size:1rem;">download</span> Download PDF
       </a>
       <button type="button" class="btn btn-outline-gold btn-sm" id="btnOpenTableModalHero">
         <span class="material-symbols-outlined" style="font-size:1rem;">table_restaurant</span> Book a Table Now
@@ -528,6 +535,105 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (heroTableBtn) heroTableBtn.addEventListener('click', openTableModal);
   tableModalTriggers.forEach(btn => btn.addEventListener('click', openTableModal));
+
+  // 3. Aesthetic Animated PDF Menu Modal
+  const pdfModal = document.getElementById('menuPdfModal');
+  const openPdfBtn = document.getElementById('btnOpenMenuPdfModal');
+  const closePdfBtn = document.getElementById('btnCloseMenuPdfModal');
+  function openPdfModal() {
+    if (!pdfModal) return;
+    pdfModal.classList.add('is-open');
+    pdfModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePdfModal() {
+    if (!pdfModal) return;
+    pdfModal.classList.remove('is-open');
+    pdfModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  if (openPdfBtn) openPdfBtn.addEventListener('click', openPdfModal);
+  if (closePdfBtn) closePdfBtn.addEventListener('click', closePdfModal);
+  if (pdfModal) {
+    pdfModal.addEventListener('click', (e) => { if (e.target === pdfModal) closePdfModal(); });
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePdfModal(); });
 });
 </script>
+
+<style>
+  .menu-pdf-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(10, 22, 15, 0.84);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  .menu-pdf-modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+  .menu-pdf-modal-sheet {
+    width: min(980px, 96vw);
+    height: min(88vh, 860px);
+    background: #14291D;
+    border: 1.5px solid rgba(212, 163, 89, 0.55);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55), 0 0 32px rgba(212, 163, 89, 0.16);
+    transform: translateY(20px) scale(0.96);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .menu-pdf-modal-backdrop.is-open .menu-pdf-modal-sheet {
+    transform: translateY(0) scale(1);
+  }
+  .menu-pdf-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1.25rem;
+    background: linear-gradient(90deg, #102117 0%, #193425 100%);
+    border-bottom: 1px solid rgba(212, 163, 89, 0.3);
+  }
+  .menu-pdf-frame {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: #F6F1E7;
+  }
+</style>
+
+<div class="menu-pdf-modal-backdrop" id="menuPdfModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="The Kharka Resort Menu PDF">
+  <div class="menu-pdf-modal-sheet">
+    <div class="menu-pdf-modal-head">
+      <div style="display:flex; align-items:center; gap:0.6rem; color:#FFF;">
+        <span class="material-symbols-outlined" style="color:var(--color-gold-400);">menu_book</span>
+        <div>
+          <strong style="display:block; font-family:var(--font-serif); font-size:1.1rem;">Kharka Resort — Official Menu</strong>
+          <span style="font-size:0.78rem; color:var(--color-sand-300);">Food & Beverage PDF (13 Pages)</span>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+        <a href="{% static 'docs/kharka-resort-menu.pdf' %}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm">
+          <span class="material-symbols-outlined" style="font-size:0.95rem;">open_in_new</span> Open Fullscreen
+        </a>
+        <a href="{% static 'docs/kharka-resort-menu.pdf' %}" download="Kharka-Resort-Menu.pdf" class="btn btn-primary btn-sm">
+          <span class="material-symbols-outlined" style="font-size:0.95rem;">download</span> Download
+        </a>
+        <button type="button" id="btnCloseMenuPdfModal" aria-label="Close menu PDF" style="width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,0.25); background:rgba(255,255,255,0.08); color:#FFF; cursor:pointer; font-size:1rem;">✕</button>
+      </div>
+    </div>
+    <iframe src="{% static 'docs/kharka-resort-menu.pdf' %}#view=FitH" class="menu-pdf-frame" title="Kharka Resort Official Menu PDF"></iframe>
+  </div>
+</div>
 {% endblock %}

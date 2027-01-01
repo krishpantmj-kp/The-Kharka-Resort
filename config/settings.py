@@ -36,6 +36,7 @@ CSRF_TRUSTED_ORIGINS.extend([
     "https://*.ngrok-free.dev",
     "https://*.ngrok.io",
     "https://*.ngrok.app",
+    "https://*.vercel.app",
 ])
 
 SITE_URL = os.getenv("SITE_URL", "http://localhost:8000")
