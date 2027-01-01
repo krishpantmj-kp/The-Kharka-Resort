@@ -29,7 +29,59 @@ class HomeView(TemplateView):
         ctx["chef_specials"] = MenuItem.objects.filter(is_chef_special=True, is_available=True)[:4]
         ctx["offers"] = SpecialOffer.objects.filter(is_active=True)[:3]
         ctx["gallery_preview"] = GalleryItem.objects.filter(is_featured=True)[:8]
-        ctx["testimonials"] = Testimonial.objects.filter(is_published=True).order_by("-created_at")[:16]
+        testimonials = list(Testimonial.objects.filter(is_published=True).order_by("-created_at")[:16])
+        if not testimonials:
+            testimonials = [
+                {
+                    "guest_name": "Suman Bhatta",
+                    "guest_location": "Mahendranagar, Kanchanpur",
+                    "guest_type": "Garden Dining & Bar",
+                    "rating": 5,
+                    "comment": "Warm bonfire evening, amazing live acoustic music, and the garden walkway feels magical after sunset. Easily the best spot in Mahendranagar.",
+                    "stay_date": "Recent Visit",
+                },
+                {
+                    "guest_name": "Priya Joshi",
+                    "guest_location": "Dhangadhi, Kailali",
+                    "guest_type": "Family Gathering",
+                    "rating": 5,
+                    "comment": "Brought the whole family for dinner. The hospitality is genuine, the Timur Restaurant food is delicious, and the kids loved the open garden.",
+                    "stay_date": "Recent Visit",
+                },
+                {
+                    "guest_name": "Ramesh Chand",
+                    "guest_location": "Kathmandu",
+                    "guest_type": "Live Acoustic Evening",
+                    "rating": 5,
+                    "comment": "Stumbled upon The Kharka Resort on our Shuklaphanta trip. Starry night lounge, great cocktails, and peaceful vibes all around.",
+                    "stay_date": "Recent Visit",
+                },
+                {
+                    "guest_name": "Anita Pant",
+                    "guest_location": "Mahendranagar",
+                    "guest_type": "Couples & Friends Outing",
+                    "rating": 5,
+                    "comment": "Every corner is thoughtfully designed for relaxing with friends. The lighting, outdoor seating, and service made our weekend unforgettable.",
+                    "stay_date": "Recent Visit",
+                },
+                {
+                    "guest_name": "Bikram Bist",
+                    "guest_location": "Attariya, Kailali",
+                    "guest_type": "Celebration & Event",
+                    "rating": 5,
+                    "comment": "Hosted our birthday dinner here and everything was seamless. Friendly staff, generous portions, and a really cozy atmosphere.",
+                    "stay_date": "Recent Visit",
+                },
+                {
+                    "guest_name": "Nisha Thapa",
+                    "guest_location": "Pokhara",
+                    "guest_type": "Garden Dining & Bar",
+                    "rating": 5,
+                    "comment": "Such a refreshing nature retreat in Far-West Nepal. Loved the local flavors and chilling by the stage under the lights.",
+                    "stay_date": "Recent Visit",
+                },
+            ]
+        ctx["testimonials"] = testimonials
         ctx["faqs"] = FAQ.objects.filter(is_published=True)[:6]
         resort_obj = ResortProfile.get_solo()
         ctx["tiktok_videos"] = resort_obj.active_tiktok_videos
