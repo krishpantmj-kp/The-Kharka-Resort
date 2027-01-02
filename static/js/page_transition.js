@@ -130,33 +130,11 @@
       return; // Internal jump on same page
     }
 
-    // If browser supports native View Transition API for document transitions, let it handle seamlessly
-    // otherwise apply our smooth class transitions
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (!prefersReducedMotion) {
-      e.preventDefault();
-
-      if (transitionBar) {
-        transitionBar.classList.remove('finish');
-        transitionBar.classList.add('loading');
-        transitionBar.style.width = '25%';
-        setTimeout(() => {
-          if (transitionBar.classList.contains('loading')) {
-            transitionBar.style.width = '75%';
-          }
-        }, 100);
-      }
-
-      document.body.classList.add('page-is-leaving');
-
-      // Navigate immediately without artificial delay
-      window.location.href = targetUrl.href;
-
-      // Safety fallback: if navigation fails or gets cancelled, restore the page after 4 seconds
-      setTimeout(() => {
-        finishTransition();
-      }, 4000);
+    // Navigate directly without intercepting or showing a double-load veil overlay
+    if (transitionBar) {
+      transitionBar.classList.remove('finish');
+      transitionBar.classList.add('loading');
+      transitionBar.style.width = '40%';
     }
   }
 
