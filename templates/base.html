@@ -5,19 +5,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>{% block title %}{{ resort.name|default:"The Kharka Resort" }} — Mahendranagar, Kanchanpur{% endblock %}
-  </title>
+  <title>{% block title %}{{ resort.name|default:"The Kharka Resort" }} — Best Resort in Mahendranagar (MNR), Kanchanpur{% endblock %}</title>
 
   <!-- SEO & Social Sharing Meta -->
   <meta name="description"
-    content="{% block meta_description %}{{ resort.short_description|default:'Experience serene nature hospitality, garden dining, and comfortable accommodation in Mahendranagar, Kanchanpur, Nepal.' }}{% endblock %}">
+    content="{% block meta_description %}{{ resort.short_description|default:'The Kharka Resort is the best resort in Mahendranagar (MNR), Kanchanpur, Nepal — offering serene nature hospitality, garden dining, bonfire nights, acoustic music, and comfortable stays near Bhimdatta.' }}{% endblock %}">
+  <meta name="keywords"
+    content="The Kharka Resort, Kharka Resort, best resort in MNR, best resort in Mahendranagar, resort in Kanchanpur, resort near me, Bhimdatta resort, Sudurpashchim resort, garden restaurant Mahendranagar, dining MNR, bonfire resort Nepal, family resort Mahendranagar">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="The Kharka Resort">
+  <meta name="geo.region" content="NP-P7">
+  <meta name="geo.placename" content="Mahendranagar, Bhimdatta, Kanchanpur">
+  <meta name="geo.position" content="28.9640;80.1782">
+  <meta name="ICBM" content="28.9640, 80.1782">
   <link rel="canonical" href="{{ request.build_absolute_uri }}">
-  <meta property="og:title" content="{% block og_title %}{{ resort.name|default:'The Kharka Resort' }}{% endblock %}">
+  <meta property="og:site_name" content="The Kharka Resort">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="{% block og_title %}{{ resort.name|default:'The Kharka Resort' }} — Best Resort in Mahendranagar (MNR){% endblock %}">
   <meta property="og:description"
-    content="{% block og_description %}{{ resort.short_description|default:'Serene resort in Mahendranagar, Nepal.' }}{% endblock %}">
+    content="{% block og_description %}{{ resort.short_description|default:'Best resort in Mahendranagar (MNR), Kanchanpur, Nepal — serene nature hospitality, garden dining, bonfire nights, and comfortable stays.' }}{% endblock %}">
   <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}/static/images/hero-resort.jpg">
   <meta property="og:url" content="{{ request.build_absolute_uri }}">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Kharka Resort — Best Resort in Mahendranagar (MNR)">
+  <meta name="twitter:description" content="Serene nature resort, garden dining, bonfire nights, and comfortable stays in Mahendranagar, Kanchanpur, Nepal.">
+  <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}/static/images/hero-resort.jpg">
 
   <!-- PWA Settings -->
   <link rel="manifest" href="{% url 'core:manifest' %}" crossorigin="use-credentials">
@@ -64,19 +77,34 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Resort",
+    "@type": ["Resort", "Restaurant"],
     "name": "{{ resort.name|default:'The Kharka Resort' }}",
-    "description": "{{ resort.short_description }}",
+    "alternateName": ["Kharka Resort", "Kharka Resort MNR", "The Kharka Resort Mahendranagar"],
+    "url": "https://www.thekharkaresort.com.np/",
+    "image": "https://www.thekharkaresort.com.np/static/images/hero-resort.jpg",
+    "description": "{{ resort.short_description|default:'The Kharka Resort is the best resort in Mahendranagar (MNR), Kanchanpur, Nepal — offering serene nature hospitality, garden dining, bonfire nights, live acoustic music, and comfortable accommodation.' }}",
+    "servesCuisine": ["Nepali", "Thakali", "Indian", "Chinese", "BBQ & Sekuwa"],
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "{{ resort.address_line1 }}",
+      "streetAddress": "{{ resort.address_line1|default:'Bhimdatta Municipality' }}",
       "addressLocality": "Mahendranagar",
       "addressRegion": "Sudurpashchim Province",
+      "postalCode": "10400",
       "addressCountry": "NP"
     },
-    "telephone": "{{ resort.phone_primary }}",
-    "email": "{{ resort.email_primary }}",
-    "priceRange": "$$"
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 28.9640,
+      "longitude": 80.1782
+    },
+    "areaServed": ["Mahendranagar", "MNR", "Bhimdatta", "Kanchanpur", "Sudurpashchim Province", "Nepal"],
+    "telephone": "{{ resort.phone_primary|default:'+977-9858750870' }}",
+    "email": "{{ resort.email_primary|default:'info@thekharkaresort.com.np' }}",
+    "priceRange": "$$",
+    "sameAs": [
+      "{{ resort.facebook_url|default:'https://www.facebook.com/GRVRestaurant' }}",
+      "{{ resort.tiktok_url|default:'https://www.tiktok.com/@kharkaresort' }}"
+    ]
   }
   </script>
   {% block extra_head %}{% endblock %}
